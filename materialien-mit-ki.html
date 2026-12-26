@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sieben Workflows für die Unterrichtsvorbereitung mit KI: recherchieren, Fakten prüfen, Bilder und Arbeitsblätter gestalten. Von Alicia Bankhofer.">
+<link rel="canonical" href="https://bankhoferedu.com/materialien-mit-ki">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Materialien gestalten mit KI">
+<meta property="og:description" content="Sieben Workflows für die Unterrichtsvorbereitung mit KI: recherchieren, Fakten prüfen, Bilder und Arbeitsblätter gestalten. Von Alicia Bankhofer.">
+<meta property="og:url" content="https://bankhoferedu.com/materialien-mit-ki">
+<meta property="og:image" content="https://bankhoferedu.com/img/share.png">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<title>Materialien gestalten mit KI</title>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+.backsite{display:inline-block;margin:0 0 12px;font-size:15px;font-weight:600;padding:6px 0}
+
+:root{
+  --bg:#F2F0EB; --surface:#FFFFFF; --ink:#1C1A17; --muted:#57524B; --line:#D9D5CC; --soft:#E9E6DF;
+  --accent:#A8471F; --accent-ink:#8A3816;
+  --olive:#556B2F; --rust:#A8471F; --brown:#4A3426; --mustard:#D9A425; --burg:#7A2B2B; --orange:#D97B29;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)} a:hover{color:var(--accent-ink)}
+button{font:inherit}
+.layout{display:flex;min-height:100vh}
+.side{width:300px;flex-shrink:0;border-right:1px solid var(--line);background:var(--bg);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.brand{padding:26px 22px 20px;border-bottom:1px solid var(--line)}
+.brand a.home{text-decoration:none;color:var(--ink)}
+.brand h1{margin:0;font-size:19px;font-weight:700;line-height:1.25}
+.brand p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.brandbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pillbtn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.pillbtn:hover{background:var(--soft)}
+.menu-btn{display:none}
+.langsw{display:flex;gap:4px}
+.pillbtn.lb{padding:7px 10px;min-width:44px;font-weight:600}
+.pillbtn.lb[aria-pressed="true"]{background:var(--ink);color:#fff}
+.navgroup{padding:14px 0;border-bottom:1px solid var(--line)}
+.navlabel{padding:0 22px 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav a{display:flex;align-items:center;gap:12px;padding:9px 22px;text-decoration:none;color:var(--ink);font-size:16px;min-height:44px}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current="page"]{background:var(--soft);font-weight:600}
+mark.hl{background:linear-gradient(transparent 12%, #FFE45C 12%, #FFE45C 88%, transparent 88%);color:inherit;padding:0 .15em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p.star,.wfcard p.star{margin:4px 0 10px;font-size:14px;color:var(--muted);font-style:italic}
+.sq{width:12px;height:12px;flex-shrink:0;display:inline-block}
+.nav .check{margin-left:auto;color:var(--olive);font-weight:700}
+.nav .ext{margin-left:auto;color:var(--muted)}
+.legend{padding:14px 22px;font-size:13px;color:var(--muted);margin-top:auto}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+main{flex:1}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 56px 72px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+.hero{font-size:clamp(42px,7vw,92px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0 0 26px}
+h2.page{font-size:clamp(30px,4.5vw,52px);font-weight:500;line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:820px;margin:0 0 18px}
+.sub{font-size:16px;color:var(--muted);max-width:820px;margin:0 0 36px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface)}
+.cards3 a{display:block;padding:26px 28px;text-decoration:none;color:var(--ink);border-top:4px solid var(--accent)}
+.cards3 a + a{border-left:1px solid var(--line)}
+.cards3 a:hover{background:#FBFAF7}
+.cards3 strong{display:block;color:var(--accent);font-size:20px;font-weight:600;margin-bottom:10px}
+.cards3 span{color:var(--muted);font-size:16px}
+.progress{margin:36px 0 18px;background:var(--surface);border:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.sendrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 40px}
+h3.section{font-size:26px;font-weight:600;margin:40px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.wfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wfcard{display:block;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);padding:22px 26px;text-decoration:none;color:var(--ink)}
+.wfcard:hover{background:#FBFAF7}
+.wfcard .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.wfcard h4{margin:12px 0 8px;font-size:21px;font-weight:500;line-height:1.3}
+.wfcard p{margin:0;font-size:15px;color:var(--muted)}
+.wfcard .done{margin-left:auto;font-size:14px;color:var(--olive);font-weight:600;white-space:nowrap}
+.wfrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.wfrow .wficon{flex-shrink:0;margin:-6px -6px -8px 0}
+.wfhead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.wfhead .wficon{flex-shrink:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.pill{font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted)}
+.pill b{color:var(--ink);font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tag{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;color:#fff;white-space:nowrap;display:inline-block}
+.tag.ohne{background:var(--olive)} .tag.ki{background:var(--rust)} .tag.pruefen{background:var(--burg)} .tag.lk{background:var(--brown)} .tag.refl{background:var(--mustard);color:var(--ink)}
+ol.steps{list-style:none;margin:0 0 34px;padding:0}
+ol.steps li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding-bottom:18px}
+ol.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--line)}
+.num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
+.num.ohne{background:var(--olive)} .num.ki{background:var(--rust)} .num.pruefen{background:var(--burg)} .num.lk{background:var(--brown)} .num.refl{background:var(--mustard);color:var(--ink)}
+.stepbox{background:var(--surface);border:1px solid var(--line);padding:16px 20px}
+.stepbox .tag{margin-bottom:8px}
+.stepbox h4{margin:0 0 4px;font-size:19px;font-weight:600}
+.stepbox p{margin:0;color:var(--muted);font-size:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:14px}
+.box{padding:18px 22px;border:1px solid var(--line);background:var(--surface)}
+.box.kipp{background:#FBEBDD;border-color:var(--orange)}
+.box .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.box.kipp .l{color:var(--accent-ink)} .box.weg .l{color:var(--olive)}
+.box p{margin:0;font-size:17px}
+.note{font-size:15px;color:var(--muted);margin:0 0 26px}
+.plan .field{margin:0 0 22px}
+.plan label.ta{display:block}
+.plan input[type=text],.plan select{width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}
+.plan .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.plan .pstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin:0 0 16px}
+.plan .pstep .num{margin-top:4px}
+.plan .pstep select{width:auto;margin:0 0 6px;padding:6px 10px;font-size:15px}
+.plan .pstep textarea{margin-top:0;min-height:70px}
+.plan .rolehint{font-size:15px;color:var(--muted);margin:6px 0 0}
+.pchecks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+.pchecks span{font-size:15px;padding:5px 12px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.pchecks span.ok{border-color:#3F5F4A;color:#3F5F4A;font-weight:600}
+.plancta{display:block;margin:30px 0 0;padding:22px 26px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);text-decoration:none;color:var(--ink)}
+.plancta strong{display:block;color:var(--accent);font-size:20px;font-weight:600;margin-bottom:6px}
+.plancta span{color:var(--muted);font-size:16px}
+.offlinks{background:var(--surface);border:1px solid var(--line);border-left:5px solid #5A3E5C;padding:16px 22px;margin:0 0 22px}
+.offlinks .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#5A3E5C;margin:0 0 6px}
+.offlinks ul{margin:0;padding-left:20px;font-size:16px}
+.offlinks li{margin:3px 0}
+@media (max-width:700px){.plan .row2{grid-template-columns:1fr}}
+.goals{background:var(--surface);border:1px solid var(--line);border-left:5px solid #3F5F4A;padding:16px 22px;margin:0 0 22px}
+.goals .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#3F5F4A;margin:0 0 6px}
+.goals ul{margin:0;padding-left:20px;font-size:16px}
+.goals li{margin:3px 0}
+.goals .notgoal{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.muster{margin:6px 0 30px}
+.muster h3{font-size:24px;font-weight:600;margin:0 0 4px}
+.muster .hint{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:820px}
+.mrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:start}
+.slide{position:relative;aspect-ratio:16/9;background:#FFF8EE;border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.04);overflow:hidden;color:#2E2118}
+.slide.recipe{display:grid;grid-template-columns:44% 56%}
+.simg{background:#F6E3C8;display:flex;align-items:center;justify-content:center;position:relative}
+.scap{position:absolute;left:10px;bottom:8px;font-size:11px;color:#5B4636;background:rgba(255,248,238,.85);padding:2px 6px}
+.stext{padding:18px 22px 14px;display:flex;flex-direction:column;min-width:0}
+.skick{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B5542B;font-weight:600}
+.stitle{margin:2px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.05;color:#2E2118}
+.stitle.sm{font-size:26px;margin-bottom:6px}
+.smeta{margin:4px 0 8px;font-size:12px;color:#6B5646}
+.shead{margin:6px 0 3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#B5542B}
+.sing{margin:0;padding-left:16px;font-size:12px;line-height:1.35;columns:2;column-gap:18px}
+.ssteps{margin:0;padding-left:18px;font-size:12px;line-height:1.35}
+.spage{position:absolute;right:10px;bottom:6px;font-size:10px;color:#8A7766}
+.slide.sources{padding:22px 28px}
+.slist{margin:0;padding-left:16px;font-size:12.5px;line-height:1.45}
+.sdoc{margin:0;font-size:12.5px;line-height:1.5;background:#F6E3C8;padding:10px 12px;border-left:4px solid #B5542B}
+.mnotes{background:var(--surface);border:1px solid var(--line);padding:14px 18px}
+.mnotes .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--olive);margin:0 0 6px}
+.mnotes ul{margin:0;padding-left:18px;font-size:15px}
+.mnotes li{margin:4px 0}
+details.ex.teacher{margin:0 0 12px;border-left:5px solid var(--brown)}
+details.ex.cls{border-left-color:var(--olive);margin-bottom:22px}
+.ctask{font-weight:600;font-size:17px;margin:0 0 8px}
+.csteps{margin:0 0 12px;padding-left:22px;font-size:16px}
+.csteps li{margin:4px 0}
+.crules{background:var(--bg);padding:10px 14px;margin:0 0 12px;font-size:15px}
+.crules p{margin:3px 0}
+.cdoc{border-left:4px solid var(--olive);padding:4px 14px;font-size:15px}
+.cdoc p{margin:4px 0}
+.cdoc .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--olive)}
+.cdoc ul{margin:4px 0;padding-left:20px}
+.tlist{margin:0;padding-left:20px;font-size:16px}
+.tlist li{margin:5px 0}
+details.ex{background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+details.ex summary{cursor:pointer;padding:12px 20px;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::after{content:"+";font-size:22px;color:var(--accent);font-weight:400}
+details.ex[open] summary::after{content:"\2212"}
+details.ex .exbody{padding:0 20px 18px}
+.exlabel{font-size:13px;color:var(--muted);margin:0 0 8px}
+.promptbox{background:var(--bg);border-left:4px solid var(--rust);padding:14px 16px;font-size:16px;margin:0}
+.dokubox{background:var(--bg);border-left:4px solid var(--olive);padding:14px 16px;font-size:16px;margin:0}
+.dokubox b{display:block;margin-bottom:4px}
+.exactions{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rate{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 28px;margin-top:28px}
+.rate h3{margin:0 0 4px;font-size:24px;font-weight:600}
+.rate .hint{margin:0 0 20px;color:var(--muted);font-size:15px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--soft)}
+.crit .q b{display:block;font-weight:600;font-size:16px}
+.crit .q span{font-size:14px;color:var(--muted)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;font-size:14px;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--muted)}
+.opts button[aria-pressed="true"].s{background:var(--olive);border-color:var(--olive);color:#fff}
+.opts button[aria-pressed="true"].a{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+.opts button[aria-pressed="true"].f{background:var(--burg);border-color:var(--burg);color:#fff}
+label.ta{display:block;margin-top:18px;font-weight:600;font-size:16px}
+textarea.short{min-height:60px}
+textarea{width:100%;min-height:96px;margin-top:8px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);resize:vertical}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 18px;cursor:pointer;min-height:44px;font-weight:600;text-decoration:none}
+.btn:hover{color:#fff;background:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:#FBEBDD;color:var(--accent-ink)}
+.status{font-size:14px;color:var(--olive)}
+.mailgrp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.maillbl{font-size:15px;color:var(--muted);font-weight:600}
+.btn.sm{padding:8px 14px;font-size:15px}
+.nextprev{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.role{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);padding:22px 26px}
+.role h4{margin:0 0 4px;font-size:22px;font-weight:600}
+.role .who{font-size:14px;color:var(--muted);margin:0 0 12px}
+.role p{margin:0 0 10px;font-size:16px}
+.role .k{font-size:15px;background:#FBEBDD;padding:10px 12px;margin:0}
+.role .k b{color:var(--accent-ink)}
+.sources{background:var(--surface);border:1px solid var(--line);padding:16px 22px;margin:30px 0 0;max-width:820px}
+.sources .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.sources ul{margin:0;padding-left:20px;font-size:16px}
+.sources li{margin:4px 0}
+.tablebox{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table.crit-t{width:100%;border-collapse:collapse;min-width:560px}
+.crit-t th,.crit-t td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.crit-t th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#FBFAF7}
+.crit-t td:first-child{font-weight:600}
+.scale{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+footer.site{border-top:1px solid var(--line)}
+footer.site .wrap{padding-top:22px;padding-bottom:30px;font-size:14px;color:var(--muted)}
+footer.site p{margin:2px 0}
+@media (max-width:900px){
+  .layout{display:block}
+  .side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 16px}
+  .brandbtns{margin-top:0;flex-shrink:0}
+  .menu-btn{display:inline-flex;align-items:center}
+  .side .navwrap{display:none}
+  .side.open .navwrap{display:block}
+  .legend{display:none}
+  .wrap{padding:30px 18px 56px}
+  .cards3{grid-template-columns:1fr}
+  .cards3 a + a{border-left:0;border-top:1px solid var(--line)}
+  .wfgrid,.rolegrid,.duo{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr}
+  .wfhead .wficon{width:88px;height:88px}
+  .wfrow .wficon{width:72px;height:72px}
+  ol.steps li{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .num{width:44px;height:44px;font-size:18px}
+  ol.steps li:not(:last-child)::before{left:21px;top:44px}
+  .rate{padding:20px 18px}
+  .mrow{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .slide{aspect-ratio:auto}
+  .slide.recipe{grid-template-columns:1fr}
+  .simg{padding:16px 0 26px}
+  .simg svg{width:46% !important}
+}
+@media (max-width:420px){
+  .brand h1{font-size:17px}
+  .brand p{display:none}
+}
+
+.toolduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 22px}
+.toolbox{background:var(--surface);border:1px solid var(--line);padding:14px 20px}
+.toolbox.school{border-left:5px solid var(--olive)}
+.toolbox.alt{border-left:5px solid var(--muted)}
+.toolbox .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:0 0 4px;color:var(--muted)}
+.toolbox.school .l{color:var(--olive)}
+.toolbox p{margin:0;font-size:16px}
+.trybox{background:#EEF0E4;border:1px solid var(--line);border-left:5px solid var(--olive);padding:16px 22px;margin:0 0 22px}
+.trybox .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--olive);margin:0 0 6px}
+.trybox p{margin:0;font-size:17px}
+.role p.k{margin-top:6px}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+@media (max-width:900px){.toolduo{grid-template-columns:1fr}}
+
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ddcol{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);padding:22px 26px}
+.ddcol.do{--c:var(--olive)} .ddcol.dont{--c:var(--burg)}
+.ddcol h3{margin:0 0 14px;font-size:26px;font-weight:600;color:var(--c);display:flex;align-items:center;gap:10px}
+.ddmark{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.dditem{padding:14px 0;border-top:1px solid var(--soft)}
+.dditem h4{margin:0 0 6px;font-size:19px;font-weight:600}
+.dditem p{margin:0;color:var(--muted);font-size:16px}
+.aibadge{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;margin:4px 6px 0 0}
+.aibadge.light{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+@media (max-width:900px){.dd{grid-template-columns:1fr}}
+
+.pitem{padding:6px 0 14px;border-bottom:1px solid var(--soft);margin-bottom:12px}
+.pitem:last-child{border-bottom:0;margin-bottom:0}
+
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <div class="col">
+    <main id="main" tabindex="-1"></main>
+    <footer class="site"><style>.unidisc{max-width:900px;margin:0 auto;padding:24px 20px 32px;text-align:center;font-size:13px;line-height:1.6;color:light-dark(#555B4E,#C9CDC2)}.unidisc p{margin:0;font-size:13px;color:inherit;max-width:none}.unidisc a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:400;display:inline-block;padding:4px 2px}</style><div class="unidisc" role="group" aria-label="Disclaimer"><div lang="de"><p>Ideen, Konzept und Prüfung: Alicia Bankhofer. Tool: Claude.</p><p>Lizenz: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Zuletzt aktualisiert: 26. Dezember 2026.</p><p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div></div></footer>
+  </div>
+</div>
+<script>
+const STRATEGY = "https://www.bmb.gv.at/Themen/schule/zrp/ki.html";
+const LERNDESIGN = "/lerndesign-mit-ki";
+const LAST_UPDATED = "26. Dezember 2026";
+
+const TAGLABEL = {ohne:"Selbst", ki:"Mit KI", pruefen:"Prüfen", lk:"In der Klasse", refl:"Kennzeichnen & ablegen"};
+const LEVELS = [{k:"s",label:"stark"},{k:"a",label:"ausbaufähig"},{k:"f",label:"fehlt"}];
+
+const PRINCIPLES = [
+  {c:"var(--olive)", t:"Ich denke zuerst", p:"Ziel, Klasse, Niveau und Format lege ich fest, bevor ich den ersten Prompt schreibe. Je klarer mein Auftrag, desto weniger muss ich nacharbeiten.", k:"Ich lasse die KI entscheiden, was meine Klasse braucht."},
+  {c:"var(--burg)", t:"Eine KI erstellt, eine zweite prüft", p:"Was eine KI erstellt hat, prüft eine andere. Alles, was dabei als unsicher auffällt, prüfe ich selbst an einer seriösen Quelle.", k:"Zwei KIs sind sich einig, also prüfe ich nichts mehr."},
+  {c:"var(--orange)", t:"Ein Stil für alles", p:"Für Bilder lege ich einmal eine Stilvorlage fest und verwende sie für alle Materialien einer Einheit wieder. So wirkt alles wie aus einem Guss.", k:"Jedes Bild sieht anders aus, und niemand weiß mehr, woher es kommt."},
+  {c:"var(--rust)", t:"Transparent am Ende", p:"Am Ende jedes Materials steht ein kurzer KI-Hinweis: welches Tool, was geprüft wurde, wer verantwortlich ist. So bin ich Vorbild für die KI-Angabe der Schüler*innen.", k:"Ich verlange von der Klasse eine KI-Angabe, mache selbst aber keine."},
+  {c:"var(--brown)", t:"Schülerdaten bleiben draußen", p:"Namen, Noten, Beobachtungen und Fotos von Schüler*innen gebe ich nur in Tools mit Schullizenz und Schulkonto ein, und auch dort so wenig wie möglich.", k:"Die Notenliste landet schnell einmal im privaten Chat."},
+  {c:"var(--mustard)", t:"Fertige Datei statt Copy-Paste", p:"Ich lasse mir Material gleich als Datei ausgeben: als Word-Datei direkt aus dem Chat oder über Gemini Canvas nach Google Docs und Classroom. Das spart die meiste Zeit.", k:"Ich formatiere eine halbe Stunde nach, was die KI in zwei Minuten erstellt hat."}
+];
+
+const DOS = [
+  {t:"Regeln mit der Klasse klären", p:"Erklär der Klasse, ob und wofür KI bei einer Aufgabe erlaubt ist: gar nicht, fürs Brainstorming, fürs Überarbeiten oder voll. Schreib es auf die Aufgabe und besprich, wie die Schüler*innen ihren KI-Einsatz angeben."},
+  {t:"Materialien als KI-generiert kennzeichnen", p:"Setz auf jedes Material, das mit KI entstanden ist, einen sichtbaren Hinweis, etwa einen Button oder eine Fußzeile: welches Tool, was du geprüft hast, wer verantwortlich ist. So bist du Vorbild für die KI-Angabe der Klasse."}
+];
+DOS.unshift({t:"Für die eigene Vorbereitung frei wählen", p:"Für Material, das du selbst erstellst, darfst du jedes Tool nutzen, auch ein privates Konto, solange keine Schülerdaten im Spiel sind. Dienstliche Vorgaben deiner Schule gelten trotzdem, und das Urheberrecht gilt unabhängig vom Konto. Sobald Schülerdaten dazukommen oder Schüler*innen selbst arbeiten: nur freigegebene Tools mit Schulkonto."});
+const DONTS = [
+  {t:"Keine Schülernamen und keine Schülerarbeiten hochladen", p:"Namen, Noten, Texte, Fotos und andere Arbeiten von Schüler*innen gehören in keinen privaten oder kostenlosen Chatbot. Auch ohne Namen bleiben Schülertexte personenbezogen. Schülerdaten nur in dienstlich freigegebenen Tools mit Auftragsverarbeitung und ohne KI-Training, sensible Daten wie Gesundheit oder Förderbedarf nie. Faustregel: Was du keiner fremden Firma mailen würdest, gehört in kein privates KI-Konto."},
+  {t:"Kein urheberrechtlich geschütztes Material hochladen", p:"Ganze Schulbuchkapitel oder Bücher lädst du nicht hoch: Schulbücher sind vom Schulgebrauch ausgenommen (§ 42 Abs. 6 UrhG). Erlaubt sind nur kleine Auszüge, in der Regel bis 10 %, und nur in einer gesicherten Umgebung der Schule (§ 42g UrhG). Zeitungsartikel lieber verlinken. Arbeite sonst mit eigenen Texten, frei lizenzierten Quellen oder lass die KI eigenes Material erstellen."}
+];
+
+const CRIT = [
+  {id:"zeit", name:"Zeitgewinn", q:"Spare ich wirklich Zeit, wenn ich das Prüfen mitrechne?"},
+  {id:"qualitaet", name:"Fachlich geprüft", q:"Gibt es einen Prüfschritt, der Fehler zuverlässig findet?"},
+  {id:"didaktik", name:"Didaktisch stimmig", q:"Passt das Ergebnis zu Lernziel, Niveau und Klasse?"},
+  {id:"daten", name:"Datenschutz", q:"Bleiben Schülerdaten draußen? Schulkonto, wo es nötig ist?"},
+  {id:"transparenz", name:"Transparent", q:"Ist der KI-Einsatz gekennzeichnet, als Vorbild für die Klasse?"},
+  {id:"umsetzbar", name:"Umsetzbar", q:"Geht das mit meinen Tools und meiner Zeit, jede Woche?"}
+];
+
+const S = (kind, title, text) => ({kind, title, text});
+const WF = [
+  {id:"recherche", c:"var(--rust)", title:"Recherchieren", short:"Vom neuen Thema zu geprüften Quellen in einem eigenen Notizbuch.",
+   fuer:"Unterrichtsvorbereitung · neues Thema oder Aktualisierung",
+   school:"Gemini (Deep Research), NotebookLM", alt:"Perplexity, ChatGPT oder Claude mit Websuche",
+   steps:[
+    S("ohne","Leitfrage festlegen","Was brauche ich, für welche Klasse? Leitfrage, Niveau und mein Vorwissen notiere ich selbst."),
+    S("ki","Überblick mit Quellen","Deep Research oder eine KI mit Websuche erstellt einen Überblick. Ich akzeptiere nur Antworten mit verlinkten Quellen."),
+    S("pruefen","Quellen öffnen","Jede Quelle, die ich verwende, öffne ich selbst: Gibt es sie, steht das wirklich drin, ist sie aktuell und seriös?"),
+    S("ki","Wissensbasis anlegen","Die geprüften Quellen kommen in ein NotebookLM-Notizbuch. Ab jetzt antwortet die KI nur aus diesen Quellen."),
+    S("ohne","Auswählen und reduzieren","Was davon kommt in den Unterricht? Die didaktische Reduktion mache ich selbst."),
+    S("refl","Ablegen","Notizbuch und Quellenliste mit Datum ablegen, damit ich das Thema nächstes Jahr schnell aktualisieren kann.")],
+   kipp:"Ich übernehme die Zusammenfassung, ohne eine einzige Quelle geöffnet zu haben.",
+   weg:"Leitfrage, Quellenliste mit Datum, Link zum Notizbuch",
+   plabel:"Mit KI, Schritt 2",
+   prompt:"Ich unterrichte [Fach] in der [7.] Schulstufe und bereite das Thema [Thema] vor. Erstelle einen Überblick über den aktuellen Wissensstand zur Frage: [Leitfrage]. Nenne zu jeder Aussage die Quelle mit Link. Bevorzuge offizielle Stellen, Fachgesellschaften und seriöse Medien aus dem deutschsprachigen Raum. Markiere, wo Quellen sich widersprechen oder wo du unsicher bist.",
+   try:"Öffne Gemini mit deinem Schulkonto und lass dir einen Überblick mit Quellen zu einem Thema deiner nächsten Woche erstellen. Öffne zwei der Quellen: Steht dort wirklich, was Gemini daraus macht?",
+   label:"Recherche unterstützt durch KI (Gemini, November 2026). Alle verwendeten Quellen habe ich selbst geprüft."},
+
+  {id:"faktencheck", c:"var(--burg)", title:"Faktencheck mit einer zweiten KI", short:"Eine KI erstellt, eine andere prüft, ich entscheide.",
+   fuer:"Jedes Material mit Fakten · Arbeitsblätter, Folien, Lesetexte",
+   school:"Gemini; NotebookLM, um gegen eigene Quellen zu prüfen", alt:"ChatGPT, Claude, Perplexity",
+   steps:[
+    S("ki","Entwurf erstellen","Den Entwurf erstelle ich mit meiner Haupt-KI."),
+    S("ki","Zweite KI prüft","Ich gebe den Entwurf einer anderen KI mit dem Auftrag, jede Tatsachenbehauptung einzeln zu prüfen und mit Quelle zu belegen."),
+    S("pruefen","Strittiges selbst prüfen","Was die zweite KI als falsch oder unsicher markiert, prüfe ich an einer seriösen Quelle. Auch was beide bestätigen, prüfe ich stichprobenartig."),
+    S("ohne","Korrigieren","Ich überarbeite den Text selbst und entscheide, was bleibt."),
+    S("refl","Kennzeichnen","KI-Hinweis am Ende: welche Tools, was geprüft wurde, wer verantwortlich ist.")],
+   kipp:"Zwei KIs sind sich einig, also stimmt es. Auch zwei Modelle können denselben Fehler machen.",
+   weg:"Prüfliste der zweiten KI, markierte Korrekturen, KI-Hinweis",
+   plabel:"Zweite KI, Schritt 2",
+   prompt:"Prüfe den folgenden Unterrichtstext für die [8.] Schulstufe auf sachliche Fehler. Liste jede Tatsachenbehauptung einzeln auf und bewerte sie mit: stimmt, ungenau, falsch oder nicht prüfbar. Begründe kurz und nenne zu jeder Bewertung eine seriöse Quelle mit Link. Verändere den Text selbst nicht. Text: [Text einfügen]",
+   try:"Lass Gemini einen kurzen Sachtext aus deinem Fach schreiben. Kopiere ihn mit dem Prüf-Prompt in eine zweite KI. Was findet sie, und stimmt ihre Kritik?",
+   label:"Erstellt mit KI ([Tool A]), faktengeprüft mit KI ([Tool B]), überarbeitet und verantwortet von [Name]."},
+
+  {id:"bilder", c:"var(--orange)", title:"Bilder generieren", short:"Eine Stilvorlage, eine ganze Bildserie, die zusammenpasst.",
+   fuer:"Folien, Arbeitsblätter, Plakate, Lernspiele",
+   school:"Canva for Education (Magic Media), Gemini", alt:"ChatGPT oder andere Bildgeneratoren",
+   steps:[
+    S("ohne","Zweck und Stil festlegen","Wofür brauche ich die Bilder? Ich lege einmal einen Stil fest: Bildart, Farben, Format, Stimmung."),
+    S("ki","Stilvorlage schreiben","Daraus wird ein Stil-Prompt, den ich als Vorlage speichere und für jedes Bild wiederverwende."),
+    S("ki","Serie erstellen","Pro Bild ändere ich nur den Inhalt, der Stilteil bleibt gleich. So passen alle Bilder einer Einheit zusammen."),
+    S("pruefen","Bilder prüfen","Fehler wie Hände, Text im Bild oder falsche Details; Stereotype und Einseitigkeit; keine bekannten Figuren, Marken oder echten Personen."),
+    S("refl","Kennzeichnen und ablegen","Hinweis „KI-generiert mit [Tool]“ in der Bildunterschrift oder am Ende. Bilder mit dem Stil-Prompt in einem Ordner ablegen.")],
+   kipp:"Ein Foto von Schüler*innen dient als Vorlage, oder Gesichter echter Personen werden verändert.",
+   weg:"Stil-Prompt als Vorlage, Bildordner, Kennzeichnung",
+   note:"Fotos von Schüler*innen gehören nicht in Bildgeneratoren. Mehr dazu in der Rechtsampel und der Foto-Ampel aus dem Workshop.",
+   plabel:"Stilvorlage, Schritt 2",
+   prompt:"Stil: flache Illustration, warme Erdtöne (Ocker, Rost, Olivgrün) auf cremefarbenem Hintergrund, klare Konturen, keine Schrift im Bild, freundlich und ruhig, Format 16:9. Inhalt: [z. B. eine Gruppe Jugendlicher plant gemeinsam ein Experiment]. Zeige Menschen unterschiedlicher Herkunft und vermeide Klischees.",
+   try:"Schreib deine eigene Stilvorlage und erstelle damit in Canva oder Gemini zwei Bilder mit verschiedenen Inhalten. Passen sie zusammen? Was musst du an der Vorlage schärfen?",
+   label:"Bild: KI-generiert mit [Tool], [Monat Jahr]."},
+
+  {id:"arbeitsblatt", c:"var(--olive)", title:"Arbeitsblätter erstellen", short:"Vom Lernziel zur fertigen Datei, differenziert und gekennzeichnet.",
+   fuer:"Übungen, Lesetexte, Quiz, interaktive Materialien",
+   school:"Gemini Canvas (Quiz, interaktives Material, Export nach Google Docs oder Classroom), Canva for Education", alt:"ChatGPT oder Claude: Word-Datei direkt im Chat erstellen lassen",
+   steps:[
+    S("ohne","Lernziel und Rahmen","Lernziel, Schulstufe, Niveau, Umfang und Format. Ohne diese Angaben wird das Arbeitsblatt beliebig."),
+    S("ki","Entwurf erstellen","Die KI erstellt den Entwurf, wenn ich differenzieren will, gleich in zwei Niveaus."),
+    S("pruefen","Fakten und Lösungen prüfen","Fakten mit dem Faktencheck-Workflow prüfen, alle Aufgaben selbst lösen, Sprache und Niveau kontrollieren."),
+    S("ki","Als Datei ausgeben","Die KI gibt das Blatt als Word-Datei aus, oder ich arbeite in Gemini Canvas und exportiere nach Google Docs oder direkt in Classroom."),
+    S("lk","In der Klasse einsetzen","Nach der Stunde notiere ich, was funktioniert hat, und passe die Vorlage an."),
+    S("refl","Kennzeichnen","Fußzeile mit KI-Hinweis, als Vorbild für die KI-Angabe der Schüler*innen.")],
+   kipp:"Der Lösungsschlüssel der KI wird ungeprüft übernommen.",
+   weg:"Prompt mit Lernziel, selbst gelöste Aufgaben, Fußzeile mit KI-Hinweis",
+   plabel:"Mit KI, Schritte 2 und 4",
+   prompt:"Erstelle ein Arbeitsblatt für [Englisch], [6.] Schulstufe, Niveau [A2], zum Lernziel: [Die Schüler*innen können …]. Umfang: eine A4-Seite mit vier Aufgaben von leicht nach schwer, Lösungsschlüssel auf einer zweiten Seite. Erstelle zusätzlich eine leichtere Version derselben Aufgaben. Gib beides als Word-Datei aus und schreib in die Fußzeile: „Erstellt mit Unterstützung von KI, geprüft von [Name].“",
+   try:"Öffne Gemini mit dem Schulkonto, wähle Canvas und lass ein Quiz oder ein interaktives Arbeitsblatt zu deinem nächsten Thema erstellen. Prüfe zwei Fragen und eine Lösung.",
+   label:"Erstellt mit Unterstützung von KI ([Tool]), geprüft und überarbeitet von [Name], [Datum]."},
+
+  {id:"dashboard", c:"var(--brown)", title:"Unterricht im Blick: Tracking-Dashboard", short:"Themen, Kompetenzen und Material auf einer Seite.",
+   fuer:"Jahresplanung, Stoffverteilung, Projekte, Fortbildungen",
+   school:"Google Sheets mit Gemini, Gemini Canvas (kleine App)", alt:"Claude (interaktive Seite), ChatGPT",
+   steps:[
+    S("ohne","Was will ich sehen?","Ich entscheide, was ich verfolge: Themen, Kompetenzen, Termine, Material, Druckliste. Keine Schülernamen, keine Noten."),
+    S("ki","Dashboard bauen","Ich beschreibe der KI die Ansichten, die ich brauche. Sie baut eine Tabelle mit Formeln oder eine kleine interaktive Seite."),
+    S("pruefen","Testen und Datenschutz","Formeln und Summen mit echten Einträgen testen. Wo liegen die Daten, und wer kann sie sehen?"),
+    S("lk","Im Alltag nutzen","Nach jeder Einheit kurz eintragen: Was habe ich gemacht, wie lief es?"),
+    S("refl","Auswerten","Einmal im Monat: Was fehlt, was wiederholt sich, was plane ich um?")],
+   kipp:"Namen, Noten oder Beobachtungen zu einzelnen Schüler*innen landen in einem Tool ohne Schullizenz.",
+   weg:"Liste der Ansichten, getestete Formeln, Einträge im Logbuch",
+   note:"Beispiel aus meiner Praxis: Mein Workshop-Baukasten zeigt alle Bausteine, ein Logbuch, welche Inhalte ich an welcher Schule schon gemacht habe, und erinnert mich, was ich drucken muss.",
+   plabel:"Mit KI, Schritt 2",
+   prompt:"Baue mir ein einfaches Tracking-Dashboard für meinen [Englisch]-Unterricht in der [3.] Klasse. Ansichten: 1) Themen des Schuljahres mit geplanter und tatsächlicher Woche, 2) Kompetenzbereiche [Listening, Reading, Writing, Speaking] mit Häkchen pro Thema, 3) Materialien mit Link und Status, 4) eine kurze Notiz pro Stunde. Keine Schülernamen, keine Noten. Erklär mir am Ende, wie ich neue Einträge hinzufüge.",
+   try:"Lass Gemini in Canvas oder in Google Sheets einen Stoffverteilungs-Tracker für eine deiner Klassen bauen. Trag drei echte Themen ein und prüfe, ob alles richtig zählt.",
+   label:"Dashboard erstellt mit [Tool]. Es enthält keine personenbezogenen Daten von Schüler*innen."},
+  {id:"essay", c:"#3F5F4A", title:"Opinion Essay vorbereiten", short:"Vom Thema zu Mustertext, Redemitteln, Checkliste und Feedbackbogen.",
+   fuer:"Fremdsprachen · Schreiben · Matura-Textsorte",
+   school:"Gemini oder Copilot mit Schulkonto, Canva for Education", alt:"ChatGPT oder Claude: Word-Datei direkt im Chat erstellen lassen",
+   steps:[
+    S("ohne","Aufgabe und Kriterien festlegen","Thema, Niveau (B1 oder B2), Wortzahl und Beurteilungskriterien lege ich selbst fest. Die Aufgabenstellung formuliere ich im Format der Reifeprüfung mit drei Bullet Points."),
+    S("ki","Mustertext in zwei Niveaus","Die KI schreibt einen Opinion Essay zur Aufgabe, einmal auf B1 und einmal auf B2. Er dient als Modell zum Analysieren, nicht zum Abschreiben."),
+    S("pruefen","Sprache und Aufbau prüfen","Erfüllt der Text alle Bullet Points, stimmt die Wortzahl, passt das Niveau zu meiner Klasse? Unnatürliche Formulierungen und Fehler korrigiere ich selbst."),
+    S("ki","Redemittel und Checkliste","Aus dem geprüften Mustertext erstellt die KI eine Redemittelliste für Einleitung, Argumente, Gegenargument und Schluss sowie eine Checkliste für die Schüler*innen."),
+    S("ki","Feedbackbogen","Ein Bogen für Peer-Feedback nach den Kriterien Erfüllung der Aufgabe, Aufbau und Layout, Spektrum und Richtigkeit, mit Platz für zwei Stärken und einen Tipp."),
+    S("lk","In der Klasse einsetzen","Den Mustertext gemeinsam analysieren. Den eigenen Essay schreiben die Schüler*innen ohne KI. Die KI-Stufe steht auf der Aufgabe."),
+    S("refl","Kennzeichnen und ablegen","KI-Hinweis auf Mustertext und Materialien. Alles mit den Prompts im Themenordner ablegen.")],
+   kipp:"Der Mustertext wird zur Kopiervorlage, oder er ist sprachlich viel zu perfekt für das Niveau der Klasse.",
+   weg:"Aufgabenstellung, geprüfter Mustertext in zwei Niveaus, Redemittelliste, Checkliste, Feedbackbogen, KI-Hinweis",
+   note:"Wie die Schüler*innen danach selbst mit KI am Essay arbeiten, ohne das Schreiben abzugeben, zeigt der Opinion-Essay-Workflow auf der Seite Lerndesign mit KI.",
+   plabel:"Schritt 2: Mustertext",
+   prompt:"Schreibe einen Opinion Essay für Englisch, [7.] Klasse AHS, Niveau [B1], ca. [250] Wörter, zu dieser Aufgabe im Format der österreichischen Reifeprüfung: [Aufgabenstellung mit drei Bullet Points]. Schreibe danach eine zweite Fassung auf Niveau [B2]. Markiere in beiden Texten Einleitung, Argumente, Gegenargument und Schluss.",
+   prompts:[
+    {l:"Schritt 2: Mustertext in zwei Niveaus", t:"Schreibe einen Opinion Essay für Englisch, [7.] Klasse AHS, Niveau [B1], ca. [250] Wörter, zu dieser Aufgabe im Format der österreichischen Reifeprüfung: [Aufgabenstellung mit drei Bullet Points]. Schreibe danach eine zweite Fassung auf Niveau [B2]. Markiere in beiden Texten Einleitung, Argumente, Gegenargument und Schluss."},
+    {l:"Schritt 4: Redemittel und Checkliste", t:"Erstelle aus diesem Mustertext eine Liste nützlicher Redemittel, geordnet nach Einleitung, Argumente, Gegenargument und Schluss, mit je einem Beispielsatz. Erstelle außerdem eine Checkliste mit 8 Punkten, mit der die Schüler*innen ihren eigenen Opinion Essay vor der Abgabe prüfen. Gib beides als Word-Datei aus."},
+    {l:"Schritt 5: Feedbackbogen", t:"Erstelle einen Feedbackbogen für Peer-Feedback zu einem Opinion Essay, eine A4-Seite, mit den Kriterien Erfüllung der Aufgabe, Aufbau und Layout, Spektrum der sprachlichen Mittel und sprachliche Richtigkeit. Pro Kriterium eine Frage zum Ankreuzen und Platz für einen Kommentar. Am Ende: zwei Stärken und ein Tipp. Gib ihn als Word-Datei aus."}],
+   try:"Nimm ein Thema aus deiner aktuellen Unit und lass dir einen Mustertext auf B1 erstellen. Prüfe ihn: Würdest du ihn deiner Klasse so geben?",
+   label:"Mustertext und Materialien erstellt mit Unterstützung von KI ([Tool]), geprüft und überarbeitet von [Name], [Datum]."},
+  {id:"materialpaket", c:"#5A3E5C", highlight:true, title:"Alles zusammen: vom Thema zum Materialpaket", short:"Ein Thema, ein Chat: Arbeitsblatt, Bild, Faktencheck, Folien und Interaktives, sauber abgelegt.",
+   fuer:"Unterrichtsvorbereitung · eine ganze Einheit",
+   school:"Gemini (Bild, Faktencheck, Canvas), Google Drive oder OneDrive mit Schulkonto", alt:"Claude: Arbeitsblatt als Word-Datei, Bild einfügen, Präsentation",
+   steps:[
+    S("ohne","Ziel festlegen","Thema, Klasse, Lernziel und Format bestimme ich selbst. Beispiel: Der Wasserkreislauf, 2. Klasse (6. Schulstufe)."),
+    S("ki","Arbeitsblatt in Claude","Claude erstellt das Arbeitsblatt als Word-Datei: zwei Niveaus, Lösungsschlüssel, KI-Hinweis in der Fußzeile."),
+    S("ki","Bild mit Stilvorlage","In Gemini oder Canva, ohne Beschriftungen. Das Bild wird zur Aufgabe: Die Schüler*innen beschriften die Stationen selbst."),
+    S("pruefen","Fakten und Bild prüfen","Die Word-Datei in Gemini hochladen und jede Aussage prüfen lassen. Im Bild Pfeile und Stationen kontrollieren. Was unsicher ist, prüfe ich an der Quelle."),
+    S("ki","Bild ins Arbeitsblatt einfügen","Im selben Claude-Chat das Bild hochladen und als Header ins Arbeitsblatt einfügen lassen. Claude gibt die Word-Datei neu aus."),
+    S("ki","Präsentation in Claude erstellen","Im selben Chat eine Präsentation mit 5 Folien zum Thema erstellen lassen, um sie in der Klasse zu zeigen."),
+    S("ki","Interaktiv mit Gemini Canvas","Eine Visualisierung zum Anklicken und ein Quiz zur Ergebnissicherung. Teilen per Link oder direkt in Google Classroom."),
+    S("refl","Kennzeichnen und ablegen","KI-Hinweis auf jedem Teil. Alles in einen Themenordner in der Schulcloud, Prompts und Stilvorlage dazu.")],
+   kipp:"Gemini Canvas soll das fertige Dokument layouten: Das PDF ist verrutscht, das exportierte Google Doc leer. Dateien macht Claude, Interaktives macht Canvas.",
+   weg:"Themenordner mit Arbeitsblatt, Bild, Folien, Links zu Quiz und Visualisierung, Prompt-Dokument",
+   ablage:[
+    "Schulcloud mit Schulkonto (Google Drive oder OneDrive/Teams): ein Ordner pro Fach, Klasse und Thema, z. B. Biologie / 2. Klasse / Wasserkreislauf.",
+    "Ein Prompt-Dokument im Themenordner: die verwendeten Prompts und die Stilvorlage. Nächstes Jahr änderst du nur den Inhalt.",
+    "Sprechende Dateinamen mit KI-Kennung, z. B. Wasserkreislauf_AB_2Kl_KI.docx oder Wasserkreislauf_Bild_KI-Gemini.png.",
+    "Eine gemeinsame Ablage der Fachgruppe, damit Kolleg*innen Material wiederverwenden statt neu zu erstellen.",
+    "Interaktives (Canvas-Quiz, Visualisierung) bleibt in Gemini: den Link im Themenordner speichern oder an Classroom senden.",
+    "Canva for Education hat eigene Ordner, die du mit der Fachgruppe teilen kannst.",
+    "Überblick übers ganze Jahr: das Tracking-Dashboard (Workflow 5) mit Themen, Material, Links und Status."],
+   plabel:"Schritt 2: Arbeitsblatt in Claude",
+   prompt:"Erstelle ein Arbeitsblatt für Biologie, 2. Klasse AHS (6. Schulstufe), zum Lernziel: Die Schüler*innen können den Wasserkreislauf in eigenen Worten erklären. Eine A4-Seite, vier Aufgaben von leicht nach schwer, Lösungsschlüssel auf Seite 2. Erstelle zusätzlich eine leichtere Version derselben Aufgaben. Gib beides als Word-Datei aus. Fußzeile: „Erstellt mit Unterstützung von KI (Claude), geprüft von [Name].“",
+   prompts:[
+    {l:"Schritt 2: Arbeitsblatt in Claude", t:"Erstelle ein Arbeitsblatt für Biologie, 2. Klasse AHS (6. Schulstufe), zum Lernziel: Die Schüler*innen können den Wasserkreislauf in eigenen Worten erklären. Eine A4-Seite, vier Aufgaben von leicht nach schwer, Lösungsschlüssel auf Seite 2. Erstelle zusätzlich eine leichtere Version derselben Aufgaben. Gib beides als Word-Datei aus. Fußzeile: „Erstellt mit Unterstützung von KI (Claude), geprüft von [Name].“"},
+    {l:"Schritt 3: Bild in Gemini oder Canva", t:"Stil: flache Illustration, warme Erdtöne (Ocker, Rost, Olivgrün) auf cremefarbenem Hintergrund, klare Konturen, freundlich und ruhig, Format 16:9, keine Schrift im Bild. Inhalt: der Wasserkreislauf mit Meer, Sonne, Wolken, Regen über Bergen, Fluss und Grundwasser. Pfeile zeigen die Richtung, aber ohne Beschriftungen."},
+    {l:"Schritt 4: Faktencheck in Gemini (Word-Datei hochladen)", t:"Prüfe das hochgeladene Arbeitsblatt für die 6. Schulstufe auf sachliche Fehler. Liste jede Tatsachenbehauptung einzeln auf und bewerte sie mit: stimmt, ungenau, falsch oder nicht prüfbar. Begründe kurz und nenne zu jeder Bewertung eine seriöse Quelle. Verändere den Text nicht."},
+    {l:"Schritt 4: Nachfrage in Gemini", t:"Soll ich etwas ändern?"},
+    {l:"Schritt 5: Bild einfügen in Claude (Bild im selben Chat hochladen)", t:"Füge dieses Bild als Header oben auf Seite 1 des Arbeitsblatts ein und gib die Word-Datei neu aus. Darunter die Bildquelle: „Bild: KI-generiert mit Gemini, November 2026“."},
+    {l:"Schritt 6: Präsentation in Claude", t:"Erstelle eine Präsentation mit 5 Folien zu diesem Thema, um sie in der Klasse zu zeigen."},
+    {l:"Schritt 7: Visualisierung in Gemini Canvas", t:"Erstelle eine interaktive Visualisierung des Wasserkreislaufs zum Anklicken, mit kurzen Erklärungen zu jeder Station."},
+    {l:"Schritt 7: Quiz in Gemini Canvas", t:"Erstelle ein Quiz zur Ergebnissicherung mit 6 Fragen, von leicht bis schwer, mit freundlichen Icons."}],
+   try:"Nimm ein Thema deiner nächsten Woche und mach daraus in 15 Minuten ein kleines Paket: Arbeitsblatt, Bild und Folien. Leg alles in einen Themenordner in deiner Schulcloud.",
+   label:"Erstellt mit Unterstützung von KI (Claude, Gemini), geprüft und überarbeitet von [Name], [Datum]."}
+];
+
+const INK = "#1C1A17", BEIGE = "#E7DED1";
+const ICON_PATHS = {
+  recherche:`<path d="M24 16 L72 16 L84 28 L84 92 L24 92 Z" fill="${BEIGE}"/><path d="M36 34 L64 34"/><path d="M36 46 L70 46"/><path d="M36 58 L56 58"/><circle cx="74" cy="72" r="18" fill="#FFFFFF"/><path d="M87 85 L104 102" stroke-width="7"/><path d="M66 70 Q70 63 78 65"/>`,
+  faktencheck:`<path d="M12 24 Q40 16 62 26 Q68 44 56 54 L40 56 L28 70 L30 56 Q14 54 12 42 Z" fill="${BEIGE}"/><path d="M58 52 Q84 44 106 54 Q112 72 100 82 L98 98 L86 86 Q66 88 60 76 Q54 64 58 52 Z" fill="${INK}"/><path d="M24 38 L34 38"/><path d="M40 38 L50 38"/><path d="M72 68 L80 76 L94 60" stroke="#FFFFFF" stroke-width="5"/>`,
+  bilder:`<path d="M16 26 Q60 21 104 26 L102 92 Q60 97 18 92 Z" fill="${BEIGE}"/><path d="M24 84 L46 56 L62 74 L74 62 L96 84"/><circle cx="80" cy="42" r="7" fill="${INK}"/><path d="M104 10 L104 22"/><path d="M98 16 L110 16"/><path d="M14 104 L14 112"/><path d="M10 108 L18 108"/>`,
+  arbeitsblatt:`<path d="M26 12 L80 12 L94 26 L94 108 L26 108 Z" fill="${BEIGE}"/><path d="M80 12 L80 26 L94 26"/><path d="M38 38 L44 44 L52 34"/><path d="M58 40 L82 40"/><path d="M38 58 L44 64 L52 54"/><path d="M58 60 L80 60"/><rect x="38" y="76" width="12" height="12"/><path d="M58 82 L74 82"/><path d="M70 106 L76 92 L104 64 L112 72 L84 100 Z" fill="${INK}"/>`,
+  dashboard:`<path d="M12 20 Q60 15 108 20 L106 98 Q60 103 14 98 Z" fill="${BEIGE}"/><path d="M28 84 L28 64" stroke-width="9"/><path d="M46 84 L46 50" stroke-width="9"/><path d="M64 84 L64 58" stroke-width="9"/><path d="M82 84 L82 38" stroke-width="9"/><path d="M24 40 L42 32 L58 38 L78 24 L94 30"/><circle cx="94" cy="30" r="4" fill="${INK}"/>`
+};
+ICON_PATHS.essay = `<path d="M26 12 L80 12 L94 26 L94 108 L26 108 Z" fill="${BEIGE}"/><path d="M80 12 L80 26 L94 26"/><path d="M40 30 Q36 34 38 40 M50 30 Q46 34 48 40" stroke-width="5"/><path d="M38 54 L82 54"/><path d="M38 66 L78 66"/><path d="M38 78 L82 78"/><path d="M38 90 L64 90"/>`;
+ICON_PATHS.materialpaket = `<path d="M18 44 L60 26 L102 44 L102 92 L60 108 L18 92 Z" fill="${BEIGE}"/><path d="M18 44 L60 62 L102 44"/><path d="M60 62 L60 108"/><path d="M38 35 L80 53"/><path d="M30 14 L52 14 L58 20 L58 40"/><path d="M84 12 L84 24"/><path d="M78 18 L90 18"/><path d="M30 70 L44 76"/><path d="M30 80 L40 84"/>`;
+const icon = (id, size) => `<svg class="wficon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id] || ""}</svg>`;
+
+const KEY = "lk-workflows-bewertungen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const hasAny = id => !!(store[id] && store[id].levels && Object.keys(store[id].levels).length);
+const rated = id => !!(store[id] && store[id].levels && Object.keys(store[id].levels).length === CRIT.length);
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const ttl = w => w.highlight ? `<mark class="hl">${esc(w.title)}</mark>` : esc(w.title);
+const tag = k => `<span class="tag ${k}">${esc(TAGLABEL[k])}</span>`;
+const stratLink = () => `<a href="${STRATEGY}" target="_blank" rel="noopener">KI-Strategie für Österreichs Schulen</a>`;
+
+function summary(w){
+  const r = store[w.id] || {levels:{}};
+  const lines = [`Workflow: ${w.title}`].concat(CRIT.map(c => {
+    const l = LEVELS.find(x => x.k === (r.levels || {})[c.id]);
+    return `${c.name}: ${l ? l.label : "nicht bewertet"}`;
+  }));
+  if (r.use) lines.push(`Einsatz bei mir: ${r.use}`);
+  if (r.change) lines.push(`Änderung: ${r.change}`);
+  return lines.join("\n");
+}
+const allSummary = () => WF.filter(w => hasAny(w.id)).map(summary).join("\n\n");
+const mailto = (s, b) => "mailto:?subject=" + encodeURIComponent(s) + "&body=" + encodeURIComponent(b);
+const gmail = (s, b) => "https://mail.google.com/mail/?view=cm&fs=1&su=" + encodeURIComponent(s) + "&body=" + encodeURIComponent(b);
+const outlook = (s, b) => "https://outlook.office.com/mail/deeplink/compose?subject=" + encodeURIComponent(s) + "&body=" + encodeURIComponent(b);
+const mailLinks = (label, s, b, id) => `<span class="mailgrp"${id ? ` id="${id}"` : ""}><span class="maillbl">${esc(label)}</span><a class="btn ghost sm" data-k="app" href="${mailto(s,b)}">E-Mail-App</a><a class="btn ghost sm" data-k="gmail" href="${gmail(s,b)}" target="_blank" rel="noopener">Gmail</a><a class="btn ghost sm" data-k="outlook" href="${outlook(s,b)}" target="_blank" rel="noopener">Outlook</a></span>`;
+function setMailHrefs(grp, s, b){
+  if (!grp) return;
+  grp.querySelector('[data-k="app"]').href = mailto(s, b);
+  grp.querySelector('[data-k="gmail"]').href = gmail(s, b);
+  grp.querySelector('[data-k="outlook"]').href = outlook(s, b);
+}
+async function copyText(text, el, ok){
+  try { await navigator.clipboard.writeText(text); el.textContent = ok; }
+  catch(e) { el.textContent = "Kopieren nicht möglich. Bitte den Text markieren und kopieren."; }
+}
+
+function renderSide(){
+  const side = document.getElementById("side");
+  const open = side.classList.contains("open");
+  side.innerHTML = `
+    <div class="brand">
+      <div><a class="backsite" href="/ressourcen">← Zur Website</a><a class="home" href="#home"><h1>Materialien gestalten mit KI</h1><p>Vorbereiten, prüfen, gestalten</p></a></div>
+      <div class="brandbtns"><button type="button" class="pillbtn menu-btn" id="menuBtn" aria-expanded="${open}" aria-controls="navwrap">Menü</button></div>
+    </div>
+    <div class="navwrap" id="navwrap">
+      <nav class="navgroup nav" aria-label="Start"><a href="#home" data-v="home">Start</a></nav>
+      <nav class="navgroup nav" aria-label="Grundlagen">
+        <div class="navlabel">Grundlagen</div>
+        <a href="#grundsaetze" data-v="grundsaetze">So arbeite ich</a>
+        <a href="#dos-donts" data-v="dos-donts">Dos &amp; Don'ts</a>
+        <a href="#kriterien" data-v="kriterien">Bewertungskriterien</a>
+        <a href="${LERNDESIGN}" target="_blank" rel="noopener">Lerndesign mit KI<span class="ext" aria-hidden="true">&#8599;</span></a>
+        <a href="${STRATEGY}" target="_blank" rel="noopener">KI-Strategie des BMB<span class="ext" aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <nav class="navgroup nav" aria-label="Workflows">
+        <div class="navlabel">Workflows</div>
+        ${WF.map(w => `<a href="#${w.id}" data-v="${w.id}"><span class="sq" style="background:${w.c}"></span><span>${ttl(w)}</span>${rated(w.id) ? `<span class="check" aria-label="bewertet">✓</span>` : ""}</a>`).join("")}
+      </nav>
+      <div class="legend">✓ bewertet</div>
+    </div>`;
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    const o = side.classList.toggle("open");
+    document.getElementById("menuBtn").setAttribute("aria-expanded", o ? "true" : "false");
+  });
+}
+
+function home(){
+  const n = WF.filter(w => rated(w.id)).length;
+  const next = WF.find(w => !rated(w.id));
+  const any = WF.some(w => hasAny(w.id));
+  return `<div class="wrap">
+    <h2 class="hero">Mit KI vorbereiten.</h2>
+    <p class="lead">Sieben Workflows zeigen, wie ich KI für meine eigene Arbeit nutze: recherchieren, Fakten prüfen, Bilder gestalten, Arbeitsblätter erstellen, den Überblick behalten, einen Opinion Essay vorbereiten und alles zu einem Materialpaket zusammenführen.</p>
+    <p class="sub">Jeder Workflow beginnt mit meinem eigenen Denken, enthält einen Prüfschritt und endet mit einer Kennzeichnung. Probier jeden Workflow mit deinem Schulkonto aus, bewerte ihn und nimm mit, was zu dir passt. Für die Arbeit mit Schüler*innen gibt es die <a href="${LERNDESIGN}" target="_blank" rel="noopener">Lerndesign-Workflows</a>. Grundlage für beides ist die ${stratLink()}.</p>
+    <div class="cards3">
+      <a href="#grundsaetze"><strong>So arbeite ich →</strong><span>Sechs Grundsätze, die in jedem Workflow stecken.</span></a>
+      <a href="#${WF[0].id}"><strong>Workflows lesen →</strong><span>Von der Recherche bis zum fertigen Materialpaket, jeweils mit Prompt zum Ausprobieren.</span></a>
+      <a href="#kriterien"><strong>Bewerten →</strong><span>Sechs Kriterien: Was ist stark, was ausbaufähig, was fehlt?</span></a>
+    </div>
+    <a class="plancta" href="#dos-donts"><strong>Dos &amp; Don'ts →</strong><span>Regeln für jeden KI-Einsatz: Was du frei wählen darfst, was du tun sollst und was nie in einen Chatbot gehört.</span></a>
+    <div class="progress"><span>Dein Fortschritt: <b>${n} von ${WF.length}</b> Workflows bewertet</span>${next ? `<a href="#${next.id}">Weiter: ${esc(next.title)} →</a>` : `<span>Alle Workflows bewertet.</span>`}</div>
+    ${any ? `<div class="sendrow"><button type="button" class="btn" id="copyAll">Alle Bewertungen kopieren</button>${mailLinks("Alle per E-Mail senden:", "Meine Bewertungen: Materialien gestalten mit KI", allSummary(), "")}<span class="status" id="astatus" role="status"></span></div>` : ""}
+    <h3 class="section">Die Workflows</h3>
+    <div class="wfgrid">${WF.map(w => `<a class="wfcard" style="--c:${w.c}" href="#${w.id}">
+      <span class="t"><span class="sq" style="background:${w.c}"></span>${esc(w.fuer.split(" · ")[0])}${rated(w.id) ? `<span class="done">✓ bewertet</span>` : ""}</span>
+      <div class="wfrow"><div><h4>${ttl(w)}</h4><p>${esc(w.short)}</p></div>${icon(w.id, 92)}</div></a>`).join("")}</div>
+  </div>`;
+}
+
+function grundsaetze(){
+  return `<div class="wrap">
+    <p class="kicker">Grundlagen</p>
+    <h2 class="page">So arbeite ich</h2>
+    <p class="lead">Ich nutze für fast alles drei KI-Tools, zwei davon im bezahlten Abo. Wichtiger als das Tool sind sechs Grundsätze, die in jedem Workflow stecken.</p>
+    <div class="rolegrid">${PRINCIPLES.map(p => `<div class="role" style="--c:${p.c}">
+      <h4>${esc(p.t)}</h4><p>${esc(p.p)}</p>
+      <p class="k"><b>Kipppunkt:</b> ${esc(p.k)}</p></div>`).join("")}</div>
+    <div class="sources"><p class="l">Mit Schüler*innen</p><ul>
+      <li>Für Material, das ich selbst erstelle, wähle ich das Tool frei. Sobald Schülerdaten im Spiel sind oder Schüler*innen selbst arbeiten, nur Tools mit Schullizenz und Schulkonto.</li>
+      <li>Gemini und NotebookLM gehören mit dem Workspace-for-Education-Konto zu den Kerndiensten: Eingaben werden nicht von Menschen gelesen und nicht zum Training verwendet.</li>
+    </ul></div>
+    <div class="nextprev"><a href="#home">← Start</a><a href="#dos-donts">Dos &amp; Don'ts →</a></div>
+  </div>`;
+}
+
+function dosdonts(){
+  return `<div class="wrap">
+    <p class="kicker">Grundlagen</p>
+    <h2 class="page">Dos &amp; Don'ts</h2>
+    <p class="lead">Fünf Regeln, die für jeden Workflow gelten. Kurz gesagt: Für meine Vorbereitung darf ich jedes Tool nutzen, auch privat. Sobald Schülerdaten dazukommen oder Schüler*innen selbst arbeiten, nur freigegebene Tools mit Schulkonto.</p>
+    <div class="dd">
+      <section class="ddcol do" aria-labelledby="dohead"><h3 id="dohead"><span class="ddmark" aria-hidden="true">✓</span>Do</h3>
+        ${DOS.map(d => `<div class="dditem"><h4>${esc(d.t)}</h4><p>${esc(d.p)}</p></div>`).join("")}
+        <div class="dditem"><p class="exlabel">So kann der Hinweis aussehen:</p><p><span class="aibadge">KI-generiert</span> <span class="aibadge light">Mit KI erstellt · geprüft von [Name]</span></p></div>
+      </section>
+      <section class="ddcol dont" aria-labelledby="donthead"><h3 id="donthead"><span class="ddmark" aria-hidden="true">✕</span>Don't</h3>
+        ${DONTS.map(d => `<div class="dditem"><h4>${esc(d.t)}</h4><p>${esc(d.p)}</p></div>`).join("")}
+      </section>
+    </div>
+    <p class="note" style="margin-top:22px">Rechtlicher Stand: Workshop „KI im Unterricht souverän einsetzen“ von Florian Novotny (BMB), 6. November 2026. Mehr dazu in Rechtsampel und Foto-Ampel aus dem Workshop sowie in der ${stratLink()}.</p>
+    <div class="nextprev"><a href="#grundsaetze">← So arbeite ich</a><a href="#kriterien">Bewertungskriterien →</a></div>
+  </div>`;
+}
+
+function kriterien(){
+  return `<div class="wrap">
+    <p class="kicker">Grundlagen</p>
+    <h2 class="page">Bewertungskriterien</h2>
+    <p class="lead">Sechs Fragen, mit denen du jeden Workflow für deinen Alltag prüfen kannst.</p>
+    <div class="tablebox"><table class="crit-t"><thead><tr><th>Kriterium</th><th>Prüffrage</th></tr></thead>
+    <tbody>${CRIT.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.q)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="scale">${LEVELS.map(l => `<span class="pill"><b>${esc(l.label)}</b></span>`).join("")}</div>
+    <p class="note" style="margin-top:18px">Dazu immer die offene Frage: Was würdest du an diesem Workflow für dich ändern?</p>
+    <div class="nextprev"><a href="#dos-donts">← Dos &amp; Don'ts</a><a href="#${WF[0].id}">Zum ersten Workflow →</a></div>
+  </div>`;
+}
+
+function workflow(w, i){
+  const r = store[w.id] || {levels:{}};
+  const kinds = [...new Set(w.steps.map(s => s.kind))];
+  const prev = i > 0 ? WF[i-1] : null, next = i < WF.length - 1 ? WF[i+1] : null;
+  return `<div class="wrap">
+    <div class="wfhead"><div>
+      <p class="kicker">Workflow ${i+1}</p>
+      <h2 class="page">${ttl(w)}</h2>
+      <p class="lead">${esc(w.short)}</p></div>${icon(w.id, 150)}</div>
+    <div class="meta"><span class="pill">${esc(w.fuer)}</span></div>
+    <div class="toolduo">
+      <div class="toolbox school"><p class="l">Mit Schulkonto</p><p>${esc(w.school)}</p></div>
+      <div class="toolbox alt"><p class="l">Alternativ für die eigene Vorbereitung</p><p>${esc(w.alt)}</p></div>
+    </div>
+    <div class="tags">${["ohne","ki","pruefen","lk","refl"].filter(k => kinds.includes(k)).map(tag).join("")}</div>
+    <ol class="steps">${w.steps.map((s, j) => `<li>
+      <div class="num ${s.kind}" aria-hidden="true">${j+1}</div>
+      <div class="stepbox">${tag(s.kind)}<h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div></li>`).join("")}</ol>
+    <div class="duo">
+      <div class="box kipp"><div class="l">Kipppunkt</div><p>${esc(w.kipp)}</p></div>
+      <div class="box weg"><div class="l">Nachvollziehbar durch</div><p>${esc(w.weg)}</p></div>
+    </div>
+    ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
+    ${w.ablage ? `<div class="goals"><p class="l">So behältst du den Überblick über deine Materialien</p><ul>${w.ablage.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+    <div class="trybox"><p class="l">Jetzt ausprobieren · 10 Minuten</p><p>${esc(w.try)}</p></div>
+    ${w.prompts ? `<details class="ex" open><summary>Alle Prompts</summary><div class="exbody">${w.prompts.map((p, k) => `<div class="pitem">
+      <p class="exlabel">${esc(p.l)}</p>
+      <p class="promptbox">${esc(p.t)}</p>
+      <div class="exactions"><button type="button" class="btn ghost" data-pk="${k}">Prompt kopieren</button><span class="status" id="pstatus${k}" role="status"></span></div></div>`).join("")}
+    </div></details>` : `<details class="ex" open><summary>Beispielprompt</summary><div class="exbody">
+      <p class="exlabel">${esc(w.plabel)}</p>
+      <p class="promptbox">${esc(w.prompt)}</p>
+      <div class="exactions"><button type="button" class="btn ghost" id="copyPrompt">Prompt kopieren</button><span class="status" id="pstatus" role="status"></span></div>
+    </div></details>`}
+    <details class="ex"><summary>Beispiel für den KI-Hinweis</summary><div class="exbody">
+      <p class="exlabel">So könnte der Hinweis am Ende des Materials aussehen:</p>
+      <div class="dokubox"><b>KI-Hinweis</b>${esc(w.label)}</div>
+    </div></details>
+    <section class="rate" aria-labelledby="rh">
+      <h3 id="rh">Bewerte diesen Workflow</h3>
+      <p class="hint">Deine Bewertung wird nur in deinem Browser gespeichert. Du kannst sie kopieren oder per E-Mail senden.</p>
+      ${CRIT.map(c => `<div class="crit"><div class="q"><b>${esc(c.name)}</b><span>${esc(c.q)}</span></div>
+        <div class="opts" role="group" aria-label="${esc(c.name)}">${LEVELS.map(l => `<button type="button" class="${l.k}" data-c="${c.id}" data-l="${l.k}" aria-pressed="${(r.levels || {})[c.id] === l.k}">${esc(l.label)}</button>`).join("")}</div></div>`).join("")}
+      <label class="ta" for="use">Wofür würde ich diesen Workflow nächste Woche nutzen?</label>
+      <textarea id="use" class="short" placeholder="Hier tippen">${esc(r.use || "")}</textarea>
+      <label class="ta" for="change">Was würdest du an diesem Workflow für dich ändern?</label>
+      <textarea id="change" placeholder="Hier tippen">${esc(r.change || "")}</textarea>
+      <div class="actions"><button type="button" class="btn" id="copyBtn">Bewertung kopieren</button><span class="status" id="status" role="status"></span></div>
+      <div class="actions">${mailLinks("Per E-Mail senden:", "Bewertung: " + w.title, summary(w), "mailGrp")}</div>
+    </section>
+    <div class="nextprev">${prev ? `<a href="#${prev.id}">← ${esc(prev.title)}</a>` : `<a href="#kriterien">← Bewertungskriterien</a>`}${next ? `<a href="#${next.id}">${esc(next.title)} →</a>` : `<a href="#home">Zur Übersicht →</a>`}</div>
+  </div>`;
+}
+
+function bindWorkflow(w){
+  const main = document.getElementById("main");
+  store[w.id] = store[w.id] || {levels:{}};
+  store[w.id].levels = store[w.id].levels || {};
+  const upd = () => setMailHrefs(main.querySelector("#mailGrp"), "Bewertung: " + w.title, summary(w));
+  main.querySelectorAll(".opts button").forEach(b => b.addEventListener("click", () => {
+    store[w.id].levels[b.dataset.c] = b.dataset.l;
+    main.querySelectorAll(`.opts button[data-c="${b.dataset.c}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    save(); upd(); renderSide(); markNav(w.id);
+  }));
+  const ch = main.querySelector("#change"); ch.addEventListener("input", () => { store[w.id].change = ch.value; save(); upd(); });
+  const us = main.querySelector("#use"); us.addEventListener("input", () => { store[w.id].use = us.value; save(); upd(); });
+  main.querySelector("#copyBtn").addEventListener("click", () => copyText(summary(w), main.querySelector("#status"), "Kopiert. Du kannst es jetzt im Padlet einfügen."));
+  const cp = main.querySelector("#copyPrompt");
+  if (cp) cp.addEventListener("click", () => copyText(w.prompt, main.querySelector("#pstatus"), "Kopiert."));
+  main.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => copyText(w.prompts[+b.dataset.pk].t, main.querySelector("#pstatus" + b.dataset.pk), "Kopiert.")));
+}
+
+function markNav(v){
+  document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+}
+
+function render(scroll){
+  const v = (location.hash || "#home").slice(1);
+  const main = document.getElementById("main");
+  const i = WF.findIndex(w => w.id === v);
+  renderSide();
+  if (i >= 0) { main.innerHTML = workflow(WF[i], i); bindWorkflow(WF[i]); }
+  else if (v === "grundsaetze") main.innerHTML = grundsaetze();
+  else if (v === "kriterien") main.innerHTML = kriterien();
+  else if (v === "dos-donts") main.innerHTML = dosdonts();
+  else {
+    main.innerHTML = home();
+    const ca = main.querySelector("#copyAll");
+    if (ca) ca.addEventListener("click", () => copyText(allSummary(), main.querySelector("#astatus"), "Kopiert."));
+  }
+  markNav(i >= 0 ? WF[i].id : (["grundsaetze","kriterien","dos-donts"].includes(v) ? v : "home"));
+  
+  if (scroll !== false) { document.getElementById("side").classList.remove("open"); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", () => render(true));
+render(true);
+
+</script>
+</body>
+</html>

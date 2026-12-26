@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acht Workflows für den Unterricht: Wie KI eine Unterrichtssequenz unterstützt, ohne das Denken zu übernehmen. Von Alicia Bankhofer.">
+<link rel="canonical" href="https://bankhoferedu.com/lerndesign-mit-ki">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lerndesign mit KI: Workflows">
+<meta property="og:description" content="Acht Workflows für den Unterricht: Wie KI eine Unterrichtssequenz unterstützt, ohne das Denken zu übernehmen. Von Alicia Bankhofer.">
+<meta property="og:url" content="https://bankhoferedu.com/lerndesign-mit-ki">
+<meta property="og:image" content="https://bankhoferedu.com/img/share.png">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<title>Lerndesign mit KI: Workflows</title>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-ext-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'IBM Plex Sans';src:url(/fonts/plex-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Playfair Display';src:url(/fonts/playfair-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.backsite{display:inline-block;margin:0 0 12px;font-size:15px;font-weight:600;padding:6px 0}
+:root{
+  --bg:#F2F0EB; --surface:#FFFFFF; --ink:#1C1A17; --muted:#57524B; --line:#D9D5CC; --soft:#E9E6DF;
+  --accent:#A8471F; --accent-ink:#8A3816;
+  --olive:#556B2F; --rust:#A8471F; --brown:#4A3426; --mustard:#D9A425; --burg:#7A2B2B; --orange:#D97B29;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)} a:hover{color:var(--accent-ink)}
+button{font:inherit}
+.layout{display:flex;min-height:100vh}
+.side{width:300px;flex-shrink:0;border-right:1px solid var(--line);background:var(--bg);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.brand{padding:26px 22px 20px;border-bottom:1px solid var(--line)}
+.brand a.home{text-decoration:none;color:var(--ink)}
+.brand h1{margin:0;font-size:19px;font-weight:700;line-height:1.25}
+.brand p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.brandbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pillbtn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.pillbtn:hover{background:var(--soft)}
+.menu-btn{display:none}
+.langsw{display:flex;gap:4px}
+.pillbtn.lb{padding:7px 10px;min-width:44px;font-weight:600}
+.pillbtn.lb[aria-pressed="true"]{background:var(--ink);color:#fff}
+.navgroup{padding:14px 0;border-bottom:1px solid var(--line)}
+.navlabel{padding:0 22px 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav a{display:flex;align-items:center;gap:12px;padding:9px 22px;text-decoration:none;color:var(--ink);font-size:16px;min-height:44px}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current="page"]{background:var(--soft);font-weight:600}
+mark.hl{background:linear-gradient(transparent 12%, #FFE45C 12%, #FFE45C 88%, transparent 88%);color:inherit;padding:0 .15em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p.star,.wfcard p.star{margin:4px 0 10px;font-size:14px;color:var(--muted);font-style:italic}
+.sq{width:12px;height:12px;flex-shrink:0;display:inline-block}
+.nav .check{margin-left:auto;color:var(--olive);font-weight:700}
+.nav .ext{margin-left:auto;color:var(--muted)}
+.legend{padding:14px 22px;font-size:13px;color:var(--muted);margin-top:auto}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+main{flex:1}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 56px 72px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+.hero{font-size:clamp(42px,7vw,92px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0 0 26px}
+h2.page{font-size:clamp(30px,4.5vw,52px);font-weight:500;line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:820px;margin:0 0 18px}
+.sub{font-size:16px;color:var(--muted);max-width:820px;margin:0 0 36px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface)}
+.cards3 a{display:block;padding:26px 28px;text-decoration:none;color:var(--ink);border-top:4px solid var(--accent)}
+.cards3 a + a{border-left:1px solid var(--line)}
+.cards3 a:hover{background:#FBFAF7}
+.cards3 strong{display:block;color:var(--accent);font-size:20px;font-weight:600;margin-bottom:10px}
+.cards3 span{color:var(--muted);font-size:16px}
+.progress{margin:36px 0 18px;background:var(--surface);border:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.sendrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 40px}
+h3.section{font-size:26px;font-weight:600;margin:40px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.wfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wfcard{display:block;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);padding:22px 26px;text-decoration:none;color:var(--ink)}
+.wfcard:hover{background:#FBFAF7}
+.wfcard .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.wfcard h4{margin:12px 0 8px;font-size:21px;font-weight:500;line-height:1.3}
+.wfcard p{margin:0;font-size:15px;color:var(--muted)}
+.wfcard .done{margin-left:auto;font-size:14px;color:var(--olive);font-weight:600;white-space:nowrap}
+.wfrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.wfrow .wficon{flex-shrink:0;margin:-6px -6px -8px 0}
+.wfhead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.wfhead .wficon{flex-shrink:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.pill{font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted)}
+.pill b{color:var(--ink);font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tag{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;color:#fff;white-space:nowrap;display:inline-block}
+.tag.ohne{background:var(--olive)} .tag.ki{background:var(--rust)} .tag.pruefen{background:var(--burg)} .tag.lk{background:var(--brown)} .tag.refl{background:var(--mustard);color:var(--ink)}
+ol.steps{list-style:none;margin:0 0 34px;padding:0}
+ol.steps li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding-bottom:18px}
+ol.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--line)}
+.num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
+.num.ohne{background:var(--olive)} .num.ki{background:var(--rust)} .num.pruefen{background:var(--burg)} .num.lk{background:var(--brown)} .num.refl{background:var(--mustard);color:var(--ink)}
+.stepbox{background:var(--surface);border:1px solid var(--line);padding:16px 20px}
+.stepbox .tag{margin-bottom:8px}
+.stepbox h4{margin:0 0 4px;font-size:19px;font-weight:600}
+.stepbox p{margin:0;color:var(--muted);font-size:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:14px}
+.box{padding:18px 22px;border:1px solid var(--line);background:var(--surface)}
+.box.kipp{background:#FBEBDD;border-color:var(--orange)}
+.box .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.box.kipp .l{color:var(--accent-ink)} .box.weg .l{color:var(--olive)}
+.box p{margin:0;font-size:17px}
+.note{font-size:15px;color:var(--muted);margin:0 0 26px}
+.plan .field{margin:0 0 22px}
+.plan label.ta{display:block}
+.plan input[type=text],.plan select{width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}
+.plan .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.plan .pstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin:0 0 16px}
+.plan .pstep .num{margin-top:4px}
+.plan .pstep select{width:auto;margin:0 0 6px;padding:6px 10px;font-size:15px}
+.plan .pstep textarea{margin-top:0;min-height:70px}
+.plan .rolehint{font-size:15px;color:var(--muted);margin:6px 0 0}
+.pchecks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+.pchecks span{font-size:15px;padding:5px 12px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.pchecks span.ok{border-color:#3F5F4A;color:#3F5F4A;font-weight:600}
+.plancta{display:block;margin:30px 0 0;padding:22px 26px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);text-decoration:none;color:var(--ink)}
+.plancta strong{display:block;color:var(--accent);font-size:20px;font-weight:600;margin-bottom:6px}
+.plancta span{color:var(--muted);font-size:16px}
+.offlinks{background:var(--surface);border:1px solid var(--line);border-left:5px solid #5A3E5C;padding:16px 22px;margin:0 0 22px}
+.offlinks .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#5A3E5C;margin:0 0 6px}
+.offlinks ul{margin:0;padding-left:20px;font-size:16px}
+.offlinks li{margin:3px 0}
+@media (max-width:700px){.plan .row2{grid-template-columns:1fr}}
+.goals{background:var(--surface);border:1px solid var(--line);border-left:5px solid #3F5F4A;padding:16px 22px;margin:0 0 22px}
+.goals .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#3F5F4A;margin:0 0 6px}
+.goals ul{margin:0;padding-left:20px;font-size:16px}
+.goals li{margin:3px 0}
+.goals .notgoal{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.muster{margin:6px 0 30px}
+.muster h3{font-size:24px;font-weight:600;margin:0 0 4px}
+.muster .hint{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:820px}
+.mrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:start}
+.slide{position:relative;aspect-ratio:16/9;background:#FFF8EE;border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.04);overflow:hidden;color:#2E2118}
+.slide.recipe{display:grid;grid-template-columns:44% 56%}
+.simg{background:#F6E3C8;display:flex;align-items:center;justify-content:center;position:relative}
+.scap{position:absolute;left:10px;bottom:8px;font-size:11px;color:#5B4636;background:rgba(255,248,238,.85);padding:2px 6px}
+.stext{padding:18px 22px 14px;display:flex;flex-direction:column;min-width:0}
+.skick{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B5542B;font-weight:600}
+.stitle{margin:2px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.05;color:#2E2118}
+.stitle.sm{font-size:26px;margin-bottom:6px}
+.smeta{margin:4px 0 8px;font-size:12px;color:#6B5646}
+.shead{margin:6px 0 3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#B5542B}
+.sing{margin:0;padding-left:16px;font-size:12px;line-height:1.35;columns:2;column-gap:18px}
+.ssteps{margin:0;padding-left:18px;font-size:12px;line-height:1.35}
+.spage{position:absolute;right:10px;bottom:6px;font-size:10px;color:#776453}
+.slide.sources{padding:22px 28px}
+.slist{margin:0;padding-left:16px;font-size:12.5px;line-height:1.45}
+.sdoc{margin:0;font-size:12.5px;line-height:1.5;background:#F6E3C8;padding:10px 12px;border-left:4px solid #B5542B}
+.mnotes{background:var(--surface);border:1px solid var(--line);padding:14px 18px}
+.mnotes .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--olive);margin:0 0 6px}
+.mnotes ul{margin:0;padding-left:18px;font-size:15px}
+.mnotes li{margin:4px 0}
+details.ex.teacher{margin:0 0 12px;border-left:5px solid var(--brown)}
+details.ex.cls{border-left-color:var(--olive);margin-bottom:22px}
+.ctask{font-weight:600;font-size:17px;margin:0 0 8px}
+.csteps{margin:0 0 12px;padding-left:22px;font-size:16px}
+.csteps li{margin:4px 0}
+.crules{background:var(--bg);padding:10px 14px;margin:0 0 12px;font-size:15px}
+.crules p{margin:3px 0}
+.cdoc{border-left:4px solid var(--olive);padding:4px 14px;font-size:15px}
+.cdoc p{margin:4px 0}
+.cdoc .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--olive)}
+.cdoc ul{margin:4px 0;padding-left:20px}
+.tlist{margin:0;padding-left:20px;font-size:16px}
+.tlist li{margin:5px 0}
+details.ex{background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+details.ex summary{cursor:pointer;padding:12px 20px;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::after{content:"+";font-size:22px;color:var(--accent);font-weight:400}
+details.ex[open] summary::after{content:"\2212"}
+details.ex .exbody{padding:0 20px 18px}
+.exlabel{font-size:13px;color:var(--muted);margin:0 0 8px}
+.promptbox{background:var(--bg);border-left:4px solid var(--rust);padding:14px 16px;font-size:16px;margin:0}
+.dokubox{background:var(--bg);border-left:4px solid var(--olive);padding:14px 16px;font-size:16px;margin:0}
+.dokubox b{display:block;margin-bottom:4px}
+.exactions{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rate{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 28px;margin-top:28px}
+.rate h3{margin:0 0 4px;font-size:24px;font-weight:600}
+.rate .hint{margin:0 0 20px;color:var(--muted);font-size:15px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--soft)}
+.crit .q b{display:block;font-weight:600;font-size:16px}
+.crit .q span{font-size:14px;color:var(--muted)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;font-size:14px;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--muted)}
+.opts button[aria-pressed="true"].s{background:var(--olive);border-color:var(--olive);color:#fff}
+.opts button[aria-pressed="true"].a{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+.opts button[aria-pressed="true"].f{background:var(--burg);border-color:var(--burg);color:#fff}
+label.ta{display:block;margin-top:18px;font-weight:600;font-size:16px}
+textarea.short{min-height:60px}
+textarea{width:100%;min-height:96px;margin-top:8px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);resize:vertical}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 18px;cursor:pointer;min-height:44px;font-weight:600;text-decoration:none}
+.btn:hover{color:#fff;background:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:#FBEBDD;color:var(--accent-ink)}
+.status{font-size:14px;color:var(--olive)}
+.mailgrp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.maillbl{font-size:15px;color:var(--muted);font-weight:600}
+.btn.sm{padding:8px 14px;font-size:15px}
+.nextprev{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.role{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);padding:22px 26px}
+.role h4{margin:0 0 4px;font-size:22px;font-weight:600}
+.role .who{font-size:14px;color:var(--muted);margin:0 0 12px}
+.role p{margin:0 0 10px;font-size:16px}
+.role .k{font-size:15px;background:#FBEBDD;padding:10px 12px;margin:0}
+.role .k b{color:var(--accent-ink)}
+.sources{background:var(--surface);border:1px solid var(--line);padding:16px 22px;margin:30px 0 0;max-width:820px}
+.sources .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.sources ul{margin:0;padding-left:20px;font-size:16px}
+.sources li{margin:4px 0}
+.tablebox{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table.crit-t{width:100%;border-collapse:collapse;min-width:560px}
+.crit-t th,.crit-t td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.crit-t th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#FBFAF7}
+.crit-t td:first-child{font-weight:600}
+.scale{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+footer.site{border-top:1px solid var(--line)}
+footer.site .wrap{padding-top:22px;padding-bottom:30px;font-size:14px;color:var(--muted)}
+footer.site p{margin:2px 0}
+@media (max-width:900px){
+  .layout{display:block}
+  .side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 16px}
+  .brandbtns{margin-top:0;flex-shrink:0}
+  .menu-btn{display:inline-flex;align-items:center}
+  .side .navwrap{display:none}
+  .side.open .navwrap{display:block}
+  .legend{display:none}
+  .wrap{padding:30px 18px 56px}
+  .cards3{grid-template-columns:1fr}
+  .cards3 a + a{border-left:0;border-top:1px solid var(--line)}
+  .wfgrid,.rolegrid,.duo{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr}
+  .wfhead .wficon{width:88px;height:88px}
+  .wfrow .wficon{width:72px;height:72px}
+  ol.steps li{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .num{width:44px;height:44px;font-size:18px}
+  ol.steps li:not(:last-child)::before{left:21px;top:44px}
+  .rate{padding:20px 18px}
+  .mrow{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .slide{aspect-ratio:auto}
+  .slide.recipe{grid-template-columns:1fr}
+  .simg{padding:16px 0 26px}
+  .simg svg{width:46% !important}
+}
+@media (max-width:420px){
+  .brand h1{font-size:17px}
+  .brand p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <div class="col">
+    <main id="main" tabindex="-1"></main>
+    <footer class="site"><style>.unidisc{max-width:900px;margin:0 auto;padding:24px 20px 32px;text-align:center;font-size:13px;line-height:1.6;color:light-dark(#555B4E,#C9CDC2)}.unidisc p{margin:0;font-size:13px;color:inherit;max-width:none}.unidisc a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:400;display:inline-block;padding:4px 2px}.unidisc>div{display:none}html[lang=de] .unidisc>div[lang=de],html[lang=en] .unidisc>div[lang=en],html[lang=cs] .unidisc>div[lang=cs]{display:block}</style><div class="unidisc" role="group" aria-label="Disclaimer"><div lang="de"><p>Ideen, Konzept und Prüfung: Alicia Bankhofer. Tool: Claude.</p><p>Lizenz: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Zuletzt aktualisiert: 26. Dezember 2026.</p><p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div><div lang="en"><p>Ideas, concept and review: Alicia Bankhofer. Tool: Claude.</p><p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Last updated: 26 December 2026.</p><p><a href="/impressum#en">Imprint</a> · <a href="/datenschutz#en">Privacy</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div><div lang="cs"><p>Nápady, koncept a kontrola: Alicia Bankhofer. Nástroj: Claude.</p><p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/deed.cs">CC BY 4.0</a>. Poslední aktualizace: 26. prosince 2026.</p><p><a href="/impressum#en">Impressum</a> · <a href="/datenschutz#en">Ochrana údajů</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div></div></footer>
+  </div>
+</div>
+
+<script>
+const L = (de, en) => ({de, en});
+const STRATEGY = "https://www.bmb.gv.at/Themen/schule/zrp/ki.html";
+/* Bei jeder Änderung aktualisieren */
+const LAST_UPDATED = {de:"26. Dezember 2026", en:"26 December 2026", cs:"26. prosince 2026"};
+let lang = "de";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch(e) {}
+try { const s = localStorage.getItem("lerndesign-lang"); if (s === "en" || s === "de" || s === "cs") lang = s; } catch(e) {}
+if (location.hash === "#en") lang = "en";
+const CS = {"Selbst planen": "Vlastní plánování", "Eigenen Workflow planen": "Naplánovat vlastní workflow", "Alle Workflows folgen demselben Muster: ohne KI, mit KI, prüfen, reflektieren. Plane damit eine Sequenz für deinen Unterricht.": "Všechny workflowy mají stejný vzorec: bez AI, s AI, kontrola, reflexe. Naplánujte podle něj sekvenci pro svou výuku.", "Eigenen Workflow planen →": "Naplánovat vlastní workflow →", "Eine Vorlage mit fünf Schritten, Rolle und Kipppunkt.": "Šablona s pěti kroky, rolí a bodem zlomu.", "Thema, Fach und Klasse": "Téma, předmět a třída", "Lernziel: Was sollen die Schüler*innen am Ende können?": "Výukový cíl: Co mají žáci na konci umět?", "Rolle der KI": "Role AI", "Bitte wählen": "Vyberte prosím", "Schritte": "Kroky", "Schritt": "Krok", "Kipppunkt: Wann übernimmt die KI das Denken?": "Bod zlomu: Kdy AI převezme myšlení?", "Typischer Kipppunkt dieser Rolle:": "Typický bod zlomu této role:", "z. B. Vorwissen sammeln, eine erste eigene Fassung erstellen": "např. shromáždit předchozí znalosti, vytvořit první vlastní verzi", "Was übernimmt die KI, und was nicht?": "Co přebírá AI a co ne?", "Wie prüfen die Schüler*innen das Ergebnis der KI?": "Jak žáci ověří výstup AI?", "z. B. das eigene Produkt fertigstellen": "např. dokončit vlastní produkt", "z. B. Was war meine eigene Leistung?": "např. Co byl můj vlastní přínos?", "Phase ohne KI vor der KI": "Fáze bez AI před AI", "Prüfschritt": "Kontrolní krok", "Reflexion am Ende": "Reflexe na konci", "Deine Planung wird nur in deinem Browser gespeichert. Du kannst sie kopieren oder per E-Mail senden.": "Váš plán se ukládá jen ve vašem prohlížeči. Můžete ho zkopírovat nebo poslat e-mailem.", "Planung kopieren": "Kopírovat plán", "Leeren": "Vymazat", "Klicke noch einmal, um alles zu löschen.": "Klikněte ještě jednou pro smazání všeho.", "Mein Workflow: ": "Můj workflow: ", "ohne Titel": "bez názvu", "Offizielle Unterlagen": "Oficiální materiály", "Beurteilungsraster B2 und Begleitmaterialien (BMB, überarbeitete Version 2023)": "Hodnoticí škála B2 a doprovodné materiály (BMB, revidovaná verze 2023)", "Beurteilungsraster B1 und Begleitmaterialien, z. B. für die zweite lebende Fremdsprache (BMB, überarbeitete Version 2023)": "Hodnoticí škála B1 a doprovodné materiály, např. pro druhý cizí jazyk (BMB, revidovaná verze 2023)", "Lerndesign mit KI": "Design výuky s AI", "Workflows mit KI": "Workflowy s AI", "English": "Deutsch", "Seite auf Englisch anzeigen": "Zobrazit stránku v němčině", "Menü": "Menu", "Start": "Úvod", "Grundlagen": "Základy", "Die vier Rollen": "Čtyři role", "Bewertungskriterien": "Hodnoticí kritéria", "KI-Strategie des BMB": "Strategie AI (BMB)", "KI-Strategie für Österreichs Schulen": "Strategie AI pro rakouské školy", "✓ bewertet": "✓ hodnoceno", "Lerndesign mit KI.": "Design výuky s AI.", "Acht Workflows zeigen, wie KI eine Unterrichtssequenz unterstützt, ohne das Denken zu übernehmen.": "Osm workflowů ukazuje, jak může AI podpořit výukovou sekvenci, aniž by převzala myšlení.", "Jeder Workflow wechselt zwischen Phasen ohne KI und mit KI, enthält eine Prüfung der KI-Ergebnisse und endet mit einer Reflexion. Lies die Workflows, bewerte sie mit den Kriterien und überlege, was du für deinen Unterricht übernimmst. Grundlage ist die": "Každý workflow střídá fáze bez AI a fáze s AI, obsahuje kontrolu výstupů AI a končí reflexí. Přečtěte si workflowy, ohodnoťte je podle kritérií a rozhodněte se, co převezmete do své výuky. Vycházejí ze", "Die Rollen kennen →": "Poznat role →", "Kentaur, Cyborg, Sparring-Partner und Coach/Tutor: Wer denkt, und was übernimmt die KI?": "Kentaur, kyborg, sparingový partner a kouč/tutor: kdo myslí a co přebírá AI?", "Workflows lesen →": "Číst workflowy →", "Acht Sequenzen, von Referat und Literatur bis Rezeptbuch und Matura-Textsorten.": "Osm sekvencí, od referátu a literatury po kuchařku a maturitní slohové útvary.", "Bewerten →": "Hodnotit →", "Sechs Kriterien aus der KI-Strategie. Was ist stark, was ausbaufähig, was fehlt?": "Šest kritérií ze strategie AI. Co je silné, co je třeba zlepšit, co chybí?", "Dein Fortschritt:": "Váš postup:", "von": "z", "Workflows bewertet": "workflowů ohodnoceno", "Weiter:": "Dále:", "Alle Workflows bewertet.": "Všechny workflowy ohodnoceny.", "Alle Bewertungen kopieren": "Kopírovat všechna hodnocení", "Alle per E-Mail senden:": "Poslat vše e-mailem:", "Kopiert.": "Zkopírováno.", "Kopieren nicht möglich. Bitte den Text markieren und kopieren.": "Kopírování zde není možné. Označte prosím text a zkopírujte ho.", "Die Workflows": "Workflowy", "Die Rolle hängt weniger vom Tool ab als davon, wer denkt.": "Role závisí méně na nástroji než na tom, kdo myslí.", "Zum Weiterlesen": "Další četba", "Inzwischen auch 2026 in Organization Science veröffentlicht.": "Od roku 2026 publikováno také v Organization Science.", "Kipppunkt": "Bod zlomu", "← Start": "← Úvod", "Sechs Kriterien, abgeleitet aus der": "Šest kritérií odvozených ze", "Kriterium": "Kritérium", "Prüffrage": "Kontrolní otázka", "Bezug": "Zdroj", "erfüllt": "splněno", "teilweise": "částečně", "nicht erkennbar": "není patrné", "Dazu immer die offene Frage: Was würdest du an diesem Workflow ändern?": "Vždy přidejte otevřenou otázku: co byste na tomto workflowu změnili?", "Zum ersten Workflow →": "K prvnímu workflowu →", "Rolle:": "Role:", "Arbeitsweg sichtbar": "Viditelný postup", "Beispielprompt": "Ukázkový prompt", "Prompt kopieren": "Kopírovat prompt", "Beispiel für die KI-Dokumentation": "Příklad uvedení použití AI", "So könnte die KI-Angabe einer Schülerin oder eines Schülers aussehen:": "Takto může vypadat uvedení použití AI od žáka nebo žákyně:", "KI-Angabe": "Uvedení použití AI", "Bewerte diesen Workflow": "Ohodnoťte tento workflow", "Deine Bewertung wird nur in deinem Browser gespeichert. Du kannst sie kopieren oder per E-Mail senden.": "Vaše hodnocení se ukládá jen ve vašem prohlížeči. Můžete ho zkopírovat nebo poslat e-mailem.", "Welche Tool(s) würde ich nutzen, und sind sie für den Einsatz mit Schüler*innen freigegeben?": "Jaký nástroj (nástroje) bych použil/a a jsou schválené pro práci se žáky?", "Tool(s)": "Nástroj(e)", "* Aus meiner Unterrichtspraxis": "* Z mé vlastní výuky", "Hinweise für die Lehrkraft": "Pokyny pro učitele", "Arbeitsauftrag für die Klasse": "Zadání pro třídu", "KI erlaubt:": "AI povolena:", "Nicht erlaubt:": "Není povoleno:", "So dokumentierst du deinen KI-Einsatz": "Jak dokumentovat použití AI", "Schreib am Ende eine KI-Angabe mit drei Sätzen:": "Na konci napište uvedení použití AI ve třech větách:", "Wofür habe ich KI genutzt, und mit welchem Tool?": "K čemu jsem AI použil/a a s jakým nástrojem?", "Was habe ich geprüft oder geändert?": "Co jsem zkontroloval/a nebo změnil/a?", "Was ist meine eigene Arbeit?": "Co je moje vlastní práce?", "Füge den Chatverlauf als Link oder Screenshot bei.": "Přiložte průběh chatu jako odkaz nebo snímek obrazovky.", "Arbeitsauftrag kopieren": "Kopírovat zadání", "Was würdest du an diesem Workflow ändern?": "Co byste na tomto workflowu změnili?", "Hier tippen": "Pište sem", "Bewertung kopieren": "Kopírovat hodnocení", "Per E-Mail senden:": "Poslat e-mailem:", "E-Mail-App": "E-mailová aplikace", "Zur Übersicht →": "Zpět na přehled →", "nicht bewertet": "neohodnoceno", "Änderung": "Změna", "Bewertung: ": "Hodnocení: ", "Meine Bewertungen: Workflows mit KI": "Moje hodnocení: Workflowy s AI", "Zuletzt aktualisiert:": "Naposledy aktualizováno:", "Lernziele": "Výukové cíle", "Musterlösung": "Vzorové řešení", "So könnte eine Rezeptfolie und die Quellenfolie aussehen. Das Foto ist hier eine Zeichnung als Platzhalter, im echten Rezeptbuch steht ein eigenes oder frei lizenziertes Foto.": "Takto může vypadat snímek s receptem a snímek se zdroji. Fotografie je zde kreslený zástupný obrázek; ve skutečné kuchařce je vlastní nebo volně licencovaná fotografie.", "Design-Checkliste erfüllt": "Kontrolní seznam designu splněn", "Sauber dokumentiert": "Řádně zdokumentováno", "Ideen, Konzept und Prüfung: Alicia Bankhofer. Tool: Claude.": "Nápady, koncept a kontrola: Alicia Bankhofer. Nástroj: Claude.", "Zur Website": "Na web", "Ohne KI": "Bez AI", "Mit KI": "S AI", "Prüfen": "Kontrola", "Lehrkraft": "Učitel/ka", "Reflexion": "Reflexe", "stark": "silné", "ausbaufähig": "zlepšit", "fehlt": "chybí", "Kentaur": "Kentaur", "Der Mensch denkt, die KI übernimmt eine klar abgegrenzte Nebenaufgabe.": "Myslí člověk, AI přebírá jasně vymezený vedlejší úkol.", "Klare Arbeitsteilung: Die Schüler*innen planen, urteilen und werten aus. Die KI formatiert, visualisiert oder gestaltet.": "Jasné rozdělení práce: žáci plánují, posuzují a vyhodnocují. AI formátuje, vizualizuje nebo graficky zpracovává.", "Die Nebenaufgabe wächst, bis die KI auch das Urteil übernimmt.": "Vedlejší úkol roste, až AI převezme i posuzování.", "Cyborg": "Kyborg", "Mensch und KI sind verwoben.": "Člověk a AI jsou propojeni.", "Mensch und KI arbeiten so eng verzahnt, dass ihre Anteile kaum zu trennen sind. Das Ergebnis entsteht im ständigen Hin und Her. Das ist effizient, aber riskant: Wer die Kompetenz noch nicht beherrscht, überspringt sie. Deshalb gilt: erst wenn die Grundkompetenz sitzt und der Prozess dokumentiert wird.": "Člověk a AI spolupracují tak těsně, že jejich podíly lze sotva oddělit. Výsledek vzniká v neustálé výměně. Je to efektivní, ale riskantní: kdo dovednost ještě neovládá, přeskočí ji. Proto platí: až když základní dovednost sedí a postup je zdokumentovaný.", "Ohne gesicherte Kompetenz wird daraus Skill Skipping.": "Bez jisté dovednosti se z toho stane přeskakování dovedností (skill skipping).", "Sparring-Partner": "Sparingový partner", "Der Mensch denkt, die KI greift an.": "Myslí člověk, AI oponuje.", "Die KI liefert Gegenpositionen und kritische Rückfragen. Die Schüler*innen schärfen damit ihre eigene Position.": "AI přináší protiargumenty a kritické otázky. Žáci s nimi zpřesňují vlastní postoj.", "Der Sparring-Partner wird zum Ghostwriter.": "Ze sparingového partnera se stane ghostwriter.", "Coach/Tutor": "Kouč/tutor", "Der Mensch denkt, die KI gibt Impulse.": "Myslí člověk, AI dává podněty.", "Keine Lösungen, nur Hinweise und Rückfragen in kleinen Schritten.": "Žádná řešení, jen nápovědy a otázky v malých krocích.", "Der Tutor verrät doch die Lösung.": "Tutor nakonec řešení prozradí.", "Nutzen": "Přínos", "Lernen die Schüler*innen dadurch mehr oder besser als ohne KI?": "Učí se žáci díky tomu více nebo lépe než bez AI?", "Prinzip 1": "Princip 1", "Kompetenz zuerst": "Nejdřív kompetence", "Gibt es Phasen ohne KI, bevor die KI ins Spiel kommt?": "Jsou zde fáze bez AI, než přijde na řadu AI?", "Prinzip 3": "Princip 3", "Klare Rolle": "Jasná role", "Ist klar, wer denkt und was die KI übernimmt?": "Je jasné, kdo myslí a co přebírá AI?", "Rollen": "Role", "Zeigt der Workflow den Weg, nicht nur das Produkt?": "Ukazuje workflow postup, nejen výsledek?", "Prinzip 4": "Princip 4", "Rechtlich sauber": "Právně v pořádku", "Keine Schülerdaten in privaten Tools, KI-Inhalte gekennzeichnet?": "Žádná data žáků v soukromých nástrojích, obsah z AI označen?", "Rechtsampel": "Právní semafor", "Umsetzbar": "Proveditelné", "Passt das zu meiner Klasse, meiner Zeit, unseren Tools?": "Hodí se to do mé třídy, mého času a našich nástrojů?", "Alltag": "Školní praxe", "Bereite ein Referat von fünf Minuten zu [Thema] vor.": "Připrav si pětiminutový referát na téma [téma].", "Sammle in einer Mindmap, was du schon weißt, und formuliere eine Leitfrage.": "Sepiš do myšlenkové mapy, co už víš, a zformuluj hlavní otázku.", "Recherchiere im Notizbuch deiner Lehrkraft. Prüfe jede Information, die du verwendest, in der Originalquelle.": "Vyhledávej v notebooku od své vyučující. Každou informaci, kterou použiješ, ověř v původním zdroji.", "Erstelle deine Gliederung selbst. Die KI darf dir höchstens drei Rückfragen dazu stellen.": "Osnovu si vytvoř sám/sama. AI ti k ní smí položit nejvýš tři otázky.", "Lass dir von der KI fünf kritische Fragen stellen und bereite deine Antworten vor.": "Nech si od AI položit pět kritických otázek a připrav si odpovědi.", "Halte dein Referat und beantworte die Fragen aus der Klasse.": "Přednes referát a odpověz na otázky třídy.", "Schritte 2, 3 und 4": "Kroky 2, 3 a 4", "Folien oder Texte von der KI schreiben lassen": "Nechat AI psát snímky nebo texty", "Vorab ein NotebookLM-Notizbuch mit drei bis fünf geprüften Quellen anlegen und den Link teilen.": "Předem založte notebook v NotebookLM se třemi až pěti ověřenými zdroji a sdílejte odkaz.", "Den Coach-Prompt vorgeben oder als Gem bzw. Assistent einrichten, damit die KI keine fertige Gliederung liefert.": "Zadejte prompt pro kouče nebo ho nastavte jako Gem či asistenta, aby AI nedodala hotovou osnovu.", "Zeitbedarf: drei bis vier Einheiten inklusive Präsentation.": "Časová náročnost: tři až čtyři hodiny včetně prezentace.", "Beurteilt werden Referat und Fragerunde, nicht die Fragen der KI.": "Hodnoťte referát a diskusi, ne otázky AI.", "Referat vorbereiten": "Příprava referátu", "Vom eigenen Thema zum Probepublikum": "Od vlastního tématu ke zkušebnímu publiku", "Alle Fächer · Unterstufe und Oberstufe": "Všechny předměty · nižší a vyšší stupeň", "Coach/Tutor und Sparring-Partner": "Kouč/tutor a sparingový partner", "Thema eingrenzen": "Vymezit téma", "Vorwissen als Mindmap sammeln, eine Leitfrage formulieren.": "Shromáždit předchozí znalosti v myšlenkové mapě a zformulovat hlavní otázku.", "Tutor": "Tutor", "Recherchieren": "Vyhledávání", "In einem NotebookLM-Notizbuch mit Quellen, die die Lehrkraft ausgewählt hat, Fragen stellen.": "Klást otázky v notebooku NotebookLM se zdroji, které vybrala vyučující.", "Aussagen prüfen": "Ověřit tvrzení", "Jede Information, die ins Referat kommt, an der Originalquelle nachprüfen.": "Každou informaci, která jde do referátu, ověřit v původním zdroji.", "Coach": "Kouč", "Gliederung schärfen": "Zpřesnit osnovu", "Die Schüler*innen gliedern selbst. Die KI gibt nur Rückfragen, keine fertige Gliederung.": "Žáci si osnovu vytvářejí sami. AI jen klade otázky a nedodává hotovou osnovu.", "Sparring": "Sparing", "Probepublikum": "Zkušební publikum", "Die KI stellt fünf kritische Fragen. Die Schüler*innen bereiten Antworten vor.": "AI položí pět kritických otázek. Žáci si připraví odpovědi.", "Präsentieren und reflektieren": "Prezentovat a reflektovat", "Referat mit Fragerunde. Ein Satz dazu: Was war meine eigene Leistung?": "Referát s diskusí. K tomu jedna věta: Co byl můj vlastní přínos?", "Die KI schreibt die Folien.": "AI napíše snímky.", "Mindmap, geprüfte Quellen, Gliederungsversionen, Fragenliste": "Myšlenková mapa, ověřené zdroje, verze osnovy, seznam otázek", "Coach, Schritt 4": "Kouč, krok 4", "Du bist mein Coach für ein Referat über [Thema] in der [6.] Klasse. Hier ist meine Gliederung: [Gliederung]. Schreib keine eigene Gliederung und keine Texte. Stell mir höchstens drei Rückfragen, die mir zeigen, was meinem Publikum noch fehlt.": "Jsi můj kouč pro referát na téma [téma] pro [ročník]. Tady je moje osnova: [osnova]. Nepiš vlastní osnovu ani žádné texty. Polož mi nejvýš tři otázky, které mi ukážou, co mému publiku ještě chybí.", "Ich habe im Notizbuch recherchiert und jede Information an der Quelle geprüft. Die KI war Coach für meine Gliederung (drei Rückfragen) und Probepublikum (fünf Fragen). Daraufhin habe ich den Teil zu den Ursachen ergänzt. Gliederung, Folien und alle Texte sind von mir.": "Vyhledával/a jsem v notebooku a každou informaci jsem ověřil/a ve zdroji. AI byla koučem pro mou osnovu (tři otázky) a zkušebním publikem (pět otázek). Na základě toho jsem doplnil/a část o příčinách. Osnova, snímky a všechny texty jsou moje.", "Lies Kapitel [X] von [Buch] und arbeite mit deinem Lesetagebuch.": "Přečti si kapitolu [X] z knihy [kniha] a pracuj se svým čtenářským deníkem.", "Lies das Kapitel und markiere drei Stellen. Schreib zu jeder deine Deutung.": "Přečti kapitolu a označ tři místa. Ke každému napiš svou interpretaci.", "Beantworte die Verständnisfragen der KI. Bitte sie nicht um eine Zusammenfassung.": "Odpověz na otázky AI k porozumění. Nežádej ji o shrnutí.", "Belege jede Antwort mit einer Textstelle und Seitenzahl.": "Každou odpověď dolož citací a číslem strany.", "Lass dir von der KI eine andere Deutung einer Figur geben. Widerlege oder bestätige sie mit dem Text.": "Nech si od AI dát jiný výklad jedné postavy. Vyvrať ho nebo potvrď pomocí textu.", "Schlag jede Stelle nach, die die KI nennt. Gibt es sie wirklich?": "Vyhledej každé místo, které AI uvádí. Opravdu existuje?", "Schritte 2 und 4": "Kroky 2 a 4", "Zusammenfassungen und Deutungen für das Lesetagebuch": "Shrnutí a interpretace do čtenářského deníku", "Den Coach-Prompt mit dem Verbot von Zusammenfassungen vorgeben und Chatverläufe stichprobenartig ansehen.": "Zadejte prompt pro kouče, který vylučuje shrnutí, a namátkou kontrolujte průběhy chatů.", "Eine Vorlage für das Lesetagebuch mit einer Spalte für Seitenzahlen bereitstellen.": "Připravte šablonu čtenářského deníku se sloupcem pro čísla stran.", "Vorher selbst testen, bei welchen Stellen die KI falsch zitiert. Diese eignen sich gut für Schritt 5.": "Předem vyzkoušejte, kde AI cituje chybně. Tato místa se dobře hodí pro krok 5.", "Gut kombinierbar mit Lektüregesprächen im Plenum.": "Dobře se kombinuje s rozhovory o knize v celé třídě.", "Literaturarbeit": "Práce s literaturou", "Lesekompetenz stärken statt Zusammenfassungen lesen": "Posilovat čtenářskou gramotnost místo čtení shrnutí", "Deutsch oder Englisch · Klassenlektüre": "Němčina nebo angličtina · společná četba", "Lesen und markieren": "Číst a označovat", "Ein Kapitel lesen, drei Stellen im Lesetagebuch markieren und deuten.": "Přečíst kapitolu, označit ve čtenářském deníku tři místa a interpretovat je.", "Verständnisfragen": "Otázky k porozumění", "Die KI stellt Fragen zum Kapitel. Zusammenfassungen sind nicht erlaubt.": "AI klade otázky ke kapitole. Shrnutí nejsou povolena.", "Belege suchen": "Hledat doklady", "Für jede Antwort eine Textstelle mit Seitenzahl im Buch finden.": "Ke každé odpovědi najít v knize místo s číslem strany.", "Gegendeutung": "Jiný výklad", "Die KI deutet eine Figur anders. Die Schüler*innen widerlegen oder bestätigen sie am Text.": "AI vykládá postavu jinak. Žáci výklad vyvrátí nebo potvrdí pomocí textu.", "KI-Belege prüfen": "Ověřit doklady AI", "Gibt es die Textstellen, auf die sich die KI beruft, wirklich? Im Buch nachschlagen.": "Existují místa, na která se AI odvolává, opravdu? Vyhledat je v knize.", "Reflektieren": "Reflektovat", "Hat sich meine Deutung verändert, und warum?": "Změnila se moje interpretace, a proč?", "Die KI-Zusammenfassung ersetzt das Lesen.": "Shrnutí od AI nahradí čtení.", "Lesetagebuch, Textbelege mit Seitenzahl": "Čtenářský deník, doklady z textu s čísly stran", "Erfindet die KI ein Zitat, fällt das erst beim Nachschlagen auf. Genau das trainiert Lesekompetenz.": "Když si AI vymyslí citát, ukáže se to až při hledání v knize. Právě to trénuje čtenářskou gramotnost.", "Coach, Schritt 2": "Kouč, krok 2", "Ich lese gerade [Buch], Kapitel [3]. Stell mir fünf Fragen, die prüfen, ob ich das Kapitel verstanden habe. Fass das Kapitel nicht zusammen und verrate keine Antworten. Wenn meine Antwort unvollständig ist, frag nach, statt sie zu korrigieren.": "Čtu [kniha], kapitolu [3]. Polož mi pět otázek, které ověří, zda jsem kapitole porozuměl/a. Kapitolu neshrnuj a neprozrazuj odpovědi. Když je moje odpověď neúplná, doptej se, místo abys ji opravil/a.", "Die KI hat mir fünf Verständnisfragen zu Kapitel 3 gestellt. Bei Frage 4 habe ich erst nach einer Rückfrage verstanden, warum die Figur so handelt. Meine Deutung und alle Textbelege habe ich selbst im Buch gesucht. Eine Stelle, die die KI genannt hat, gibt es im Buch nicht.": "AI mi položila pět otázek k porozumění 3. kapitole. U otázky 4 jsem až po doplňující otázce pochopil/a, proč postava jedná takto. Svou interpretaci a všechny doklady jsem v knize našel/našla sám/sama. Jedno místo, které AI uvedla, v knize neexistuje.", "Gründet in der Gruppe eine eigene Partei.": "Založte ve skupině vlastní politickou stranu.", "Einigt euch auf Werte, drei Kernforderungen und einen Namen.": "Dohodněte se na hodnotách, třech hlavních požadavcích a názvu.", "Schreibt euer Parteiprogramm selbst.": "Napište program strany sami.", "Lasst die KI Varianten für Logo und Plakat erstellen. Wählt eine aus und begründet eure Wahl.": "Nechte AI vytvořit varianty loga a plakátu. Jednu vyberte a zdůvodněte výběr.", "Optional: Lasst euch von der KI als Journalistin interviewen.": "Volitelně: Nechte se od AI vyzpovídat jako od novinářky.", "Prüft: Passt das Logo zu euren Werten? Enthält es Stereotype? Stimmen die Fakten aus dem Interview?": "Zkontrolujte: Hodí se logo k vašim hodnotám? Obsahuje stereotypy? Jsou fakta z rozhovoru správná?", "Haltet eure Wahlkampfrede.": "Přednesete svůj předvolební projev.", "Schritte 3 und 4, Logo und Plakat als KI-generiert kennzeichnen": "Kroky 3 a 4, logo a plakát označte jako vytvořené AI", "Programm oder Rede von der KI schreiben lassen": "Nechat AI napsat program nebo projev", "Vorab klären: keine realen Parteien als Vorlage für Programm oder Logo.": "Předem domluvte: žádné skutečné strany jako vzor pro program nebo logo.", "Einen Bildgenerator mit Schulkonto nutzen und die KI-Kennzeichnung einfordern.": "Používejte generátor obrázků se školním účtem a vyžadujte označení AI.", "Die Wahl in der Klasse geheim durchführen. Zeitbedarf: vier bis sechs Einheiten.": "Volby ve třídě proveďte tajně. Časová náročnost: čtyři až šest hodin.", "Beurteilt werden Programm, Rede und Begründungen, nicht das KI-Logo.": "Hodnoťte program, projev a zdůvodnění, ne logo od AI.", "Wir gründen eine Partei": "Zakládáme politickou stranu", "Ein Projekt, in dem die KI gestaltet und die Gruppe entscheidet": "Projekt, ve kterém AI navrhuje a skupina rozhoduje", "Geschichte und Politische Bildung · Projekt": "Dějepis a občanská výchova · projekt", "Gruppe": "Skupina", "Werte festlegen": "Stanovit hodnoty", "Diskutieren, drei Kernforderungen festlegen, einen Parteinamen finden.": "Diskutovat, stanovit tři hlavní požadavky a najít název strany.", "Leitfaden schreiben": "Napsat program", "Das Parteiprogramm in eigenen Worten formulieren.": "Zformulovat program strany vlastními slovy.", "Logo und Plakat": "Logo a plakát", "Die KI generiert Varianten. Die Gruppe wählt aus, begründet und kennzeichnet alles als KI-generiert.": "AI vytvoří varianty. Skupina vybírá, zdůvodňuje výběr a vše označí jako vytvořené AI.", "Sparring, optional": "Sparing, volitelně", "Interview": "Rozhovor", "Die KI spielt eine Journalistin und stellt kritische Fragen zum Programm.": "AI hraje novinářku a klade kritické otázky k programu.", "Ergebnisse prüfen": "Ověřit výsledky", "Passt das Logo zu unseren Werten? Enthält es Stereotype? Stimmen die Fakten, die die KI im Interview nennt?": "Hodí se logo k našim hodnotám? Obsahuje stereotypy? Jsou fakta, která AI v rozhovoru uvádí, správná?", "Wahlkampf und Wahl": "Kampaň a volby", "Rede und Wahl in der Klasse. Danach: Was konnte die KI nicht übernehmen?": "Projev a volby ve třídě. Potom: Co AI nemohla převzít?", "Die KI schreibt das Parteiprogramm.": "AI napíše program strany.", "Protokoll der Gruppendiskussion, Begründung der Auswahl": "Zápis ze skupinové diskuse, zdůvodnění výběru", "Zusatzfrage: Formuliert die KI bei politischen Inhalten wirklich neutral?": "Doplňující otázka: Formuluje AI u politických témat opravdu neutrálně?", "Kentaur, Schritt 3": "Kentaur, krok 3", "Entwirf drei unterschiedliche Logos für eine Schülerpartei namens [Name]. Unsere Werte: [Werte]. Stil: schlicht, zwei Farben, ohne Text im Logo.": "Navrhni tři různá loga pro studentskou stranu s názvem [název]. Naše hodnoty: [hodnoty]. Styl: jednoduchý, dvě barvy, bez textu v logu.", "Logo und Plakat wurden mit [Tool] generiert und sind als KI-generiert gekennzeichnet. Wir haben aus sechs Varianten Variante 4 gewählt, weil sie unseren Wert [Wert] am besten zeigt. Parteiname, Forderungen, Programm und Rede sind von uns.": "Logo a plakát byly vytvořeny pomocí [nástroj] a jsou označeny jako vytvořené AI. Ze šesti variant jsme vybrali variantu 4, protože nejlépe vyjadřuje naši hodnotu [hodnota]. Název strany, požadavky, program a projev jsou naše.", "Führe ein Streitgespräch mit Maria Theresia über die Schulpflicht.": "Veď debatu s Marií Terezií o povinné školní docházce.", "Lies die Quellen und formuliere drei eigene Thesen.": "Přečti si zdroje a zformuluj tři vlastní teze.", "Diskutiere mit dem Chatbot deiner Lehrkraft. Versuche, die Person zu überzeugen.": "Diskutuj s chatbotem své vyučující. Pokus se osobnost přesvědčit.", "Prüfe zwei Aussagen des Chatbots mit den Quellen: Stimmt die Aussage oder nicht?": "Ověř dvě výpovědi chatbota pomocí zdrojů: platí, nebo ne?", "Schreib zum Schluss: Was fehlt einem Chatbot, um eine historische Person zu sein?": "Na závěr napiš: Co chybí chatbotovi, aby byl historickou osobností?", "Nur der Chatbot deiner Lehrkraft": "Pouze chatbot tvé vyučující", "Andere Chatbots für deine Thesen": "Jiné chatboty pro tvé teze", "Den Chatbot vorher selbst testen: Bleibt er in der Rolle? Erfindet er Fakten?": "Chatbota nejdřív sami vyzkoušejte: Zůstává v roli? Vymýšlí si fakta?", "Die Quellen auf wenige, altersgerechte Dokumente begrenzen.": "Omezte zdroje na několik dokumentů přiměřených věku.", "Transparent machen: Die Schüler*innen sprechen mit einer KI, nicht mit der Person.": "Dejte jasně najevo: Žáci mluví s AI, ne s osobností.", "Den Faktencheck als Tabelle vorgeben: Aussage, Quelle, stimmt oder stimmt nicht.": "Zadejte ověření faktů jako tabulku: výpověď, zdroj, platí, nebo neplatí.", "Streitgespräch mit einer historischen Person": "Debata s historickou osobností", "Mit einem Character-Chatbot argumentieren und ihn überprüfen": "Argumentovat s chatbotem v roli postavy a ověřovat jeho výpovědi", "Geschichte · z. B. Maria Theresia und die Schulpflicht 1774": "Dějepis · např. Marie Terezie a povinná školní docházka 1774", "Sparring-Partner mit Character-Chatbot": "Sparingový partner s chatbotem v roli postavy", "Fakten erarbeiten": "Zpracovat fakta", "Aus Schulbuch und Quellen, dazu drei eigene Thesen formulieren.": "Z učebnice a zdrojů, k tomu zformulovat tři vlastní teze.", "Chatbot bauen": "Vytvořit chatbota", "Mit ausgewählten Quellen und der Anweisung: Bleib in der Rolle, widersprich begründet.": "S vybranými zdroji a pokynem: Zůstaň v roli a odporuj s odůvodněním.", "Streitgespräch": "Debata", "Die Schüler*innen versuchen, die historische Person zu überzeugen.": "Žáci se snaží historickou osobnost přesvědčit.", "Faktencheck": "Ověření faktů", "Was stimmt mit den Quellen überein? Was ist erfunden oder passt nicht in die Zeit?": "Co odpovídá zdrojům? Co je vymyšlené nebo se nehodí do doby?", "Kann ein Chatbot eine historische Person sein? Was fehlt ihm?": "Může být chatbot historickou osobností? Co mu chybí?", "Die Aussagen des Chatbots werden als historische Fakten übernommen.": "Výpovědi chatbota jsou převzaty jako historická fakta.", "Thesen, Chatverlauf, Faktencheck": "Teze, průběh chatu, ověření faktů", "Anweisung der Lehrkraft für den Chatbot, Schritt 2": "Pokyn vyučující pro chatbota, krok 2", "Du bist Maria Theresia im Jahr 1774 und hast gerade die allgemeine Schulpflicht eingeführt. Sprich in der Ich-Form, aber in heutiger, verständlicher Sprache. Stütze dich nur auf die beigefügten Quellen. Widersprich den Schüler*innen begründet und lass dich nur von guten Argumenten überzeugen. Wenn du etwas nicht aus den Quellen weißt, sag das.": "Jsi Marie Terezie v roce 1774 a právě jsi zavedla povinnou školní docházku. Mluv v první osobě, ale současným, srozumitelným jazykem. Opírej se pouze o přiložené zdroje. Odporuj žákům s odůvodněním a nech se přesvědčit jen dobrými argumenty. Když něco ze zdrojů nevíš, řekni to.", "Ich habe mit einem Chatbot diskutiert, der Maria Theresia spielt. Zwei seiner Aussagen habe ich mit den Quellen überprüft: Eine stimmte, die andere war nicht belegt. Meine Thesen und der Faktencheck sind von mir.": "Diskutoval/a jsem s chatbotem, který hraje Marii Terezii. Dvě jeho výpovědi jsem ověřil/a ve zdrojích: jedna platila, druhá nebyla doložena. Moje teze a ověření faktů jsou moje.", "Produziert in der Gruppe eine Podcastfolge von fünf Minuten zu [Thema].": "Vytvořte ve skupině pětiminutový díl podcastu na téma [téma].", "Legt Thema, Zielgruppe und Rollen fest und sammelt Fragen.": "Stanovte téma, cílovou skupinu a role a sesbírejte otázky.", "Führt Interviews mit echten Personen. Holt vorher ihr Einverständnis ein.": "Udělejte rozhovory se skutečnými lidmi. Předem si vyžádejte jejich souhlas.", "Schreibt euer Skript selbst. Lasst die KI markieren, welche Sätze beim Hören schwer zu verstehen sind.": "Scénář napište sami. Nechte AI označit věty, kterým se při poslechu špatně rozumí.", "Entscheidet, welche Hinweise ihr übernehmt, und begründet es.": "Rozhodněte, které podněty převezmete, a zdůvodněte to.", "Lasst die KI Jingle und Cover erstellen und kennzeichnet beides als KI-generiert.": "Nechte AI vytvořit znělku a obal a obojí označte jako vytvořené AI.", "Nehmt die Folge mit euren eigenen Stimmen auf.": "Nahrajte díl vlastními hlasy.", "Schritte 3 und 5": "Kroky 3 a 5", "Skript von der KI schreiben lassen, KI-Stimmen": "Nechat AI napsat scénář, hlasy AI", "Einverständniserklärungen für die Interviews vorbereiten.": "Připravte souhlasy pro rozhovory.", "Musik- und Bildtools mit Schulkonto nutzen und die Nutzungsrechte prüfen, bevor veröffentlicht wird.": "Používejte hudební a obrazové nástroje se školním účtem a před zveřejněním ověřte užívací práva.", "Mit Schulgeräten aufnehmen. Zeitbedarf: sechs bis acht Einheiten.": "Nahrávejte školními zařízeními. Časová náročnost: šest až osm hodin.", "Beurteilt werden Skript, Interviews und Präsentation.": "Hodnoťte scénář, rozhovory a prezentaci.", "Podcast-Projekt": "Podcastový projekt", "Eigene Stimmen, echte Interviews, KI nur als Helferin": "Vlastní hlasy, skutečné rozhovory, AI jen jako pomocník", "Deutsch, Englisch oder Sachfach · Projekt in Gruppen": "Němčina, angličtina nebo naukový předmět · skupinový projekt", "Coach/Tutor und Kentaur": "Kouč/tutor a kentaur", "Thema und Publikum": "Téma a publikum", "Thema wählen, Zielgruppe festlegen, Fragen sammeln und Rollen im Team verteilen.": "Vybrat téma, stanovit cílovou skupinu, sesbírat otázky a rozdělit role v týmu.", "Recherche und Interviews": "Rešerše a rozhovory", "Echte Personen befragen, zum Beispiel Mitschüler*innen oder Lehrkräfte, und Notizen machen.": "Zpovídat skutečné lidi, například spolužáky nebo vyučující, a dělat si poznámky.", "Feedback zum Skript": "Zpětná vazba ke scénáři", "Die Gruppe schreibt das Skript selbst. Die KI gibt Rückmeldung, ob es sich gut anhören lässt.": "Skupina píše scénář sama. AI dává zpětnou vazbu, jak dobře se poslouchá.", "Hinweise prüfen": "Ověřit podněty", "Welche Hinweise der KI übernehmen wir, und warum? Wir ändern nur, was wir begründen können.": "Které podněty AI převezmeme, a proč? Měníme jen to, co umíme zdůvodnit.", "Jingle und Cover": "Znělka a obal", "Die KI generiert Intro-Musik und Coverbild. Beides wird als KI-generiert gekennzeichnet.": "AI vytvoří úvodní hudbu a obrázek na obal. Obojí je označeno jako vytvořené AI.", "Aufnehmen und reflektieren": "Nahrát a reflektovat", "Mit eigenen Stimmen aufnehmen und in der Klasse anhören. Was macht unseren Podcast aus?": "Nahrát vlastními hlasy a poslechnout si to ve třídě. Čím je náš podcast náš?", "Die KI schreibt das Skript, oder eine KI-Stimme ersetzt die eigene Stimme.": "AI napíše scénář, nebo hlas AI nahradí vlastní hlas.", "Fragenliste, Interviewnotizen, Skriptversionen": "Seznam otázek, poznámky z rozhovorů, verze scénáře", "Vor der Veröffentlichung: Einverständnis aller Interviewten einholen. Keine Stimmen echter Personen mit KI nachbilden.": "Před zveřejněním: získat souhlas všech dotazovaných. Nenapodobovat hlasy skutečných lidí pomocí AI.", "Coach, Schritt 3": "Kouč, krok 3", "Hier ist das Skript für unseren Podcast über [Thema] für [Zielgruppe]: [Skript]. Schreib nichts um. Markiere Sätze, die beim Zuhören schwer zu verstehen sind, und erkläre kurz, warum.": "Tady je scénář našeho podcastu na téma [téma] pro [cílová skupina]: [scénář]. Nic nepřepisuj. Označ věty, kterým se při poslechu špatně rozumí, a krátce vysvětli proč.", "Die KI hat uns sechs Sätze markiert, die beim Hören zu lang waren. Wir haben vier davon gekürzt. Jingle und Cover sind mit [Tool] generiert und gekennzeichnet. Skript, Interviews und Stimmen sind von uns.": "AI nám označila šest vět, které byly na poslech příliš dlouhé. Čtyři z nich jsme zkrátili. Znělka a obal jsou vytvořené pomocí [nástroj] a označené. Scénář, rozhovory a hlasy jsou naše.", "Erstelle eine Präsentation zu [Thema], die besser ist als die der KI.": "Vytvoř prezentaci na téma [téma], která je lepší než ta od AI.", "Legt gemeinsam Kriterien für eine gute Präsentation fest.": "Stanovte společně kritéria dobré prezentace.", "Lass die KI mit einem einfachen Prompt eine Präsentation erstellen.": "Nech AI vytvořit prezentaci podle jednoduchého promptu.", "Bewerte sie mit euren Kriterien und prüfe Fakten und Quellen.": "Ohodnoť ji podle vašich kritérií a ověř fakta a zdroje.", "Erstelle deine eigene Präsentation mit eigenen Beispielen.": "Vytvoř vlastní prezentaci s vlastními příklady.", "Präsentiere und erkläre, was du besser gemacht hast.": "Prezentuj a vysvětli, co jsi udělal/a lépe.", "Schritt 2": "Krok 2", "Die KI-Präsentation als eigene abgeben": "Odevzdat prezentaci od AI jako vlastní", "Die Kriterien gemeinsam erarbeiten und als Raster festhalten, bevor die KI ins Spiel kommt.": "Kritéria vytvořte společně a zaznamenejte je jako tabulku, než přijde na řadu AI.", "Bewusst einen einfachen Prompt verwenden, damit die typischen Schwächen sichtbar werden.": "Použijte záměrně jednoduchý prompt, aby se ukázaly typické slabiny.", "Die KI-Präsentation kann auch einmal für alle erzeugt und gemeinsam analysiert werden.": "Prezentaci od AI lze také vytvořit jednou pro všechny a společně ji rozebrat.", "Zur Abgabe gehören die eigene Präsentation und die kommentierte KI-Version.": "K odevzdání patří vlastní prezentace a okomentovaná verze od AI.", "Gute Präsentationen erstellen": "Tvorba dobrých prezentací", "Die KI liefert einen Entwurf, die Klasse prüft ihn mit eigenen Kriterien": "AI dodá návrh, třída ho ověří podle vlastních kritérií", "Alle Fächer · Oberstufe": "Všechny předměty · vyšší stupeň", "Sparring-Partner: Die KI liefert einen Entwurf zum Kritisieren": "Sparingový partner: AI dodá návrh ke kritice", "Kriterien erarbeiten": "Vytvořit kritéria", "Gemeinsam festlegen, was eine gute Präsentation ausmacht: Kernbotschaft, roter Faden, wenig Text, passende Bilder, Quellen, eigene Beispiele.": "Společně stanovit, co dělá dobrou prezentaci: hlavní sdělení, jasná struktura, málo textu, vhodné obrázky, zdroje, vlastní příklady.", "Entwurf": "Návrh", "KI-Präsentation erstellen": "Vytvořit prezentaci pomocí AI", "Die KI erstellt mit einem einfachen Prompt eine Präsentation zum Thema.": "AI vytvoří prezentaci k tématu podle jednoduchého promptu.", "Mit Kriterien bewerten": "Hodnotit podle kritérií", "Die KI-Präsentation wird mit dem Kriterienraster bewertet. Fakten und Quellen werden geprüft.": "Prezentace od AI se hodnotí podle tabulky kritérií. Fakta a zdroje se ověřují.", "Eigene Präsentation": "Vlastní prezentace", "Eine eigene Präsentation erstellen oder die KI-Version gezielt überarbeiten, mit eigenen Beispielen.": "Vytvořit vlastní prezentaci nebo cíleně přepracovat verzi od AI, s vlastními příklady.", "Präsentieren und vergleichen": "Prezentovat a porovnat", "Was hat die KI gut gemacht? Was sah nur gut aus?": "Co AI udělala dobře? Co jen dobře vypadalo?", "Die KI-Präsentation wird mit kleinen Änderungen übernommen.": "Prezentace od AI se převezme s malými změnami.", "Kriterienraster, kommentierte KI-Version, eigene Präsentation": "Tabulka kritérií, okomentovaná verze od AI, vlastní prezentace", "Hier kommt die KI früher als in den anderen Workflows. Das funktioniert nur, weil die Kriterien vorher ohne KI erarbeitet werden.": "Zde přichází AI dříve než v ostatních workflowech. Funguje to jen proto, že kritéria se předem vytvoří bez AI.", "Entwurf, Schritt 2": "Návrh, krok 2", "Erstelle eine Präsentation mit sechs Folien zum Thema [Thema] für die [7.] Klasse.": "Vytvoř prezentaci o šesti snímcích na téma [téma] pro [ročník].", "Die erste Version hat [Tool] erstellt. Mit unserem Kriterienraster haben wir gefunden: zu viel Text, keine eigenen Beispiele, zwei Quellen waren nicht auffindbar. Unsere Präsentation haben wir neu aufgebaut. Übernommen haben wir nur die Gliederungsidee für Folie 2.": "První verzi vytvořil [nástroj]. Podle naší tabulky kritérií jsme zjistili: příliš mnoho textu, žádné vlastní příklady a dva zdroje se nepodařilo dohledat. Prezentaci jsme postavili znovu sami. Převzali jsme jen nápad na osnovu pro snímek 2.", "Übe die Textsorte [Article] für die Matura.": "Procvič slohový útvar [article] k maturitě.", "Arbeite an einem Mustertext die Merkmale der Textsorte heraus.": "Na vzorovém textu zjisti znaky slohového útvaru.", "Bewerte die zwei KI-Texte mit dem Beurteilungsraster und begründe deine Einschätzung.": "Ohodnoť dva texty od AI podle hodnoticí škály a zdůvodni své hodnocení.", "Schreib deinen eigenen Text in [60] Minuten ohne Hilfsmittel.": "Napiš vlastní text za [60] minut bez pomůcek.", "Hol dir Feedback von der KI oder im NotebookLM-Notizbuch. Die KI darf nichts umschreiben. Überarbeite deinen Text selbst.": "Získej zpětnou vazbu od AI nebo v notebooku NotebookLM. AI nesmí nic přepisovat. Text přepracuj sám/sama.", "Notiere deine drei häufigsten Fehlertypen und ein Ziel für den nächsten Text.": "Zapiš si tři nejčastější typy chyb a jeden cíl pro další text.", "Den Text von der KI schreiben oder korrigieren lassen": "Nechat AI napsat nebo opravit tvůj text", "Eine Aufgabe aus einem früheren Maturatermin oder im Maturaformat wählen und das offizielle Beurteilungsraster bereitstellen.": "Vyberte úlohu z dřívějšího maturitního termínu nebo ve formátu maturity a připravte oficiální hodnoticí škálu.", "Option NotebookLM: ein Notizbuch mit Beurteilungsraster, Aufgabenstellung und Mustertexten anlegen. Die KI bezieht sich dann nur auf diese Quellen: in Schritt 1 für Rückfragen zur Textsorte, in Schritt 5 für das Feedback. Schülertexte nur mit Schulkonto hochladen.": "Možnost NotebookLM: Založte notebook s hodnoticí škálou, zadáním a vzorovými texty. AI se pak opírá jen o tyto zdroje: v kroku 1 pro otázky ke slohovému útvaru, v kroku 5 pro zpětnou vazbu. Texty žáků nahrávejte jen se školním účtem.", "Die zwei KI-Texte vorab selbst erzeugen und prüfen, damit der Unterschied deutlich ist.": "Oba texty od AI předem sami vytvořte a ověřte, aby byl rozdíl zřetelný.", "Schritt 4 als Schularbeitstraining im Unterricht, nicht als Hausübung.": "Krok 4 jako nácvik písemné práce ve výuce, ne jako domácí úkol.", "Die Note bleibt bei der Lehrkraft.": "Známka zůstává u vyučujícího.", "Matura-Textsorten in Fremdsprachen": "Maturitní slohové útvary v cizích jazycích", "Textsorten üben, ohne dass die KI schreibt": "Procvičovat slohové útvary, aniž by AI psala", "Englisch, Französisch, Spanisch oder Italienisch · Oberstufe": "Angličtina, francouzština, španělština nebo italština · vyšší stupeň", "Sparring-Partner und Coach": "Sparingový partner a kouč", "Textsorte kennenlernen": "Poznat slohový útvar", "An einem Mustertext die Merkmale erarbeiten: Register, Layout, Aufbau, Wortanzahl. Zum Beispiel ein Article oder ein Opinion Essay auf B2.": "Na vzorovém textu zjistit znaky: rejstřík, úprava, stavba, počet slov. Například article nebo opinion essay na úrovni B2.", "Zwei Versionen bewerten": "Hodnotit dvě verze", "Die KI schreibt zur selben Matura-Aufgabe einen starken und einen schwachen Text. Die Schüler*innen bewerten beide mit dem offiziellen Beurteilungsraster und begründen ihre Einschätzung.": "AI napíše ke stejné maturitní úloze silný a slabý text. Žáci hodnotí oba podle oficiální hodnoticí škály a zdůvodňují své hodnocení.", "KI-Texte prüfen": "Ověřit texty od AI", "Passt der KI-Text wirklich zur Textsorte? Typisch sind eine überschrittene Wortanzahl, ein falsches Register oder allgemeiner Inhalt ohne Bezug zur Aufgabe. Danach mit der Einschätzung der Lehrkraft vergleichen.": "Odpovídá text od AI opravdu slohovému útvaru? Typicky: překročený počet slov, nesprávný rejstřík nebo obecný obsah bez vztahu k úloze. Potom porovnat s hodnocením vyučujícího.", "Eigenen Text schreiben": "Napsat vlastní text", "Unter Maturabedingungen: Zeitlimit, Wortanzahl, ohne Hilfsmittel.": "V maturitních podmínkách: časový limit, počet slov, bez pomůcek.", "Feedback zum Entwurf": "Zpětná vazba k návrhu", "Die KI gibt Feedback zu den vier Kriterien des Rasters. Sie benennt Fehlertypen und zeigt, wo sie vorkommen, schreibt aber nichts um. Die Schüler*innen überarbeiten selbst. Mit NotebookLM und dem Raster als Quelle bezieht sich das Feedback direkt auf die offiziellen Kriterien.": "AI dává zpětnou vazbu ke čtyřem kritériím škály. Pojmenuje typy chyb a ukáže, kde se vyskytují, ale nic nepřepisuje. Žáci text přepracují sami. S NotebookLM a škálou jako zdrojem se zpětná vazba vztahuje přímo k oficiálním kritériím.", "Fehlerprofil": "Profil chyb", "Welche drei Fehlertypen wiederholen sich? Ein Ziel für den nächsten Text, dazu eine kurze KI-Angabe.": "Které tři typy chyb se opakují? Jeden cíl pro další text a k tomu krátké uvedení použití AI.", "Die KI schreibt oder korrigiert den Text, und die Schüler*innen üben die Textsorte nie selbst. Spätestens bei der Matura ohne KI fällt das auf.": "AI napíše nebo opraví text a žáci slohový útvar nikdy sami neprocvičí. Nejpozději u maturity bez AI se to ukáže.", "Bewertung der beiden KI-Texte, Erstentwurf, überarbeitete Fassung, Fehlerprofil": "Hodnocení obou textů od AI, první verze, přepracovaná verze, profil chyb", "Die KI gibt Feedback, aber nie eine Note: Die Beurteilung bleibt bei der Lehrkraft. Schülertexte nur in Tools, die die Schule freigegeben hat. Für die zweite lebende Fremdsprache B1 statt B2.": "AI dává zpětnou vazbu, ale nikdy známku: hodnocení zůstává u vyučujícího. Texty žáků jen do nástrojů schválených školou. Pro druhý cizí jazyk úroveň B1 místo B2.", "Coach, Schritt 5 · am besten in der Zielsprache stellen": "Kouč, krok 5 · nejlépe v cílovém jazyce", "Du bist Schreibcoach für die österreichische Matura auf Niveau B2. Hier sind die Aufgabe und mein [Article]: [Aufgabe] [Text]. Gib mir Feedback zu den vier Kriterien: Erfüllung der Aufgabenstellung, Aufbau und Layout, Spektrum sprachlicher Mittel, Sprachrichtigkeit. Schreib meinen Text nicht um und gib keine Note. Bei der Sprachrichtigkeit nenne die Fehlertypen und zeig mir, wo sie vorkommen, aber lass mich selbst korrigieren.": "Jsi kouč psaní pro rakouskou maturitu na úrovni B2. Tady je zadání a můj [article]: [zadání] [text]. Dej mi zpětnou vazbu ke čtyřem kritériím: splnění zadání, struktura a úprava, rozsah jazykových prostředků, jazyková správnost. Nepřepisuj můj text a nedávej známku. U jazykové správnosti pojmenuj typy chyb a ukaž mi, kde se vyskytují, ale nech mě je opravit samotného/samotnou.", "Ich habe [Tool] an zwei Stellen genutzt: um einen starken und einen schwachen Mustertext zu vergleichen und um Feedback zu meinem Erstentwurf zu bekommen. Die KI hat mich darauf hingewiesen, dass meinen Absätzen klare Topic Sentences fehlen und ich oft die Zeiten verwechsle. Überarbeitet habe ich den Text selbst. Der Text und alle Korrekturen sind von mir.": "[Nástroj] jsem použil/a na dvou místech: k porovnání silného a slabého vzorového textu a k získání zpětné vazby k první verzi. AI mě upozornila, že mým odstavcům chybí jasné úvodní věty a že často zaměňuji časy. Text jsem přepracoval/a sám/sama. Text a všechny opravy jsou moje.", "Gestaltet als Team ein Rezeptbuch als Präsentation, und zwar in zwei Tools.": "Vytvořte jako tým kuchařku v podobě prezentace, a to ve dvou nástrojích.", "Sucht zwei bis drei Vorbilder für gutes Rezeptdesign und legt sie auf eure Recherche-Folie.": "Najděte dva až tři vzory dobrého designu receptů a vložte je na snímek s rešerší.", "Legt im gemeinsamen Dokument Aufbau, Schriften und Farben fest. Jede Person gestaltet mindestens vier Rezeptfolien.": "Ve společném dokumentu stanovte rozvržení, písma a barvy. Každý vytvoří alespoň čtyři snímky s recepty.", "Ihr dürft die Rezepte mit KI entwickeln. Prüft jedes Rezept mit einem zweiten KI-Tool und einem Kochbuch oder einer Kochseite.": "Recepty smíte vyvíjet s AI. Každý recept ověřte druhým nástrojem AI a kuchařkou nebo kuchařským webem.", "Gestaltet die Folien: Bild groß, Text gut lesbar, alle Folien gleich aufgebaut.": "Vytvořte snímky: velký obrázek, dobře čitelný text, stejné rozvržení na všech snímcích.", "Letzte Folie: alle Bildquellen und eure KI-Dokumentation.": "Poslední snímek: všechny zdroje obrázků a vaše dokumentace použití AI.", "Die Rezepte (Schritt 3)": "Recepty (krok 3)", "KI-Bilder und KI-Design": "Obrázky od AI a design od AI", "Das gemeinsame Dokument vorab anlegen, alle Schüler*innen einladen und den Versionsverlauf nutzen.": "Společný dokument založte předem, pozvěte všechny žáky a využívejte historii verzí.", "Design-Checkliste und Vorlage für die Quellenfolie austeilen.": "Rozdejte kontrolní seznam designu a šablonu snímku se zdroji.", "Klarstellen: keine KI-Bilder. Hinweise zu frei lizenzierten Bildquellen geben.": "Řekněte jasně: žádné obrázky od AI. Ukažte žákům volně licencované zdroje obrázků.", "Beurteilt werden Design, Zusammenarbeit und Dokumentation, nicht die Rezepte.": "Hodnoťte design, spolupráci a dokumentaci, ne recepty.", "Beispiel: Rezeptbuch gestalten*": "Příklad: Tvorba kuchařky*", "Text und Bild verbinden, gemeinsam gestalten, sauber dokumentieren": "Propojit text a obraz, tvořit společně, pečlivě dokumentovat", "Digitale Grundbildung · Unterstufe": "Digitální gramotnost · nižší stupeň", "Cyborg für die Rezepte, das Design bleibt beim Menschen": "Kyborg pro recepty, design zůstává u žáků", "Design: Text und Bild auf einer Folie wirkungsvoll verbinden": "Design: účinně propojit text a obraz na snímku", "Zusammenarbeit: gemeinsam in einem kollaborativen Dokument gestalten": "Spolupráce: tvořit společně ve sdíleném dokumentu", "Dokumentation: Bildquellen und KI-Nutzung sauber angeben": "Dokumentace: řádně uvádět zdroje obrázků a použití AI", "Kein Lernziel: Rezepte selbst schreiben": "Není výukovým cílem: psát recepty sám", "Designrecherche": "Rešerše designu", "Thema wählen, zwei bis drei Vorbilder für gutes Rezeptdesign suchen, Screenshots und Links auf der Recherche-Folie sammeln.": "Vybrat téma, najít dva až tři vzory dobrého designu receptů, shromáždit snímky obrazovky a odkazy na snímku s rešerší.", "Gemeinsames Dokument anlegen": "Založit společný dokument", "Im kollaborativen Dokument Folienaufbau, Schriften und Farben mit der Design-Checkliste festlegen. Jede Person gestaltet mindestens vier Rezeptfolien.": "Ve sdíleném dokumentu stanovit podle kontrolního seznamu rozvržení snímků, písma a barvy. Každý vytvoří alespoň čtyři snímky s recepty.", "Rezepte entwickeln": "Vyvinout recepty", "Im Dialog mit der KI: Portionen anpassen, Zutaten aus dem österreichischen Supermarkt, Schritte vereinfachen.": "V dialogu s AI: upravit porce, suroviny z rakouského supermarketu, zjednodušit kroky.", "Rezepte prüfen": "Ověřit recepty", "In einem zweiten KI-Tool prüfen lassen und mit einem Kochbuch oder einer Kochseite vergleichen. Sind Mengen und Zeiten plausibel?": "Nechat je zkontrolovat druhým nástrojem AI a porovnat s kuchařkou nebo kuchařským webem. Jsou množství a časy věrohodné?", "Text und Bild gestalten": "Propojit text a obraz", "Die Folien in zwei Tools umsetzen: Bild groß, Text gut lesbar, alle Folien gleich aufgebaut. Eigene oder frei lizenzierte Bilder, keine KI-Bilder.": "Vytvořit snímky ve dvou nástrojích: velký obrázek, čitelný text, stejné rozvržení na všech snímcích. Vlastní nebo volně licencované obrázky, žádné obrázky od AI.", "Dokumentieren und reflektieren": "Dokumentovat a reflektovat", "Quellenfolie mit allen Bildquellen und der KI-Dokumentation. Welches Tool war besser, und warum?": "Snímek se zdroji se všemi zdroji obrázků a dokumentací použití AI. Který nástroj byl lepší, a proč?", "Die KI-Rezepte werden ungeprüft übernommen, oder die KI gestaltet auch die Folien.": "Recepty od AI se převezmou bez ověření, nebo AI navrhne i snímky.", "Recherche-Folie, Versionsverlauf im gemeinsamen Dokument, Chatverlauf, Quellenfolie": "Snímek s rešerší, historie verzí společného dokumentu, průběh chatu, snímek se zdroji", "Warum hier Cyborg in der Unterstufe? Das Lernziel ist Design, nicht der Inhalt. Die KI übernimmt das Rezeptschreiben, das hier nicht geübt wird. Gestaltung, Zusammenarbeit und Dokumentation bleiben bei den Schüler*innen.": "Proč kyborg na nižším stupni? Výukovým cílem je design, ne obsah. AI přebírá psaní receptů, které se zde neprocvičuje. Design, spolupráce a dokumentace zůstávají u žáků.", "Cyborg, Schritt 3": "Kyborg, krok 3", "Wir gestalten ein Rezeptbuch zum Thema [Thema]. Schlag uns ein Rezept für [Gericht] für 4 Personen vor. Verwende Zutaten aus dem österreichischen Supermarkt und Mengen in Gramm und Milliliter. Schreib die Zubereitung in höchstens sechs kurzen Schritten.": "Tvoříme kuchařku na téma [téma]. Navrhni nám recept na [jídlo] pro 4 osoby. Použij suroviny z rakouského supermarketu a množství v gramech a mililitrech. Postup napiš nejvýš v šesti krátkých krocích.", "Das Rezept für Kaiserschmarrn haben wir mit [Tool] entwickelt und zweimal angepasst (4 Personen, weniger Zucker). Geprüft haben wir es mit [zweites Tool] und einem Rezept aus [Kochbuch oder Kochseite]: Die Backzeit war zu kurz angegeben, wir haben sie korrigiert. Das Foto ist eine eigene Aufnahme. Gestaltung, Schriften und Aufbau der Folien sind von uns.": "Recept na Kaiserschmarrn jsme vyvinuli pomocí [nástroj] a dvakrát upravili (4 osoby, méně cukru). Ověřili jsme ho pomocí [druhý nástroj] a receptu z [kuchařka nebo kuchařský web]: doba pečení byla uvedena příliš krátká, opravili jsme ji. Fotografie je naše vlastní. Design, písma a rozvržení snímků jsou naše.", "Desserts aus Österreich": "Rakouské dezerty", "Kaiserschmarrn": "Kaiserschmarrn", "4 Personen · 30 Minuten": "Pro 4 osoby · 30 minut", "Zutaten": "Suroviny", "Zubereitung": "Postup", "4 Eier": "4 vejce", "250 ml Milch": "250 ml mléka", "150 g Mehl, glatt": "150 g hladké mouky", "1 Pkg. Vanillezucker": "1 balíček vanilkového cukru", "1 Prise Salz": "1 špetka soli", "40 g Butter": "40 g másla", "40 g Rosinen, optional": "40 g rozinek, volitelně", "Staubzucker zum Bestreuen": "moučkový cukr na posypání", "Eier trennen.": "Oddělte žloutky od bílků.", "Dotter mit Milch, Mehl, Vanillezucker und Salz glatt rühren.": "Žloutky vyšlehejte s mlékem, moukou, vanilkovým cukrem a solí do hladka.", "Eiklar steif schlagen und unterheben.": "Z bílků ušlehejte tuhý sníh a vmíchejte ho.", "Butter in einer Pfanne schmelzen, Teig eingießen, Rosinen darüberstreuen.": "Na pánvi rozpusťte máslo, vlijte těsto a posypte rozinkami.", "Bei mittlerer Hitze anbacken, wenden und mit zwei Gabeln in Stücke reißen.": "Pečte na středním plameni, otočte a dvěma vidličkami roztrhejte na kousky.", "Goldbraun fertig backen und mit Staubzucker bestreuen.": "Dopečte dozlatova a posypte moučkovým cukrem.", "Foto: eigene Aufnahme": "Foto: vlastní snímek", "Folie 3": "Snímek 3", "Quellen und KI-Dokumentation": "Zdroje a dokumentace použití AI", "Bildquellen": "Zdroje obrázků", "Folie 3, Kaiserschmarrn: eigene Aufnahme, [Name]": "Snímek 3, Kaiserschmarrn: vlastní fotografie, [jméno]", "Folie 4, Sachertorte: [Bildtitel], [Urheber*in], [Plattform], [Lizenz], [Link]": "Snímek 4, Sachrův dort: [název obrázku], [autor/ka], [platforma], [licence], [odkaz]", "KI-Dokumentation": "Dokumentace použití AI", "Zwei Schriften: eine für Überschriften, eine für den Text": "Dvě písma: jedno pro nadpisy, jedno pro text", "Wenige, abgestimmte Farben passend zum Gericht": "Několik sladěných barev, které se hodí k jídlu", "Das Bild ist groß und nimmt die halbe Folie ein": "Obrázek je velký a zabírá polovinu snímku", "Gleicher Aufbau auf allen Rezeptfolien: Bild links, Text rechts": "Stejné rozvržení na všech snímcích s recepty: obrázek vlevo, text vpravo", "Die Bildquelle steht direkt auf der Folie": "Zdroj obrázku je přímo na snímku", "Alle Bildquellen mit Urheber*in, Lizenz und Link": "Všechny zdroje obrázků s autorem, licencí a odkazem", "Die KI-Angabe nennt Tool, Zweck, Prüfung und den eigenen Anteil": "Uvedení použití AI uvádí nástroj, účel, kontrolu a vlastní podíl žáků"};
+const tr = o => (o && typeof o === "object" && "de" in o) ? (lang === "cs" ? (CS[o.de] ?? o.en) : o[lang]) : o;
+
+const UI = {
+  brandTitle: L("Lerndesign mit KI", "Designing Learning with AI"),
+  brandSub: L("Workflows mit KI", "Workflows with AI"),
+  langBtn: L("English", "Deutsch"),
+  langAria: L("Seite auf Englisch anzeigen", "Show page in German"),
+  menu: L("Menü", "Menu"),
+  start: L("Start", "Home"),
+  basics: L("Grundlagen", "Basics"),
+  roles: L("Die vier Rollen", "The four roles"),
+  crit: L("Bewertungskriterien", "Evaluation criteria"),
+  strategy: L("KI-Strategie des BMB", "AI strategy (BMB)"),
+  strategyName: L("KI-Strategie für Österreichs Schulen", "AI strategy for Austrian schools"),
+  legend: L("✓ bewertet", "✓ rated"),
+  heroTitle: L("Lerndesign mit KI.", "Designing learning with AI."),
+  heroLead: L("Acht Workflows zeigen, wie KI eine Unterrichtssequenz unterstützt, ohne das Denken zu übernehmen.",
+              "Eight workflows show how AI can support a lesson sequence without taking over the thinking."),
+  heroSub: L("Jeder Workflow wechselt zwischen Phasen ohne KI und mit KI, enthält eine Prüfung der KI-Ergebnisse und endet mit einer Reflexion. Lies die Workflows, bewerte sie mit den Kriterien und überlege, was du für deinen Unterricht übernimmst. Grundlage ist die",
+             "Each workflow alternates between phases without AI and phases with AI, includes a check of the AI output and ends with reflection. Read the workflows, rate them against the criteria and decide what you will take into your own teaching. They are based on the"),
+  c1t: L("Die Rollen kennen →", "Know the roles →"),
+  c1: L("Kentaur, Cyborg, Sparring-Partner und Coach/Tutor: Wer denkt, und was übernimmt die KI?", "Centaur, cyborg, sparring partner and coach/tutor: who does the thinking, and what does the AI take on?"),
+  c2t: L("Workflows lesen →", "Read the workflows →"),
+  c2: L("Acht Sequenzen, von Referat und Literatur bis Rezeptbuch und Matura-Textsorten.", "Eight sequences, from oral reports and literature to a recipe book and Matura text types."),
+  c3t: L("Bewerten →", "Rate them →"),
+  c3: L("Sechs Kriterien aus der KI-Strategie. Was ist stark, was ausbaufähig, was fehlt?", "Six criteria from the AI strategy. What is strong, what needs work, what is missing?"),
+  progress: L("Dein Fortschritt:", "Your progress:"),
+  of: L("von", "of"),
+  rated: L("Workflows bewertet", "workflows rated"),
+  next: L("Weiter:", "Next:"),
+  allRated: L("Alle Workflows bewertet.", "All workflows rated."),
+  copyAll: L("Alle Bewertungen kopieren", "Copy all ratings"),
+  mailAll: L("Alle per E-Mail senden:", "Send all by email:"),
+  copied: L("Kopiert.", "Copied."),
+  copyFail: L("Kopieren nicht möglich. Bitte den Text markieren und kopieren.", "Copying is not possible here. Please select and copy the text."),
+  theWF: L("Die Workflows", "The workflows"),
+  ratedBadge: L("✓ bewertet", "✓ rated"),
+  rolesLead: L("Die Rolle hängt weniger vom Tool ab als davon, wer denkt.", "The role depends less on the tool than on who does the thinking."),
+  further: L("Zum Weiterlesen", "Further reading"),
+  src1note: L("Inzwischen auch 2026 in Organization Science veröffentlicht.", "Since 2026 also published in Organization Science."),
+  kipp: L("Kipppunkt", "Tipping point"),
+  backStart: L("← Start", "← Home"),
+  critLead: L("Sechs Kriterien, abgeleitet aus der", "Six criteria derived from the"),
+  thCrit: L("Kriterium", "Criterion"), thQ: L("Prüffrage", "Guiding question"), thRef: L("Bezug", "Source"),
+  sStrong: L("erfüllt", "met"), sPart: L("teilweise", "partly"), sMiss: L("nicht erkennbar", "not visible"),
+  openQ: L("Dazu immer die offene Frage: Was würdest du an diesem Workflow ändern?", "Always add the open question: what would you change about this workflow?"),
+  toFirst: L("Zum ersten Workflow →", "To the first workflow →"),
+  role: L("Rolle:", "Role:"),
+  weg: L("Arbeitsweg sichtbar", "Visible process"),
+  exPrompt: L("Beispielprompt", "Example prompt"),
+  copyPrompt: L("Prompt kopieren", "Copy prompt"),
+  exDoku: L("Beispiel für die KI-Dokumentation", "Example of an AI use statement"),
+  exDokuLabel: L("So könnte die KI-Angabe einer Schülerin oder eines Schülers aussehen:", "This is what a student's AI use statement could look like:"),
+  doku: L("KI-Angabe", "AI use statement"),
+  rateTitle: L("Bewerte diesen Workflow", "Rate this workflow"),
+  rateHint: L("Deine Bewertung wird nur in deinem Browser gespeichert. Du kannst sie kopieren oder per E-Mail senden.",
+              "Your rating is only saved in your browser. You can copy it or send it by email."),
+  toolQ: L("Welche Tool(s) würde ich nutzen, und sind sie für den Einsatz mit Schüler*innen freigegeben?", "Which tool(s) would I use, and are they approved for use with students?"),
+  toolLbl: L("Tool(s)", "Tool(s)"),
+  starNote: L("* Aus meiner Unterrichtspraxis", "* From my own teaching"),
+  teacherNotes: L("Hinweise für die Lehrkraft", "Notes for the teacher"),
+  classInstr: L("Arbeitsauftrag für die Klasse", "Instructions for the class"),
+  aiOk: L("KI erlaubt:", "AI allowed:"),
+  aiNo: L("Nicht erlaubt:", "Not allowed:"),
+  docHow: L("So dokumentierst du deinen KI-Einsatz", "How to document your AI use"),
+  docIntro: L("Schreib am Ende eine KI-Angabe mit drei Sätzen:", "At the end, write an AI statement in three sentences:"),
+  docQ: [L("Wofür habe ich KI genutzt, und mit welchem Tool?", "What did I use AI for, and with which tool?"), L("Was habe ich geprüft oder geändert?", "What did I check or change?"), L("Was ist meine eigene Arbeit?", "What is my own work?")],
+  docAttach: L("Füge den Chatverlauf als Link oder Screenshot bei.", "Attach the chat log as a link or screenshot."),
+  copyInstr: L("Arbeitsauftrag kopieren", "Copy instructions"),
+  change: L("Was würdest du an diesem Workflow ändern?", "What would you change about this workflow?"),
+  typeHere: L("Hier tippen", "Type here"),
+  copyRating: L("Bewertung kopieren", "Copy rating"),
+  mail: L("Per E-Mail senden:", "Send by email:"),
+  mailApp: L("E-Mail-App", "Email app"),
+  copiedPadlet: L("Kopiert.", "Copied."),
+  overview: L("Zur Übersicht →", "Back to overview →"),
+  notRated: L("nicht bewertet", "not rated"),
+  changeLbl: L("Änderung", "Change"),
+  mailSubj: L("Bewertung: ", "Rating: "),
+  mailAllSubj: L("Meine Bewertungen: Workflows mit KI", "My ratings: Workflows with AI"),
+  updated: L("Zuletzt aktualisiert:", "Last updated:"),
+  goals: L("Lernziele", "Learning goals"),
+  muster: L("Musterlösung", "Model solution"),
+  musterLead: L("So könnte eine Rezeptfolie und die Quellenfolie aussehen. Das Foto ist hier eine Zeichnung als Platzhalter, im echten Rezeptbuch steht ein eigenes oder frei lizenziertes Foto.", "This is what a recipe slide and the sources slide could look like. The photo is a drawn placeholder here; a real recipe book uses an own or openly licensed photo."),
+  checkTitle: L("Design-Checkliste erfüllt", "Design checklist met"),
+  docTitle: L("Sauber dokumentiert", "Properly documented"),
+  planNav: L("Selbst planen", "Plan your own"),
+  planTitle: L("Eigenen Workflow planen", "Plan your own workflow"),
+  planLead: L("Alle Workflows folgen demselben Muster: ohne KI, mit KI, prüfen, reflektieren. Plane damit eine Sequenz für deinen Unterricht.", "All workflows follow the same pattern: without AI, with AI, check, reflect. Use it to plan a sequence for your own teaching."),
+  planCta: L("Eigenen Workflow planen →", "Plan your own workflow →"),
+  planCtaSub: L("Eine Vorlage mit fünf Schritten, Rolle und Kipppunkt.", "A template with five steps, a role and a tipping point."),
+  pTitle: L("Thema, Fach und Klasse", "Topic, subject and class"),
+  pGoal: L("Lernziel: Was sollen die Schüler*innen am Ende können?", "Learning goal: what should students be able to do at the end?"),
+  pRole: L("Rolle der KI", "Role of the AI"),
+  pChoose: L("Bitte wählen", "Please choose"),
+  pSteps: L("Schritte", "Steps"),
+  pStep: L("Schritt", "Step"),
+  pKipp: L("Kipppunkt: Wann übernimmt die KI das Denken?", "Tipping point: when does the AI take over the thinking?"),
+  pRoleKipp: L("Typischer Kipppunkt dieser Rolle:", "Typical tipping point for this role:"),
+  pH1: L("z. B. Vorwissen sammeln, eine erste eigene Fassung erstellen", "e.g. collect prior knowledge, create a first draft of their own"),
+  pH2: L("Was übernimmt die KI, und was nicht?", "What does the AI take on, and what not?"),
+  pH3: L("Wie prüfen die Schüler*innen das Ergebnis der KI?", "How do students check the AI output?"),
+  pH4: L("z. B. das eigene Produkt fertigstellen", "e.g. finish their own product"),
+  pH5: L("z. B. Was war meine eigene Leistung?", "e.g. what was my own contribution?"),
+  pcOhne: L("Phase ohne KI vor der KI", "Phase without AI before the AI"),
+  pcPruef: L("Prüfschritt", "Check step"),
+  pcRefl: L("Reflexion am Ende", "Reflection at the end"),
+  pHint: L("Deine Planung wird nur in deinem Browser gespeichert. Du kannst sie kopieren oder per E-Mail senden.", "Your plan is only saved in your browser. You can copy it or send it by email."),
+  pCopy: L("Planung kopieren", "Copy plan"),
+  pClear: L("Leeren", "Clear"),
+  pClearQ: L("Klicke noch einmal, um alles zu löschen.", "Click again to delete everything."),
+  pMailSubj: L("Mein Workflow: ", "My workflow: "),
+  pUntitled: L("ohne Titel", "untitled"),
+  offTitle: L("Offizielle Unterlagen", "Official materials"),
+  footer1: L("Ideen, Konzept und Prüfung: Alicia Bankhofer. Tool: Claude.", "Ideas, concept and review: Alicia Bankhofer. Tool: Claude."),
+  back: L("Zur Website", "To the website"),
+};
+const TAGLABEL = {ohne:L("Ohne KI","Without AI"), ki:L("Mit KI","With AI"), pruefen:L("Prüfen","Check"), lk:L("Lehrkraft","Teacher"), refl:L("Reflexion","Reflection")};
+const LEVELS = [{k:"s",label:L("stark","strong")},{k:"a",label:L("ausbaufähig","needs work")},{k:"f",label:L("fehlt","missing")}];
+
+const ROLES = [
+  {name:L("Kentaur","Centaur"), c:"var(--rust)", who:L("Der Mensch denkt, die KI übernimmt eine klar abgegrenzte Nebenaufgabe.","The human does the thinking; the AI takes on a clearly defined side task."),
+   text:L("Klare Arbeitsteilung: Die Schüler*innen planen, urteilen und werten aus. Die KI formatiert, visualisiert oder gestaltet.","Clear division of labour: students plan, judge and analyse. The AI formats, visualises or designs."),
+   kipp:L("Die Nebenaufgabe wächst, bis die KI auch das Urteil übernimmt.","The side task grows until the AI also takes over the judgement.")},
+  {name:L("Cyborg","Cyborg"), c:"var(--burg)", who:L("Mensch und KI sind verwoben.","Human and AI are intertwined."),
+   text:L("Mensch und KI arbeiten so eng verzahnt, dass ihre Anteile kaum zu trennen sind. Das Ergebnis entsteht im ständigen Hin und Her. Das ist effizient, aber riskant: Wer die Kompetenz noch nicht beherrscht, überspringt sie. Deshalb gilt: erst wenn die Grundkompetenz sitzt und der Prozess dokumentiert wird.",
+          "Human and AI work so closely together that their contributions can hardly be separated. The result emerges in constant back and forth. That is efficient but risky: anyone who has not yet mastered the skill skips it. So the rule is: only once the core skill is secure and the process is documented."),
+   kipp:L("Ohne gesicherte Kompetenz wird daraus Skill Skipping.","Without a secure skill, this turns into skill skipping.")},
+  {name:L("Sparring-Partner","Sparring partner"), c:"var(--olive)", who:L("Der Mensch denkt, die KI greift an.","The human does the thinking; the AI pushes back."),
+   text:L("Die KI liefert Gegenpositionen und kritische Rückfragen. Die Schüler*innen schärfen damit ihre eigene Position.","The AI offers counterarguments and critical questions. Students use them to sharpen their own position."),
+   kipp:L("Der Sparring-Partner wird zum Ghostwriter.","The sparring partner turns into a ghostwriter.")},
+  {name:L("Coach/Tutor","Coach/tutor"), c:"var(--mustard)", who:L("Der Mensch denkt, die KI gibt Impulse.","The human does the thinking; the AI gives prompts."),
+   text:L("Keine Lösungen, nur Hinweise und Rückfragen in kleinen Schritten.","No solutions, only hints and questions in small steps."),
+   kipp:L("Der Tutor verrät doch die Lösung.","The tutor gives away the answer after all.")}
+];
+
+const CRIT = [
+  {id:"nutzen", name:L("Nutzen","Benefit"), q:L("Lernen die Schüler*innen dadurch mehr oder besser als ohne KI?","Do students learn more or better than without AI?"), ref:L("Prinzip 1","Principle 1")},
+  {id:"kompetenz", name:L("Kompetenz zuerst","Skills first"), q:L("Gibt es Phasen ohne KI, bevor die KI ins Spiel kommt?","Are there phases without AI before the AI comes in?"), ref:L("Prinzip 3","Principle 3")},
+  {id:"rolle", name:L("Klare Rolle","Clear role"), q:L("Ist klar, wer denkt und was die KI übernimmt?","Is it clear who does the thinking and what the AI takes on?"), ref:L("Rollen","Roles")},
+  {id:"weg", name:L("Arbeitsweg sichtbar","Visible process"), q:L("Zeigt der Workflow den Weg, nicht nur das Produkt?","Does the workflow show the process, not just the product?"), ref:L("Prinzip 4","Principle 4")},
+  {id:"recht", name:L("Rechtlich sauber","Legally sound"), q:L("Keine Schülerdaten in privaten Tools, KI-Inhalte gekennzeichnet?","No student data in private tools, AI content labelled?"), ref:L("Rechtsampel","Legal traffic light")},
+  {id:"umsetzbar", name:L("Umsetzbar","Feasible"), q:L("Passt das zu meiner Klasse, meiner Zeit, unseren Tools?","Does it fit my class, my time and our tools?"), ref:L("Alltag","Everyday practice")}
+];
+
+const S = (kind, role, title, text) => ({kind, role, title, text});
+const WF = [
+  {id:"referat", cls:{task:L("Bereite ein Referat von fünf Minuten zu [Thema] vor.","Prepare a five-minute oral report on [topic]."), steps:[L("Sammle in einer Mindmap, was du schon weißt, und formuliere eine Leitfrage.","Collect what you already know in a mind map and write a guiding question."),L("Recherchiere im Notizbuch deiner Lehrkraft. Prüfe jede Information, die du verwendest, in der Originalquelle.","Research in your teacher's notebook. Check every piece of information you use in the original source."),L("Erstelle deine Gliederung selbst. Die KI darf dir höchstens drei Rückfragen dazu stellen.","Create your own outline. The AI may ask you no more than three questions about it."),L("Lass dir von der KI fünf kritische Fragen stellen und bereite deine Antworten vor.","Have the AI ask you five critical questions and prepare your answers."),L("Halte dein Referat und beantworte die Fragen aus der Klasse.","Give your report and answer questions from the class.")], ok:L("Schritte 2, 3 und 4","Steps 2, 3 and 4"), no:L("Folien oder Texte von der KI schreiben lassen","Having the AI write slides or texts")}, teacher:[L("Vorab ein NotebookLM-Notizbuch mit drei bis fünf geprüften Quellen anlegen und den Link teilen.","Set up a NotebookLM notebook with three to five checked sources beforehand and share the link."),L("Den Coach-Prompt vorgeben oder als Gem bzw. Assistent einrichten, damit die KI keine fertige Gliederung liefert.","Provide the coach prompt or set it up as a Gem or assistant so the AI does not deliver a finished outline."),L("Zeitbedarf: drei bis vier Einheiten inklusive Präsentation.","Time needed: three to four lessons including the presentation."),L("Beurteilt werden Referat und Fragerunde, nicht die Fragen der KI.","Assess the report and the Q&A, not the AI's questions.")], c:"var(--rust)", title:L("Referat vorbereiten","Preparing an oral report"), short:L("Vom eigenen Thema zum Probepublikum","From your own topic to a test audience"),
+   fach:L("Alle Fächer · Unterstufe und Oberstufe","All subjects · lower and upper secondary"), rolle:L("Coach/Tutor und Sparring-Partner","Coach/tutor and sparring partner"),
+   steps:[
+    S("ohne","",L("Thema eingrenzen","Narrow down the topic"),L("Vorwissen als Mindmap sammeln, eine Leitfrage formulieren.","Collect prior knowledge in a mind map and formulate a guiding question.")),
+    S("ki",L("Tutor","Tutor"),L("Recherchieren","Research"),L("In einem NotebookLM-Notizbuch mit Quellen, die die Lehrkraft ausgewählt hat, Fragen stellen.","Ask questions in a NotebookLM notebook containing sources the teacher has selected.")),
+    S("pruefen","",L("Aussagen prüfen","Check the claims"),L("Jede Information, die ins Referat kommt, an der Originalquelle nachprüfen.","Check every piece of information that goes into the report against the original source.")),
+    S("ki",L("Coach","Coach"),L("Gliederung schärfen","Sharpen the outline"),L("Die Schüler*innen gliedern selbst. Die KI gibt nur Rückfragen, keine fertige Gliederung.","Students create their own outline. The AI only asks questions and does not provide a finished outline.")),
+    S("ki",L("Sparring","Sparring"),L("Probepublikum","Test audience"),L("Die KI stellt fünf kritische Fragen. Die Schüler*innen bereiten Antworten vor.","The AI asks five critical questions. Students prepare their answers.")),
+    S("refl","",L("Präsentieren und reflektieren","Present and reflect"),L("Referat mit Fragerunde. Ein Satz dazu: Was war meine eigene Leistung?","Report with Q&A. Plus one sentence: what was my own contribution?"))],
+   kipp:L("Die KI schreibt die Folien.","The AI writes the slides."), weg:L("Mindmap, geprüfte Quellen, Gliederungsversionen, Fragenliste","Mind map, checked sources, outline versions, list of questions"), note:null,
+   plabel:L("Coach, Schritt 4","Coach, step 4"),
+   prompt:L("Du bist mein Coach für ein Referat über [Thema] in der [6.] Klasse. Hier ist meine Gliederung: [Gliederung]. Schreib keine eigene Gliederung und keine Texte. Stell mir höchstens drei Rückfragen, die mir zeigen, was meinem Publikum noch fehlt.",
+            "You are my coach for an oral report on [topic] for [grade level]. Here is my outline: [outline]. Do not write your own outline or any text. Ask me no more than three questions that show me what my audience is still missing."),
+   doku:L("Ich habe im Notizbuch recherchiert und jede Information an der Quelle geprüft. Die KI war Coach für meine Gliederung (drei Rückfragen) und Probepublikum (fünf Fragen). Daraufhin habe ich den Teil zu den Ursachen ergänzt. Gliederung, Folien und alle Texte sind von mir.",
+          "I researched in the notebook and checked every piece of information against the source. The AI acted as a coach for my outline (three questions) and as a test audience (five questions). As a result, I added a section on the causes. The outline, slides and all texts are my own.")},
+  {id:"literatur", cls:{task:L("Lies Kapitel [X] von [Buch] und arbeite mit deinem Lesetagebuch.","Read chapter [X] of [book] and work with your reading journal."), steps:[L("Lies das Kapitel und markiere drei Stellen. Schreib zu jeder deine Deutung.","Read the chapter and mark three passages. Write your interpretation of each."),L("Beantworte die Verständnisfragen der KI. Bitte sie nicht um eine Zusammenfassung.","Answer the AI's comprehension questions. Do not ask it for a summary."),L("Belege jede Antwort mit einer Textstelle und Seitenzahl.","Support every answer with a passage and page number."),L("Lass dir von der KI eine andere Deutung einer Figur geben. Widerlege oder bestätige sie mit dem Text.","Ask the AI for a different reading of a character. Refute or confirm it with the text."),L("Schlag jede Stelle nach, die die KI nennt. Gibt es sie wirklich?","Look up every passage the AI mentions. Does it really exist?")], ok:L("Schritte 2 und 4","Steps 2 and 4"), no:L("Zusammenfassungen und Deutungen für das Lesetagebuch","Summaries and interpretations for the reading journal")}, teacher:[L("Den Coach-Prompt mit dem Verbot von Zusammenfassungen vorgeben und Chatverläufe stichprobenartig ansehen.","Provide the coach prompt that rules out summaries and spot-check chat logs."),L("Eine Vorlage für das Lesetagebuch mit einer Spalte für Seitenzahlen bereitstellen.","Provide a reading journal template with a column for page numbers."),L("Vorher selbst testen, bei welchen Stellen die KI falsch zitiert. Diese eignen sich gut für Schritt 5.","Test beforehand where the AI misquotes. Those passages work well for step 5."),L("Gut kombinierbar mit Lektüregesprächen im Plenum.","Combines well with whole-class discussions of the book.")], c:"var(--olive)", title:L("Literaturarbeit","Working with literature"), short:L("Lesekompetenz stärken statt Zusammenfassungen lesen","Building reading skills instead of reading summaries"),
+   fach:L("Deutsch oder Englisch · Klassenlektüre","German or English · class reader"), rolle:L("Coach/Tutor und Sparring-Partner","Coach/tutor and sparring partner"),
+   steps:[
+    S("ohne","",L("Lesen und markieren","Read and annotate"),L("Ein Kapitel lesen, drei Stellen im Lesetagebuch markieren und deuten.","Read a chapter, mark three passages in the reading journal and interpret them.")),
+    S("ki",L("Coach","Coach"),L("Verständnisfragen","Comprehension questions"),L("Die KI stellt Fragen zum Kapitel. Zusammenfassungen sind nicht erlaubt.","The AI asks questions about the chapter. Summaries are not allowed.")),
+    S("ohne","",L("Belege suchen","Find evidence"),L("Für jede Antwort eine Textstelle mit Seitenzahl im Buch finden.","Find a passage with a page number in the book for every answer.")),
+    S("ki",L("Sparring","Sparring"),L("Gegendeutung","Alternative reading"),L("Die KI deutet eine Figur anders. Die Schüler*innen widerlegen oder bestätigen sie am Text.","The AI interprets a character differently. Students refute or confirm it using the text.")),
+    S("pruefen","",L("KI-Belege prüfen","Check the AI's evidence"),L("Gibt es die Textstellen, auf die sich die KI beruft, wirklich? Im Buch nachschlagen.","Do the passages the AI refers to really exist? Look them up in the book.")),
+    S("refl","",L("Reflektieren","Reflect"),L("Hat sich meine Deutung verändert, und warum?","Has my interpretation changed, and why?"))],
+   kipp:L("Die KI-Zusammenfassung ersetzt das Lesen.","The AI summary replaces the reading."), weg:L("Lesetagebuch, Textbelege mit Seitenzahl","Reading journal, text evidence with page numbers"),
+   note:L("Erfindet die KI ein Zitat, fällt das erst beim Nachschlagen auf. Genau das trainiert Lesekompetenz.","If the AI invents a quotation, it only shows up when you look it up. That is exactly what builds reading skills."),
+   plabel:L("Coach, Schritt 2","Coach, step 2"),
+   prompt:L("Ich lese gerade [Buch], Kapitel [3]. Stell mir fünf Fragen, die prüfen, ob ich das Kapitel verstanden habe. Fass das Kapitel nicht zusammen und verrate keine Antworten. Wenn meine Antwort unvollständig ist, frag nach, statt sie zu korrigieren.",
+            "I am reading [book], chapter [3]. Ask me five questions that check whether I have understood the chapter. Do not summarise the chapter and do not give away any answers. If my answer is incomplete, ask a follow-up question instead of correcting it."),
+   doku:L("Die KI hat mir fünf Verständnisfragen zu Kapitel 3 gestellt. Bei Frage 4 habe ich erst nach einer Rückfrage verstanden, warum die Figur so handelt. Meine Deutung und alle Textbelege habe ich selbst im Buch gesucht. Eine Stelle, die die KI genannt hat, gibt es im Buch nicht.",
+          "The AI asked me five comprehension questions about chapter 3. For question 4, I only understood why the character acts this way after a follow-up question. I found my interpretation and all the evidence in the book myself. One passage the AI mentioned does not exist in the book.")},
+  {id:"partei", cls:{task:L("Gründet in der Gruppe eine eigene Partei.","Found your own political party as a group."), steps:[L("Einigt euch auf Werte, drei Kernforderungen und einen Namen.","Agree on values, three core demands and a name."),L("Schreibt euer Parteiprogramm selbst.","Write your party programme yourselves."),L("Lasst die KI Varianten für Logo und Plakat erstellen. Wählt eine aus und begründet eure Wahl.","Have the AI create variants for the logo and poster. Choose one and explain your choice."),L("Optional: Lasst euch von der KI als Journalistin interviewen.","Optional: have the AI interview you as a journalist."),L("Prüft: Passt das Logo zu euren Werten? Enthält es Stereotype? Stimmen die Fakten aus dem Interview?","Check: does the logo fit your values? Does it contain stereotypes? Are the facts from the interview correct?"),L("Haltet eure Wahlkampfrede.","Give your campaign speech.")], ok:L("Schritte 3 und 4, Logo und Plakat als KI-generiert kennzeichnen","Steps 3 and 4, label the logo and poster as AI-generated"), no:L("Programm oder Rede von der KI schreiben lassen","Having the AI write the programme or speech")}, teacher:[L("Vorab klären: keine realen Parteien als Vorlage für Programm oder Logo.","Agree beforehand: no real parties as models for the programme or logo."),L("Einen Bildgenerator mit Schulkonto nutzen und die KI-Kennzeichnung einfordern.","Use an image generator with a school account and insist on AI labelling."),L("Die Wahl in der Klasse geheim durchführen. Zeitbedarf: vier bis sechs Einheiten.","Hold the class election by secret ballot. Time needed: four to six lessons."),L("Beurteilt werden Programm, Rede und Begründungen, nicht das KI-Logo.","Assess the programme, speech and reasoning, not the AI logo.")], c:"var(--burg)", title:L("Wir gründen eine Partei","We found a political party"), short:L("Ein Projekt, in dem die KI gestaltet und die Gruppe entscheidet","A project in which the AI designs and the group decides"),
+   fach:L("Geschichte und Politische Bildung · Projekt","History and Civic Education · project"), rolle:L("Kentaur","Centaur"),
+   steps:[
+    S("ohne",L("Gruppe","Group"),L("Werte festlegen","Agree on values"),L("Diskutieren, drei Kernforderungen festlegen, einen Parteinamen finden.","Discuss, agree on three core demands and choose a party name.")),
+    S("ohne","",L("Leitfaden schreiben","Write the programme"),L("Das Parteiprogramm in eigenen Worten formulieren.","Formulate the party programme in your own words.")),
+    S("ki",L("Kentaur","Centaur"),L("Logo und Plakat","Logo and poster"),L("Die KI generiert Varianten. Die Gruppe wählt aus, begründet und kennzeichnet alles als KI-generiert.","The AI generates variants. The group chooses, justifies its choice and labels everything as AI-generated.")),
+    S("ki",L("Sparring, optional","Sparring, optional"),L("Interview","Interview"),L("Die KI spielt eine Journalistin und stellt kritische Fragen zum Programm.","The AI plays a journalist and asks critical questions about the programme.")),
+    S("pruefen","",L("Ergebnisse prüfen","Check the results"),L("Passt das Logo zu unseren Werten? Enthält es Stereotype? Stimmen die Fakten, die die KI im Interview nennt?","Does the logo fit our values? Does it contain stereotypes? Are the facts the AI mentions in the interview correct?")),
+    S("refl","",L("Wahlkampf und Wahl","Campaign and election"),L("Rede und Wahl in der Klasse. Danach: Was konnte die KI nicht übernehmen?","Speech and election in class. Afterwards: what could the AI not take over?"))],
+   kipp:L("Die KI schreibt das Parteiprogramm.","The AI writes the party programme."), weg:L("Protokoll der Gruppendiskussion, Begründung der Auswahl","Minutes of the group discussion, reasons for the choice"),
+   note:L("Zusatzfrage: Formuliert die KI bei politischen Inhalten wirklich neutral?","Extra question: does the AI really stay neutral on political content?"),
+   plabel:L("Kentaur, Schritt 3","Centaur, step 3"),
+   prompt:L("Entwirf drei unterschiedliche Logos für eine Schülerpartei namens [Name]. Unsere Werte: [Werte]. Stil: schlicht, zwei Farben, ohne Text im Logo.",
+            "Design three different logos for a student party called [name]. Our values: [values]. Style: simple, two colours, no text in the logo."),
+   doku:L("Logo und Plakat wurden mit [Tool] generiert und sind als KI-generiert gekennzeichnet. Wir haben aus sechs Varianten Variante 4 gewählt, weil sie unseren Wert [Wert] am besten zeigt. Parteiname, Forderungen, Programm und Rede sind von uns.",
+          "The logo and poster were generated with [tool] and are labelled as AI-generated. We chose variant 4 out of six because it best expresses our value [value]. The party name, demands, programme and speech are our own.")},
+  {id:"streitgespraech", cls:{task:L("Führe ein Streitgespräch mit Maria Theresia über die Schulpflicht.","Hold a debate with Maria Theresa about compulsory schooling."), steps:[L("Lies die Quellen und formuliere drei eigene Thesen.","Read the sources and write three theses of your own."),L("Diskutiere mit dem Chatbot deiner Lehrkraft. Versuche, die Person zu überzeugen.","Debate with your teacher's chatbot. Try to convince the person."),L("Prüfe zwei Aussagen des Chatbots mit den Quellen: Stimmt die Aussage oder nicht?","Check two of the chatbot's statements against the sources: correct or not?"),L("Schreib zum Schluss: Was fehlt einem Chatbot, um eine historische Person zu sein?","Finally, write: what does a chatbot lack to be a historical figure?")], ok:L("Nur der Chatbot deiner Lehrkraft","Only your teacher's chatbot"), no:L("Andere Chatbots für deine Thesen","Other chatbots for your theses")}, teacher:[L("Den Chatbot vorher selbst testen: Bleibt er in der Rolle? Erfindet er Fakten?","Test the chatbot yourself first: does it stay in character? Does it invent facts?"),L("Die Quellen auf wenige, altersgerechte Dokumente begrenzen.","Limit the sources to a few age-appropriate documents."),L("Transparent machen: Die Schüler*innen sprechen mit einer KI, nicht mit der Person.","Make it clear that students are talking to an AI, not to the person."),L("Den Faktencheck als Tabelle vorgeben: Aussage, Quelle, stimmt oder stimmt nicht.","Provide the fact check as a table: statement, source, correct or not.")], c:"var(--mustard)", title:L("Streitgespräch mit einer historischen Person","Debating a historical figure"), short:L("Mit einem Character-Chatbot argumentieren und ihn überprüfen","Arguing with a character chatbot and checking what it says"),
+   fach:L("Geschichte · z. B. Maria Theresia und die Schulpflicht 1774","History · e.g. Maria Theresa and compulsory schooling in 1774"), rolle:L("Sparring-Partner mit Character-Chatbot","Sparring partner with a character chatbot"),
+   steps:[
+    S("ohne","",L("Fakten erarbeiten","Work out the facts"),L("Aus Schulbuch und Quellen, dazu drei eigene Thesen formulieren.","From the textbook and sources, plus three theses of your own.")),
+    S("lk","",L("Chatbot bauen","Build the chatbot"),L("Mit ausgewählten Quellen und der Anweisung: Bleib in der Rolle, widersprich begründet.","With selected sources and the instruction: stay in character and disagree with reasons.")),
+    S("ki",L("Sparring","Sparring"),L("Streitgespräch","Debate"),L("Die Schüler*innen versuchen, die historische Person zu überzeugen.","Students try to convince the historical figure.")),
+    S("pruefen","",L("Faktencheck","Fact check"),L("Was stimmt mit den Quellen überein? Was ist erfunden oder passt nicht in die Zeit?","Which statements match the sources? What is invented or does not fit the period?")),
+    S("refl","",L("Reflektieren","Reflect"),L("Kann ein Chatbot eine historische Person sein? Was fehlt ihm?","Can a chatbot be a historical figure? What is it missing?"))],
+   kipp:L("Die Aussagen des Chatbots werden als historische Fakten übernommen.","The chatbot's statements are taken as historical facts."), weg:L("Thesen, Chatverlauf, Faktencheck","Theses, chat log, fact check"), note:null,
+   plabel:L("Anweisung der Lehrkraft für den Chatbot, Schritt 2","Teacher's instruction for the chatbot, step 2"),
+   prompt:L("Du bist Maria Theresia im Jahr 1774 und hast gerade die allgemeine Schulpflicht eingeführt. Sprich in der Ich-Form, aber in heutiger, verständlicher Sprache. Stütze dich nur auf die beigefügten Quellen. Widersprich den Schüler*innen begründet und lass dich nur von guten Argumenten überzeugen. Wenn du etwas nicht aus den Quellen weißt, sag das.",
+            "You are Maria Theresa in 1774 and have just introduced compulsory schooling. Speak in the first person but in modern, easy-to-understand language. Rely only on the attached sources. Disagree with the students with reasons and let yourself be convinced only by good arguments. If you do not know something from the sources, say so."),
+   doku:L("Ich habe mit einem Chatbot diskutiert, der Maria Theresia spielt. Zwei seiner Aussagen habe ich mit den Quellen überprüft: Eine stimmte, die andere war nicht belegt. Meine Thesen und der Faktencheck sind von mir.",
+          "I debated with a chatbot playing Maria Theresa. I checked two of its statements against the sources: one was correct, the other was not supported. My theses and the fact check are my own.")},
+  {id:"podcast", cls:{task:L("Produziert in der Gruppe eine Podcastfolge von fünf Minuten zu [Thema].","Produce a five-minute podcast episode on [topic] as a group."), steps:[L("Legt Thema, Zielgruppe und Rollen fest und sammelt Fragen.","Decide on the topic, audience and roles and collect questions."),L("Führt Interviews mit echten Personen. Holt vorher ihr Einverständnis ein.","Interview real people. Get their consent first."),L("Schreibt euer Skript selbst. Lasst die KI markieren, welche Sätze beim Hören schwer zu verstehen sind.","Write your script yourselves. Have the AI mark sentences that are hard to follow when listening."),L("Entscheidet, welche Hinweise ihr übernehmt, und begründet es.","Decide which suggestions you accept, and explain why."),L("Lasst die KI Jingle und Cover erstellen und kennzeichnet beides als KI-generiert.","Have the AI create the jingle and cover and label both as AI-generated."),L("Nehmt die Folge mit euren eigenen Stimmen auf.","Record the episode with your own voices.")], ok:L("Schritte 3 und 5","Steps 3 and 5"), no:L("Skript von der KI schreiben lassen, KI-Stimmen","Having the AI write the script, AI voices")}, teacher:[L("Einverständniserklärungen für die Interviews vorbereiten.","Prepare consent forms for the interviews."),L("Musik- und Bildtools mit Schulkonto nutzen und die Nutzungsrechte prüfen, bevor veröffentlicht wird.","Use music and image tools with a school account and check usage rights before publishing."),L("Mit Schulgeräten aufnehmen. Zeitbedarf: sechs bis acht Einheiten.","Record with school devices. Time needed: six to eight lessons."),L("Beurteilt werden Skript, Interviews und Präsentation.","Assess the script, interviews and presentation.")], c:"var(--orange)", title:L("Podcast-Projekt","Podcast project"), short:L("Eigene Stimmen, echte Interviews, KI nur als Helferin","Your own voices, real interviews, AI only as a helper"),
+   fach:L("Deutsch, Englisch oder Sachfach · Projekt in Gruppen","German, English or a content subject · group project"), rolle:L("Coach/Tutor und Kentaur","Coach/tutor and centaur"),
+   steps:[
+    S("ohne","",L("Thema und Publikum","Topic and audience"),L("Thema wählen, Zielgruppe festlegen, Fragen sammeln und Rollen im Team verteilen.","Choose a topic, define the target audience, collect questions and assign roles in the team.")),
+    S("ohne","",L("Recherche und Interviews","Research and interviews"),L("Echte Personen befragen, zum Beispiel Mitschüler*innen oder Lehrkräfte, und Notizen machen.","Interview real people, for example classmates or teachers, and take notes.")),
+    S("ki",L("Coach","Coach"),L("Feedback zum Skript","Script feedback"),L("Die Gruppe schreibt das Skript selbst. Die KI gibt Rückmeldung, ob es sich gut anhören lässt.","The group writes the script itself. The AI gives feedback on how well it works when listened to.")),
+    S("pruefen","",L("Hinweise prüfen","Check the feedback"),L("Welche Hinweise der KI übernehmen wir, und warum? Wir ändern nur, was wir begründen können.","Which of the AI's suggestions do we accept, and why? We only change what we can justify.")),
+    S("ki",L("Kentaur","Centaur"),L("Jingle und Cover","Jingle and cover"),L("Die KI generiert Intro-Musik und Coverbild. Beides wird als KI-generiert gekennzeichnet.","The AI generates intro music and cover art. Both are labelled as AI-generated.")),
+    S("refl","",L("Aufnehmen und reflektieren","Record and reflect"),L("Mit eigenen Stimmen aufnehmen und in der Klasse anhören. Was macht unseren Podcast aus?","Record with your own voices and listen in class. What makes our podcast ours?"))],
+   kipp:L("Die KI schreibt das Skript, oder eine KI-Stimme ersetzt die eigene Stimme.","The AI writes the script, or an AI voice replaces your own voice."), weg:L("Fragenliste, Interviewnotizen, Skriptversionen","Question list, interview notes, script versions"),
+   note:L("Vor der Veröffentlichung: Einverständnis aller Interviewten einholen. Keine Stimmen echter Personen mit KI nachbilden.","Before publishing: get consent from everyone interviewed. Do not recreate real people's voices with AI."),
+   plabel:L("Coach, Schritt 3","Coach, step 3"),
+   prompt:L("Hier ist das Skript für unseren Podcast über [Thema] für [Zielgruppe]: [Skript]. Schreib nichts um. Markiere Sätze, die beim Zuhören schwer zu verstehen sind, und erkläre kurz, warum.",
+            "Here is the script for our podcast about [topic] for [audience]: [script]. Do not rewrite anything. Mark sentences that are hard to follow when listening and briefly explain why."),
+   doku:L("Die KI hat uns sechs Sätze markiert, die beim Hören zu lang waren. Wir haben vier davon gekürzt. Jingle und Cover sind mit [Tool] generiert und gekennzeichnet. Skript, Interviews und Stimmen sind von uns.",
+          "The AI marked six sentences that were too long to follow by ear. We shortened four of them. The jingle and cover were generated with [tool] and are labelled. The script, interviews and voices are our own.")},
+  {id:"praesentation", cls:{task:L("Erstelle eine Präsentation zu [Thema], die besser ist als die der KI.","Create a presentation on [topic] that is better than the AI's."), steps:[L("Legt gemeinsam Kriterien für eine gute Präsentation fest.","Agree together on criteria for a good presentation."),L("Lass die KI mit einem einfachen Prompt eine Präsentation erstellen.","Have the AI create a presentation from a simple prompt."),L("Bewerte sie mit euren Kriterien und prüfe Fakten und Quellen.","Assess it with your criteria and check facts and sources."),L("Erstelle deine eigene Präsentation mit eigenen Beispielen.","Create your own presentation with your own examples."),L("Präsentiere und erkläre, was du besser gemacht hast.","Present and explain what you did better.")], ok:L("Schritt 2","Step 2"), no:L("Die KI-Präsentation als eigene abgeben","Handing in the AI presentation as your own")}, teacher:[L("Die Kriterien gemeinsam erarbeiten und als Raster festhalten, bevor die KI ins Spiel kommt.","Develop the criteria together and record them as a grid before the AI comes in."),L("Bewusst einen einfachen Prompt verwenden, damit die typischen Schwächen sichtbar werden.","Use a deliberately simple prompt so the typical weaknesses show."),L("Die KI-Präsentation kann auch einmal für alle erzeugt und gemeinsam analysiert werden.","The AI presentation can also be generated once and analysed together."),L("Zur Abgabe gehören die eigene Präsentation und die kommentierte KI-Version.","The submission includes the students' own presentation and the annotated AI version.")], c:"var(--brown)", title:L("Gute Präsentationen erstellen","Creating good presentations"), short:L("Die KI liefert einen Entwurf, die Klasse prüft ihn mit eigenen Kriterien","The AI provides a draft, the class checks it against its own criteria"),
+   fach:L("Alle Fächer · Oberstufe","All subjects · upper secondary"), rolle:L("Sparring-Partner: Die KI liefert einen Entwurf zum Kritisieren","Sparring partner: the AI provides a draft to critique"),
+   steps:[
+    S("ohne","",L("Kriterien erarbeiten","Develop criteria"),L("Gemeinsam festlegen, was eine gute Präsentation ausmacht: Kernbotschaft, roter Faden, wenig Text, passende Bilder, Quellen, eigene Beispiele.","Agree together on what makes a good presentation: key message, clear structure, little text, suitable images, sources, own examples.")),
+    S("ki",L("Entwurf","Draft"),L("KI-Präsentation erstellen","Generate an AI presentation"),L("Die KI erstellt mit einem einfachen Prompt eine Präsentation zum Thema.","The AI creates a presentation on the topic from a simple prompt.")),
+    S("pruefen","",L("Mit Kriterien bewerten","Assess against the criteria"),L("Die KI-Präsentation wird mit dem Kriterienraster bewertet. Fakten und Quellen werden geprüft.","The AI presentation is assessed with the criteria grid. Facts and sources are checked.")),
+    S("ohne","",L("Eigene Präsentation","Your own presentation"),L("Eine eigene Präsentation erstellen oder die KI-Version gezielt überarbeiten, mit eigenen Beispielen.","Create your own presentation or deliberately revise the AI version, with your own examples.")),
+    S("refl","",L("Präsentieren und vergleichen","Present and compare"),L("Was hat die KI gut gemacht? Was sah nur gut aus?","What did the AI do well? What only looked good?"))],
+   kipp:L("Die KI-Präsentation wird mit kleinen Änderungen übernommen.","The AI presentation is adopted with minor changes."), weg:L("Kriterienraster, kommentierte KI-Version, eigene Präsentation","Criteria grid, annotated AI version, own presentation"),
+   note:L("Hier kommt die KI früher als in den anderen Workflows. Das funktioniert nur, weil die Kriterien vorher ohne KI erarbeitet werden.","Here the AI comes in earlier than in the other workflows. That only works because the criteria are developed beforehand without AI."),
+   plabel:L("Entwurf, Schritt 2","Draft, step 2"),
+   prompt:L("Erstelle eine Präsentation mit sechs Folien zum Thema [Thema] für die [7.] Klasse.","Create a six-slide presentation on [topic] for [grade level]."),
+   doku:L("Die erste Version hat [Tool] erstellt. Mit unserem Kriterienraster haben wir gefunden: zu viel Text, keine eigenen Beispiele, zwei Quellen waren nicht auffindbar. Unsere Präsentation haben wir neu aufgebaut. Übernommen haben wir nur die Gliederungsidee für Folie 2.",
+          "The first version was created by [tool]. Using our criteria grid we found: too much text, no examples of our own, and two sources could not be found. We rebuilt the presentation ourselves. We only kept the outline idea for slide 2.")},
+  {id:"matura", cls:{task:L("Übe die Textsorte [Article] für die Matura.","Practise the text type [article] for the Matura."), steps:[L("Arbeite an einem Mustertext die Merkmale der Textsorte heraus.","Work out the features of the text type from a model text."),L("Bewerte die zwei KI-Texte mit dem Beurteilungsraster und begründe deine Einschätzung.","Assess the two AI texts with the assessment scale and justify your judgement."),L("Schreib deinen eigenen Text in [60] Minuten ohne Hilfsmittel.","Write your own text in [60] minutes without any aids."),L("Hol dir Feedback von der KI oder im NotebookLM-Notizbuch. Die KI darf nichts umschreiben. Überarbeite deinen Text selbst.","Get feedback from the AI or in the NotebookLM notebook. The AI may not rewrite anything. Revise your text yourself."),L("Notiere deine drei häufigsten Fehlertypen und ein Ziel für den nächsten Text.","Note your three most frequent error types and one goal for the next text.")], ok:L("Schritte 2 und 4","Steps 2 and 4"), no:L("Den Text von der KI schreiben oder korrigieren lassen","Having the AI write or correct your text")}, teacher:[L("Eine Aufgabe aus einem früheren Maturatermin oder im Maturaformat wählen und das offizielle Beurteilungsraster bereitstellen.","Choose a task from a past Matura or in Matura format and provide the official assessment scale."),L("Option NotebookLM: ein Notizbuch mit Beurteilungsraster, Aufgabenstellung und Mustertexten anlegen. Die KI bezieht sich dann nur auf diese Quellen: in Schritt 1 für Rückfragen zur Textsorte, in Schritt 5 für das Feedback. Schülertexte nur mit Schulkonto hochladen.","NotebookLM option: set up a notebook with the assessment scale, the task and model texts. The AI then refers only to these sources: in step 1 for questions about the text type, in step 5 for feedback. Upload student texts only with a school account."),L("Die zwei KI-Texte vorab selbst erzeugen und prüfen, damit der Unterschied deutlich ist.","Generate and check the two AI texts yourself beforehand so the difference is clear."),L("Schritt 4 als Schularbeitstraining im Unterricht, nicht als Hausübung.","Do step 4 as test practice in class, not as homework."),L("Die Note bleibt bei der Lehrkraft.","The mark stays with the teacher.")], links:[{url:"https://www.matura.gv.at/downloads/download/assessment-scale-b2-und-begleitmaterialien-ueberarbeitete-versionen-2023", t:L("Beurteilungsraster B2 und Begleitmaterialien (BMB, überarbeitete Version 2023)","Assessment Scale B2 and accompanying materials (BMB, revised version 2023)")},{url:"https://www.matura.gv.at/downloads/download/bewertungsraster-b1-und-begleitmaterialien-ueberarbeitete-versionen-2023", t:L("Beurteilungsraster B1 und Begleitmaterialien, z. B. für die zweite lebende Fremdsprache (BMB, überarbeitete Version 2023)","Assessment Scale B1 and accompanying materials, e.g. for the second foreign language (BMB, revised version 2023)")}], c:"#5A3E5C", title:L("Matura-Textsorten in Fremdsprachen","Matura text types in foreign languages"), short:L("Textsorten üben, ohne dass die KI schreibt","Practising text types without the AI doing the writing"),
+   fach:L("Englisch, Französisch, Spanisch oder Italienisch · Oberstufe","English, French, Spanish or Italian · upper secondary"), rolle:L("Sparring-Partner und Coach","Sparring partner and coach"),
+   steps:[
+    S("ohne","",L("Textsorte kennenlernen","Learn the text type"),L("An einem Mustertext die Merkmale erarbeiten: Register, Layout, Aufbau, Wortanzahl. Zum Beispiel ein Article oder ein Opinion Essay auf B2.","Work out the features of a model text: register, layout, structure, word count. For example an article or an opinion essay at B2.")),
+    S("ki",L("Sparring","Sparring"),L("Zwei Versionen bewerten","Assess two versions"),L("Die KI schreibt zur selben Matura-Aufgabe einen starken und einen schwachen Text. Die Schüler*innen bewerten beide mit dem offiziellen Beurteilungsraster und begründen ihre Einschätzung.","The AI writes a strong and a weak text for the same Matura task. Students assess both with the official assessment scale and justify their marks.")),
+    S("pruefen","",L("KI-Texte prüfen","Check the AI texts"),L("Passt der KI-Text wirklich zur Textsorte? Typisch sind eine überschrittene Wortanzahl, ein falsches Register oder allgemeiner Inhalt ohne Bezug zur Aufgabe. Danach mit der Einschätzung der Lehrkraft vergleichen.","Does the AI text really fit the text type? Typical findings: word count exceeded, wrong register, generic content without reference to the task. Then compare with the teacher's assessment.")),
+    S("ohne","",L("Eigenen Text schreiben","Write your own text"),L("Unter Maturabedingungen: Zeitlimit, Wortanzahl, ohne Hilfsmittel.","Under Matura conditions: time limit, word count, no aids.")),
+    S("ki",L("Coach","Coach"),L("Feedback zum Entwurf","Feedback on the draft"),L("Die KI gibt Feedback zu den vier Kriterien des Rasters. Sie benennt Fehlertypen und zeigt, wo sie vorkommen, schreibt aber nichts um. Die Schüler*innen überarbeiten selbst. Mit NotebookLM und dem Raster als Quelle bezieht sich das Feedback direkt auf die offiziellen Kriterien.","The AI gives feedback on the four criteria of the scale. It names error types and shows where they occur, but does not rewrite anything. Students revise the text themselves. With NotebookLM and the scale as a source, the feedback refers directly to the official criteria.")),
+    S("refl","",L("Fehlerprofil","Error profile"),L("Welche drei Fehlertypen wiederholen sich? Ein Ziel für den nächsten Text, dazu eine kurze KI-Angabe.","Which three error types keep coming back? One goal for the next text, plus a short AI statement."))],
+   kipp:L("Die KI schreibt oder korrigiert den Text, und die Schüler*innen üben die Textsorte nie selbst. Spätestens bei der Matura ohne KI fällt das auf.","The AI writes or corrects the text, and students never practise the text type themselves. That shows at the latest in the Matura, which is taken without AI."),
+   weg:L("Bewertung der beiden KI-Texte, Erstentwurf, überarbeitete Fassung, Fehlerprofil","Assessment of the two AI texts, first draft, revised version, error profile"),
+   note:L("Die KI gibt Feedback, aber nie eine Note: Die Beurteilung bleibt bei der Lehrkraft. Schülertexte nur in Tools, die die Schule freigegeben hat. Für die zweite lebende Fremdsprache B1 statt B2.","The AI gives feedback but never a mark: assessment stays with the teacher. Student texts only go into tools approved by the school. For a second foreign language, B1 instead of B2."),
+   plabel:L("Coach, Schritt 5 · am besten in der Zielsprache stellen","Coach, step 5 · best asked in the target language"),
+   prompt:L("Du bist Schreibcoach für die österreichische Matura auf Niveau B2. Hier sind die Aufgabe und mein [Article]: [Aufgabe] [Text]. Gib mir Feedback zu den vier Kriterien: Erfüllung der Aufgabenstellung, Aufbau und Layout, Spektrum sprachlicher Mittel, Sprachrichtigkeit. Schreib meinen Text nicht um und gib keine Note. Bei der Sprachrichtigkeit nenne die Fehlertypen und zeig mir, wo sie vorkommen, aber lass mich selbst korrigieren.",
+            "You are a writing coach for the Austrian Matura at B2 level. Here is the task and my [article]: [task] [text]. Give feedback on the four criteria: task achievement, organisation and layout, lexical and structural range, lexical and structural accuracy. Do not rewrite my text and do not give a mark. For accuracy, name the error types and show me where they occur, but let me correct them myself."),
+   doku:L("Ich habe [Tool] an zwei Stellen genutzt: um einen starken und einen schwachen Mustertext zu vergleichen und um Feedback zu meinem Erstentwurf zu bekommen. Die KI hat mich darauf hingewiesen, dass meinen Absätzen klare Topic Sentences fehlen und ich oft die Zeiten verwechsle. Überarbeitet habe ich den Text selbst. Der Text und alle Korrekturen sind von mir.",
+          "I used [tool] in two places: to compare a strong and a weak model text, and to get feedback on my first draft. The AI pointed out that my paragraphs had no clear topic sentences and that I often mixed up tenses. I revised the text myself. The text and all corrections are my own.")},
+  {id:"rezeptbuch", highlight:true, cls:{task:L("Gestaltet als Team ein Rezeptbuch als Präsentation, und zwar in zwei Tools.","Design a recipe book as a presentation as a team, in two tools."), steps:[L("Sucht zwei bis drei Vorbilder für gutes Rezeptdesign und legt sie auf eure Recherche-Folie.","Find two or three examples of good recipe design and put them on your research slide."),L("Legt im gemeinsamen Dokument Aufbau, Schriften und Farben fest. Jede Person gestaltet mindestens vier Rezeptfolien.","Agree on layout, fonts and colours in the shared document. Each person designs at least four recipe slides."),L("Ihr dürft die Rezepte mit KI entwickeln. Prüft jedes Rezept mit einem zweiten KI-Tool und einem Kochbuch oder einer Kochseite.","You may develop the recipes with AI. Check each recipe with a second AI tool and a cookbook or cooking website."),L("Gestaltet die Folien: Bild groß, Text gut lesbar, alle Folien gleich aufgebaut.","Design the slides: large image, readable text, the same layout on every slide."),L("Letzte Folie: alle Bildquellen und eure KI-Dokumentation.","Last slide: all image sources and your AI documentation.")], ok:L("Die Rezepte (Schritt 3)","The recipes (step 3)"), no:L("KI-Bilder und KI-Design","AI images and AI design")}, teacher:[L("Das gemeinsame Dokument vorab anlegen, alle Schüler*innen einladen und den Versionsverlauf nutzen.","Create the shared document beforehand, invite all students and use the version history."),L("Design-Checkliste und Vorlage für die Quellenfolie austeilen.","Hand out the design checklist and a template for the sources slide."),L("Klarstellen: keine KI-Bilder. Hinweise zu frei lizenzierten Bildquellen geben.","Make it clear: no AI images. Point students to openly licensed image sources."),L("Beurteilt werden Design, Zusammenarbeit und Dokumentation, nicht die Rezepte.","Assess design, collaboration and documentation, not the recipes.")], c:"#3F5F4A", title:L("Beispiel: Rezeptbuch gestalten*","Example: Designing a recipe book*"), short:L("Text und Bild verbinden, gemeinsam gestalten, sauber dokumentieren","Combining text and images, designing together, documenting properly"),
+   fach:L("Digitale Grundbildung · Unterstufe","Digital literacy · lower secondary"), rolle:L("Cyborg für die Rezepte, das Design bleibt beim Menschen","Cyborg for the recipes, the design stays with the students"),
+   goals:[
+    L("Design: Text und Bild auf einer Folie wirkungsvoll verbinden","Design: combine text and images effectively on a slide"),
+    L("Zusammenarbeit: gemeinsam in einem kollaborativen Dokument gestalten","Collaboration: design together in a shared document"),
+    L("Dokumentation: Bildquellen und KI-Nutzung sauber angeben","Documentation: cite image sources and AI use properly")],
+   notGoal:L("Kein Lernziel: Rezepte selbst schreiben","Not a learning goal: writing the recipes yourself"),
+   steps:[
+    S("ohne","",L("Designrecherche","Design research"),L("Thema wählen, zwei bis drei Vorbilder für gutes Rezeptdesign suchen, Screenshots und Links auf der Recherche-Folie sammeln.","Choose a topic, find two or three examples of good recipe design, collect screenshots and links on the research slide.")),
+    S("ohne","",L("Gemeinsames Dokument anlegen","Set up a shared document"),L("Im kollaborativen Dokument Folienaufbau, Schriften und Farben mit der Design-Checkliste festlegen. Jede Person gestaltet mindestens vier Rezeptfolien.","In the shared document, agree on slide layout, fonts and colours using the design checklist. Each person designs at least four recipe slides.")),
+    S("ki",L("Cyborg","Cyborg"),L("Rezepte entwickeln","Develop the recipes"),L("Im Dialog mit der KI: Portionen anpassen, Zutaten aus dem österreichischen Supermarkt, Schritte vereinfachen.","In dialogue with the AI: adjust portions, use ingredients from Austrian supermarkets, simplify the steps.")),
+    S("pruefen","",L("Rezepte prüfen","Check the recipes"),L("In einem zweiten KI-Tool prüfen lassen und mit einem Kochbuch oder einer Kochseite vergleichen. Sind Mengen und Zeiten plausibel?","Have a second AI tool check them and compare with a cookbook or a cooking website. Are quantities and times plausible?")),
+    S("ohne","",L("Text und Bild gestalten","Combine text and images"),L("Die Folien in zwei Tools umsetzen: Bild groß, Text gut lesbar, alle Folien gleich aufgebaut. Eigene oder frei lizenzierte Bilder, keine KI-Bilder.","Build the slides in two tools: large image, readable text, the same layout on every slide. Own or openly licensed images, no AI images.")),
+    S("refl","",L("Dokumentieren und reflektieren","Document and reflect"),L("Quellenfolie mit allen Bildquellen und der KI-Dokumentation. Welches Tool war besser, und warum?","A sources slide with all image sources and the AI documentation. Which tool was better, and why?"))],
+   kipp:L("Die KI-Rezepte werden ungeprüft übernommen, oder die KI gestaltet auch die Folien.","The AI recipes are adopted unchecked, or the AI designs the slides as well."),
+   weg:L("Recherche-Folie, Versionsverlauf im gemeinsamen Dokument, Chatverlauf, Quellenfolie","Research slide, version history of the shared document, chat log, sources slide"),
+   note:L("Warum hier Cyborg in der Unterstufe? Das Lernziel ist Design, nicht der Inhalt. Die KI übernimmt das Rezeptschreiben, das hier nicht geübt wird. Gestaltung, Zusammenarbeit und Dokumentation bleiben bei den Schüler*innen.","Why a cyborg in lower secondary? The learning goal is design, not content. The AI takes over writing the recipes, which is not being practised here. Design, collaboration and documentation stay with the students."),
+   muster:true,
+   plabel:L("Cyborg, Schritt 3","Cyborg, step 3"),
+   prompt:L("Wir gestalten ein Rezeptbuch zum Thema [Thema]. Schlag uns ein Rezept für [Gericht] für 4 Personen vor. Verwende Zutaten aus dem österreichischen Supermarkt und Mengen in Gramm und Milliliter. Schreib die Zubereitung in höchstens sechs kurzen Schritten.",
+            "We are designing a recipe book on [topic]. Suggest a recipe for [dish] for 4 people. Use ingredients from Austrian supermarkets and quantities in grams and millilitres. Write the method in no more than six short steps."),
+   doku:L("Das Rezept für Kaiserschmarrn haben wir mit [Tool] entwickelt und zweimal angepasst (4 Personen, weniger Zucker). Geprüft haben wir es mit [zweites Tool] und einem Rezept aus [Kochbuch oder Kochseite]: Die Backzeit war zu kurz angegeben, wir haben sie korrigiert. Das Foto ist eine eigene Aufnahme. Gestaltung, Schriften und Aufbau der Folien sind von uns.",
+          "We developed the Kaiserschmarrn recipe with [tool] and adjusted it twice (4 people, less sugar). We checked it with [second tool] and a recipe from [cookbook or cooking website]: the baking time was too short, so we corrected it. The photo is our own. The design, fonts and slide layout are ours.")}
+];
+
+const INK = "#1C1A17", BEIGE = "#E7DED1";
+const ICON_PATHS = {
+  referat:`<path d="M30 23 Q60 19 92 24 L90 72 Q61 75 31 71 Z" fill="${BEIGE}"/><path d="M25 22 Q60 17 97 21" stroke-width="6"/><path d="M40 60 L52 47 L62 54 L80 37"/><path d="M73 37 L80 36 L80 43"/><path d="M46 72 L36 104"/><path d="M76 72 L87 104"/><path d="M61 74 L61 98"/>`,
+  literatur:`<path d="M14 40 Q36 30 60 41 L60 97 Q37 86 14 96 Z" fill="${BEIGE}"/><path d="M60 41 Q84 30 106 40 L106 96 Q83 86 60 97 Z" fill="${BEIGE}"/><path d="M22 54 Q36 48 51 54"/><path d="M22 65 Q36 59 51 65"/><path d="M22 76 Q34 71 46 76"/><path d="M69 65 Q83 59 98 65"/><path d="M69 76 Q83 70 98 76"/><path d="M86 33 L87 57 L93 51 L100 57 L99 32 Z" fill="${INK}"/>`,
+  partei:`<path d="M28 51 L75 29 L75 91 L28 70 Z" fill="${BEIGE}"/><path d="M75 29 Q88 60 75 91"/><path d="M20 50 L28 51 L28 70 L20 71 Z" fill="${INK}"/><path d="M40 74 L45 94 L55 93 L52 78"/><path d="M89 42 Q97 38 104 33"/><path d="M91 60 L106 60"/><path d="M89 78 Q97 82 104 87"/>`,
+  streitgespraech:`<path d="M15 27 Q48 17 74 29 Q82 49 67 60 L49 62 L36 77 L38 62 Q18 60 14 46 Z" fill="${BEIGE}"/><path d="M51 58 Q79 51 105 60 Q111 78 99 88 L95 103 L84 91 Q61 93 53 81 Q46 69 51 58 Z" fill="${INK}"/><path d="M32 42 L33 43"/><path d="M45 41 L46 42"/><path d="M58 42 L59 43"/><path d="M73 69 Q79 63 84 69 Q86 74 79 77 L79 81" stroke="#FFFFFF"/><path d="M79 87 L79 88" stroke="#FFFFFF"/>`,
+  podcast:`<path d="M46 17 Q60 11 74 17 L74 57 Q60 66 46 57 Z" fill="${BEIGE}"/><path d="M50 29 L70 29"/><path d="M50 39 L70 39"/><path d="M50 49 L70 49"/><path d="M35 47 Q37 75 60 77 Q83 75 85 47"/><path d="M60 77 L60 96"/><path d="M43 101 Q60 94 77 101" stroke-width="6"/><path d="M94 30 Q100 38 94 46"/><path d="M101 25 Q111 38 101 51"/>`,
+  praesentation:`<path d="M16 24 Q60 19 104 24 L102 80 Q60 85 18 80 Z" fill="${BEIGE}"/><path d="M28 40 L33 46 L41 35"/><path d="M48 40 L88 39"/><path d="M28 56 L33 62 L41 51"/><path d="M48 56 L80 55"/><path d="M29 67 L39 76"/><path d="M39 67 L29 76"/><path d="M48 72 L74 71"/><path d="M60 83 L60 99"/><path d="M42 101 L78 101" stroke-width="6"/>`
+};
+ICON_PATHS.rezeptbuch = `<path d="M16 58 Q60 57 104 58 Q100 98 60 101 Q21 98 16 58 Z" fill="${BEIGE}"/><path d="M11 58 Q60 55 109 58" stroke-width="6"/><path d="M38 75 Q48 70 58 76"/><path d="M62 82 Q72 77 82 83"/><path d="M80 14 L66 44"/><path d="M66 44 Q50 52 55 62 Q63 68 70 47"/><path d="M66 44 Q81 50 76 61 Q68 67 63 46"/><path d="M28 34 Q24 26 30 20"/><path d="M40 30 Q36 22 42 16"/>`;
+ICON_PATHS.matura = `<path d="M28 14 L80 14 L94 28 L94 106 L28 106 Z" fill="${BEIGE}"/><path d="M80 14 L80 28 L94 28"/><path d="M40 40 L80 40"/><path d="M40 54 L82 54"/><path d="M40 68 L70 68"/><path d="M40 82 L60 82"/><path d="M64 104 L70 90 L100 60 L108 68 L78 98 Z" fill="${INK}"/><path d="M64 104 L70 90 L78 98 Z" fill="${BEIGE}"/>`;
+const icon = (id, size) => `<svg class="wficon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id] || ""}</svg>`;
+
+const KEY = "lerndesign-bewertungen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const hasAny = id => !!(store[id] && store[id].levels && Object.keys(store[id].levels).length);
+const rated = id => !!(store[id] && store[id].levels && Object.keys(store[id].levels).length === CRIT.length);
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const T = k => tr(UI[k]);
+const ttl = w => w.highlight ? `<mark class="hl">${esc(tr(w.title))}</mark>` : esc(tr(w.title));
+const tag = (k, role) => `<span class="tag ${k}">${esc(tr(TAGLABEL[k]))}${role ? " · " + esc(tr(role)) : ""}</span>`;
+const stratLink = () => `<a href="${STRATEGY}" target="_blank" rel="noopener">${esc(T("strategyName"))}</a>`;
+
+function summary(w){
+  const r = store[w.id] || {levels:{}, change:""};
+  const lines = [`Workflow: ${tr(w.title)}`].concat(CRIT.map(c => {
+    const l = LEVELS.find(x => x.k === (r.levels || {})[c.id]);
+    return `${tr(c.name)}: ${l ? tr(l.label) : T("notRated")}`;
+  }));
+  if (r.tool) lines.push(`${T("toolLbl")}: ${r.tool}`);
+  if (r.change) lines.push(`${T("changeLbl")}: ${r.change}`);
+  return lines.join("\n");
+}
+const allSummary = () => WF.filter(w => hasAny(w.id)).map(summary).join("\n\n");
+const mailto = (subject, body) => "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+const gmail = (subject, body) => "https://mail.google.com/mail/?view=cm&fs=1&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+const outlook = (subject, body) => "https://outlook.office.com/mail/deeplink/compose?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+const mailLinks = (label, subject, body, id) => `<span class="mailgrp" ${id ? `id="${id}"` : ""}><span class="maillbl">${esc(label)}</span>
+  <a class="btn ghost sm" target="_blank" rel="noopener" data-k="app" href="${esc(mailto(subject, body))}">${esc(T("mailApp"))}</a>
+  <a class="btn ghost sm" target="_blank" rel="noopener" data-k="gmail" href="${esc(gmail(subject, body))}">Gmail</a>
+  <a class="btn ghost sm" target="_blank" rel="noopener" data-k="outlook" href="${esc(outlook(subject, body))}">Outlook</a></span>`;
+function setMailHrefs(grp, subject, body){
+  if (!grp) return;
+  grp.querySelector('[data-k="app"]').href = mailto(subject, body);
+  grp.querySelector('[data-k="gmail"]').href = gmail(subject, body);
+  grp.querySelector('[data-k="outlook"]').href = outlook(subject, body);
+}
+async function copyText(text, statusEl, okMsg){
+  try { await navigator.clipboard.writeText(text); statusEl.textContent = okMsg; }
+  catch(e) { statusEl.textContent = T("copyFail"); }
+}
+
+function renderSide(){
+  const side = document.getElementById("side");
+  const open = side.classList.contains("open");
+  side.innerHTML = `
+    <div class="brand">
+      <div><a class="backsite" href="/ressourcen${lang === "en" ? "#en" : ""}">← ${esc(T("back"))}</a><a class="home" href="#home"><h1>${esc(T("brandTitle"))}</h1><p>${esc(T("brandSub"))}</p></a></div>
+      <div class="brandbtns">
+        <div class="langsw" role="group" aria-label="Sprache / Language / Jazyk">${[["de","DE","Deutsch"],["en","EN","English"],["cs","CS","Čeština"]].map(([k,l,n]) => `<button type="button" class="pillbtn lb" data-lang="${k}" lang="${k}" aria-label="${l}, ${n}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div>
+        <button type="button" class="pillbtn menu-btn" id="menuBtn" aria-expanded="${open}" aria-controls="navwrap">${esc(T("menu"))}</button>
+      </div>
+    </div>
+    <div class="navwrap" id="navwrap">
+      <nav class="navgroup nav" aria-label="${esc(T("start"))}"><a href="#home" data-v="home">${esc(T("start"))}</a></nav>
+      <nav class="navgroup nav" aria-label="${esc(T("basics"))}">
+        <div class="navlabel">${esc(T("basics"))}</div>
+        <a href="#rollen" data-v="rollen">${esc(T("roles"))}</a>
+        <a href="#kriterien" data-v="kriterien">${esc(T("crit"))}</a>
+        <a href="${STRATEGY}" target="_blank" rel="noopener">${esc(T("strategy"))}<span class="ext" aria-hidden="true">&#8599;</span></a>
+        <a href="/materialien-mit-ki" target="_blank" rel="noopener">${esc(tr(L("Materialien gestalten mit KI","Creating materials with AI")))}<span class="ext" aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <nav class="navgroup nav" aria-label="Workflows">
+        <div class="navlabel">Workflows</div>
+        ${WF.map(w => `<a href="#${w.id}" data-v="${w.id}"><span class="sq" style="background:${w.c}"></span><span>${ttl(w)}</span>${rated(w.id) ? `<span class="check" aria-label="${esc(T("ratedBadge"))}">✓</span>` : ""}</a>`).join("")}
+      </nav>
+      <nav class="navgroup nav" aria-label="${esc(T("planNav"))}">
+        <div class="navlabel">${esc(T("planNav"))}</div>
+        <a href="#planen" data-v="planen">${esc(T("planTitle"))}</a>
+      </nav>
+      <div class="legend">${esc(T("legend"))}<br>${esc(T("starNote"))}</div>
+    </div>`;
+  side.querySelectorAll(".lb").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lerndesign-lang", lang); } catch(e) {}
+    render(false);
+  }));
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    const o = side.classList.toggle("open");
+    document.getElementById("menuBtn").setAttribute("aria-expanded", o ? "true" : "false");
+  });
+}
+
+function home(){
+  const n = WF.filter(w => rated(w.id)).length;
+  const next = WF.find(w => !rated(w.id));
+  const any = WF.some(w => hasAny(w.id));
+  return `<div class="wrap">
+    <h2 class="hero">${esc(T("heroTitle"))}</h2>
+    <p class="lead">${esc(T("heroLead"))}</p>
+    <p class="sub">${esc(T("heroSub"))} ${stratLink()}.</p>
+    <div class="cards3">
+      <a href="#rollen"><strong>${esc(T("c1t"))}</strong><span>${esc(T("c1"))}</span></a>
+      <a href="#${WF[0].id}"><strong>${esc(T("c2t"))}</strong><span>${esc(T("c2"))}</span></a>
+      <a href="#kriterien"><strong>${esc(T("c3t"))}</strong><span>${esc(T("c3"))}</span></a>
+    </div>
+    <div class="progress"><span>${esc(T("progress"))} <b>${n} ${esc(T("of"))} ${WF.length}</b> ${esc(T("rated"))}</span>${next ? `<a href="#${next.id}">${esc(T("next"))} ${esc(tr(next.title))} →</a>` : `<span>${esc(T("allRated"))}</span>`}</div>
+    ${any ? `<div class="sendrow"><button type="button" class="btn" id="copyAll">${esc(T("copyAll"))}</button>${mailLinks(T("mailAll"), T("mailAllSubj"), allSummary(), "")}<span class="status" id="astatus" role="status"></span></div>` : ""}
+    <h3 class="section">${esc(T("theWF"))}</h3>
+    <div class="wfgrid">${WF.map(w => `<a class="wfcard" style="--c:${w.c}" href="#${w.id}">
+      <span class="t"><span class="sq" style="background:${w.c}"></span>${esc(tr(w.rolle))}${rated(w.id) ? `<span class="done">${esc(T("ratedBadge"))}</span>` : ""}</span>
+      <div class="wfrow"><div><h4>${ttl(w)}</h4><p>${esc(tr(w.fach))}</p>${w.highlight ? `<p class="star">${esc(T("starNote"))}</p>` : ""}</div>${icon(w.id, 92)}</div></a>`).join("")}</div>
+    <a class="plancta" href="#planen"><strong>${esc(T("planCta"))}</strong><span>${esc(T("planCtaSub"))}</span></a>
+    <a class="plancta" href="/materialien-mit-ki" target="_blank" rel="noopener"><strong>${esc(tr(L("Materialien gestalten mit KI ↗","AI workflows for teachers ↗")))}</strong><span>${esc(tr(L("So bereite ich Unterricht mit KI vor: Recherche, Faktencheck, Bilder, Arbeitsblätter, Dashboard und das ganze Materialpaket.","How I prepare lessons with AI: research, fact-checking, images, worksheets, a dashboard and the full materials pack.")))}</span></a>
+  </div>`;
+}
+
+function rollen(){
+  return `<div class="wrap">
+    <p class="kicker">${esc(T("basics"))}</p>
+    <h2 class="page">${esc(T("roles"))}</h2>
+    <p class="lead">${esc(T("rolesLead"))}</p>
+    <div class="rolegrid">${ROLES.map(r => `<div class="role" style="--c:${r.c}">
+      <h4>${esc(tr(r.name))}</h4><p class="who">${esc(tr(r.who))}</p><p>${esc(tr(r.text))}</p>
+      <p class="k"><b>${esc(T("kipp"))}:</b> ${esc(tr(r.kipp))}</p></div>`).join("")}</div>
+    <div class="sources"><p class="l">${esc(T("further"))}</p><ul>
+      <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321" target="_blank" rel="noopener" lang="en">Dell’Acqua et al. (2023): Navigating the Jagged Technological Frontier</a>. ${esc(T("src1note"))}</li>
+      <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4475995" target="_blank" rel="noopener" lang="en">Mollick &amp; Mollick (2023): Assigning AI: Seven Approaches for Students, with Prompts</a></li>
+    </ul></div>
+    <div class="nextprev"><a href="#home">${esc(T("backStart"))}</a><a href="#kriterien">${esc(T("crit"))} →</a></div>
+  </div>`;
+}
+
+function kriterien(){
+  return `<div class="wrap">
+    <p class="kicker">${esc(T("basics"))}</p>
+    <h2 class="page">${esc(T("crit"))}</h2>
+    <p class="lead">${esc(T("critLead"))} ${stratLink()}.</p>
+    <div class="tablebox" tabindex="0" role="region" aria-label="${esc(T("crit"))}"><table class="crit-t"><thead><tr><th>${esc(T("thCrit"))}</th><th>${esc(T("thQ"))}</th><th>${esc(T("thRef"))}</th></tr></thead>
+    <tbody>${CRIT.map(c => `<tr><td>${esc(tr(c.name))}</td><td>${esc(tr(c.q))}</td><td>${esc(tr(c.ref))}</td></tr>`).join("")}</tbody></table></div>
+    <div class="scale"><span class="pill"><b>${esc(tr(LEVELS[0].label))}</b> ${esc(T("sStrong"))}</span><span class="pill"><b>${esc(tr(LEVELS[1].label))}</b> ${esc(T("sPart"))}</span><span class="pill"><b>${esc(tr(LEVELS[2].label))}</b> ${esc(T("sMiss"))}</span></div>
+    <p class="sub" style="margin-top:22px">${esc(T("openQ"))}</p>
+    <div class="nextprev"><a href="#rollen">← ${esc(T("roles"))}</a><a href="#${WF[0].id}">${esc(T("toFirst"))}</a></div>
+  </div>`;
+}
+
+
+const KS = {
+  theme: L("Desserts aus Österreich","Austrian desserts"),
+  title: L("Kaiserschmarrn","Kaiserschmarrn"),
+  meta: L("4 Personen · 30 Minuten","Serves 4 · 30 minutes"),
+  zut: L("Zutaten","Ingredients"), zub: L("Zubereitung","Method"),
+  ing: [L("4 Eier","4 eggs"), L("250 ml Milch","250 ml milk"), L("150 g Mehl, glatt","150 g plain flour"), L("1 Pkg. Vanillezucker","1 sachet vanilla sugar"), L("1 Prise Salz","1 pinch of salt"), L("40 g Butter","40 g butter"), L("40 g Rosinen, optional","40 g raisins, optional"), L("Staubzucker zum Bestreuen","icing sugar for dusting")],
+  steps: [L("Eier trennen.","Separate the eggs."), L("Dotter mit Milch, Mehl, Vanillezucker und Salz glatt rühren.","Whisk the yolks with milk, flour, vanilla sugar and salt until smooth."), L("Eiklar steif schlagen und unterheben.","Beat the egg whites until stiff and fold them in."), L("Butter in einer Pfanne schmelzen, Teig eingießen, Rosinen darüberstreuen.","Melt the butter in a pan, pour in the batter, sprinkle with raisins."), L("Bei mittlerer Hitze anbacken, wenden und mit zwei Gabeln in Stücke reißen.","Cook over medium heat, turn and tear into pieces with two forks."), L("Goldbraun fertig backen und mit Staubzucker bestreuen.","Cook until golden and dust with icing sugar.")],
+  photo: L("Foto: eigene Aufnahme","Photo: our own"),
+  page: L("Folie 3","Slide 3"),
+  srcTitle: L("Quellen und KI-Dokumentation","Sources and AI documentation"),
+  imgSrc: L("Bildquellen","Image sources"),
+  imgList: [L("Folie 3, Kaiserschmarrn: eigene Aufnahme, [Name]","Slide 3, Kaiserschmarrn: own photo, [name]"), L("Folie 4, Sachertorte: [Bildtitel], [Urheber*in], [Plattform], [Lizenz], [Link]","Slide 4, Sachertorte: [image title], [creator], [platform], [licence], [link]")],
+  kiDoc: L("KI-Dokumentation","AI documentation"),
+  checks: [L("Zwei Schriften: eine für Überschriften, eine für den Text","Two fonts: one for headings, one for body text"), L("Wenige, abgestimmte Farben passend zum Gericht","A few matching colours that suit the dish"), L("Das Bild ist groß und nimmt die halbe Folie ein","The image is large and fills half the slide"), L("Gleicher Aufbau auf allen Rezeptfolien: Bild links, Text rechts","The same layout on every recipe slide: image left, text right"), L("Die Bildquelle steht direkt auf der Folie","The image source is right on the slide")],
+  docs: [L("Alle Bildquellen mit Urheber*in, Lizenz und Link","All image sources with creator, licence and link"), L("Die KI-Angabe nennt Tool, Zweck, Prüfung und den eigenen Anteil","The AI statement names the tool, the purpose, the check and the students' own part")]
+};
+const PANCAKE = `<svg viewBox="0 0 200 200" aria-hidden="true" style="width:72%;height:auto" fill="none" stroke="#1C1A17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M150 150 L192 192" stroke-width="12"/>
+  <circle cx="92" cy="92" r="80" fill="#2E2A26"/><circle cx="92" cy="92" r="66" fill="#F3E7D3"/>
+  <path d="M58 66 L84 58 L90 80 L66 88 Z" fill="#E2A85A"/><path d="M96 54 L122 60 L116 82 L94 76 Z" fill="#D9973F"/>
+  <path d="M120 88 L140 96 L130 118 L112 106 Z" fill="#E2A85A"/><path d="M70 98 L96 92 L100 116 L76 122 Z" fill="#D9973F"/>
+  <path d="M98 120 L120 124 L110 142 L92 136 Z" fill="#E2A85A"/><path d="M50 108 L66 104 L68 124 L54 122 Z" fill="#E2A85A"/>
+  <g fill="#FFFFFF" stroke="none"><circle cx="72" cy="72" r="3"/><circle cx="108" cy="66" r="3"/><circle cx="128" cy="104" r="3"/><circle cx="86" cy="106" r="3"/><circle cx="106" cy="130" r="3"/><circle cx="60" cy="114" r="3"/><circle cx="96" cy="90" r="2.5"/><circle cx="118" cy="86" r="2.5"/></g>
+  <circle cx="84" cy="70" r="3" fill="#5B3A29" stroke="none"/><circle cx="112" cy="112" r="3" fill="#5B3A29" stroke="none"/><circle cx="80" cy="114" r="3" fill="#5B3A29" stroke="none"/>
+</svg>`;
+function musterSection(w){
+  return `<section class="muster" aria-labelledby="mh">
+    <h3 id="mh">${esc(T("muster"))}</h3>
+    <p class="hint">${esc(T("musterLead"))}</p>
+    <div class="mrow">
+      <div class="slide recipe">
+        <div class="simg">${PANCAKE}<span class="scap">${esc(tr(KS.photo))}</span></div>
+        <div class="stext">
+          <p class="skick">${esc(tr(KS.theme))}</p>
+          <h4 class="stitle">${esc(tr(KS.title))}</h4>
+          <p class="smeta">${esc(tr(KS.meta))}</p>
+          <p class="shead">${esc(tr(KS.zut))}</p>
+          <ul class="sing">${KS.ing.map(i => `<li>${esc(tr(i))}</li>`).join("")}</ul>
+          <p class="shead">${esc(tr(KS.zub))}</p>
+          <ol class="ssteps">${KS.steps.map(i => `<li>${esc(tr(i))}</li>`).join("")}</ol>
+        </div>
+        <span class="spage">${esc(tr(KS.page))}</span>
+      </div>
+      <div class="mnotes"><p class="l">${esc(T("checkTitle"))}</p><ul>${KS.checks.map(c => `<li>${esc(tr(c))}</li>`).join("")}</ul></div>
+    </div>
+    <div class="mrow">
+      <div class="slide sources">
+        <h4 class="stitle sm">${esc(tr(KS.srcTitle))}</h4>
+        <p class="shead">${esc(tr(KS.imgSrc))}</p>
+        <ul class="slist">${KS.imgList.map(i => `<li>${esc(tr(i))}</li>`).join("")}</ul>
+        <p class="shead">${esc(tr(KS.kiDoc))}</p>
+        <p class="sdoc">${esc(tr(w.doku))}</p>
+      </div>
+      <div class="mnotes"><p class="l">${esc(T("docTitle"))}</p><ul>${KS.docs.map(c => `<li>${esc(tr(c))}</li>`).join("")}</ul></div>
+    </div>
+  </section>`;
+}
+
+
+function classText(w){
+  const c = w.cls, lines = [tr(c.task), ""];
+  c.steps.forEach((st, i) => lines.push(`${i+1}. ${tr(st)}`));
+  lines.push("", `${T("aiOk")} ${tr(c.ok)}`, `${T("aiNo")} ${tr(c.no)}`, "", T("docHow"), T("docIntro"));
+  UI.docQ.forEach(q => lines.push(`- ${tr(q)}`));
+  lines.push(T("docAttach"));
+  return lines.join("\n");
+}
+function classBox(w){
+  const c = w.cls;
+  return `<details class="ex teacher cls"><summary>${esc(T("classInstr"))}</summary><div class="exbody">
+    <p class="ctask">${esc(tr(c.task))}</p>
+    <ol class="csteps">${c.steps.map(st => `<li>${esc(tr(st))}</li>`).join("")}</ol>
+    <div class="crules"><p><b>${esc(T("aiOk"))}</b> ${esc(tr(c.ok))}</p><p><b>${esc(T("aiNo"))}</b> ${esc(tr(c.no))}</p></div>
+    <div class="cdoc"><p class="l">${esc(T("docHow"))}</p><p>${esc(T("docIntro"))}</p><ul>${UI.docQ.map(q => `<li>${esc(tr(q))}</li>`).join("")}</ul><p>${esc(T("docAttach"))}</p></div>
+    <div class="exactions"><button type="button" class="btn ghost" id="copyInstr">${esc(T("copyInstr"))}</button><span class="status" id="cstatus" role="status"></span></div>
+  </div></details>`;
+}
+
+function workflow(w, i){
+  const r = store[w.id] || {levels:{}, change:""};
+  const kinds = [...new Set(w.steps.map(s => s.kind))];
+  const prev = i > 0 ? WF[i-1] : null, next = i < WF.length - 1 ? WF[i+1] : null;
+  return `<div class="wrap">
+    <div class="wfhead"><div>
+      <p class="kicker">Workflow ${i+1}</p>
+      <h2 class="page">${ttl(w)}</h2>
+      ${w.highlight ? `<p class="star">${esc(T("starNote"))}</p>` : ""}
+      <p class="lead">${esc(tr(w.short))}</p></div>${icon(w.id, 150)}</div>
+    <div class="meta"><span class="pill">${esc(tr(w.fach))}</span><span class="pill">${esc(T("role"))} <b>${esc(tr(w.rolle))}</b></span></div>
+    ${w.links ? `<div class="offlinks"><p class="l">${esc(T("offTitle"))}</p><ul>${w.links.map(x => `<li><a href="${x.url}" target="_blank" rel="noopener">${esc(tr(x.t))}</a></li>`).join("")}</ul></div>` : ""}
+    ${w.teacher ? `<details class="ex teacher"><summary>${esc(T("teacherNotes"))}</summary><div class="exbody"><ul class="tlist">${w.teacher.map(t => `<li>${esc(tr(t))}</li>`).join("")}</ul></div></details>` : ""}
+    ${w.cls ? classBox(w) : ""}
+    ${w.goals ? `<div class="goals"><p class="l">${esc(T("goals"))}</p><ul>${w.goals.map(g => `<li>${esc(tr(g))}</li>`).join("")}</ul>${w.notGoal ? `<p class="notgoal">${esc(tr(w.notGoal))}</p>` : ""}</div>` : ""}
+    <div class="tags">${["ohne","ki","pruefen","lk","refl"].filter(k => kinds.includes(k)).map(k => tag(k)).join("")}</div>
+    <ol class="steps">${w.steps.map((s, j) => `<li>
+      <div class="num ${s.kind}" aria-hidden="true">${j+1}</div>
+      <div class="stepbox">${tag(s.kind, s.role)}<h4>${esc(tr(s.title))}</h4><p>${esc(tr(s.text))}</p></div></li>`).join("")}</ol>
+    <div class="duo">
+      <div class="box kipp"><div class="l">${esc(T("kipp"))}</div><p>${esc(tr(w.kipp))}</p></div>
+      <div class="box weg"><div class="l">${esc(T("weg"))}</div><p>${esc(tr(w.weg))}</p></div>
+    </div>
+    ${w.note ? `<p class="note">${esc(tr(w.note))}</p>` : ""}
+    ${w.muster ? musterSection(w) : ""}
+    <details class="ex"><summary>${esc(T("exPrompt"))}</summary><div class="exbody">
+      <p class="exlabel">${esc(tr(w.plabel))}</p>
+      <p class="promptbox">${esc(tr(w.prompt))}</p>
+      <div class="exactions"><button type="button" class="btn ghost" id="copyPrompt">${esc(T("copyPrompt"))}</button><span class="status" id="pstatus" role="status"></span></div>
+    </div></details>
+    <details class="ex"><summary>${esc(T("exDoku"))}</summary><div class="exbody">
+      <p class="exlabel">${esc(T("exDokuLabel"))}</p>
+      <div class="dokubox"><b>${esc(T("doku"))}</b>${esc(tr(w.doku))}</div>
+    </div></details>
+    <section class="rate" aria-labelledby="rh">
+      <h3 id="rh">${esc(T("rateTitle"))}</h3>
+      <p class="hint">${esc(T("rateHint"))}</p>
+      ${CRIT.map(c => `<div class="crit"><div class="q"><b>${esc(tr(c.name))}</b><span>${esc(tr(c.q))}</span></div>
+        <div class="opts" role="group" aria-label="${esc(tr(c.name))}">${LEVELS.map(l => `<button type="button" class="${l.k}" data-c="${c.id}" data-l="${l.k}" aria-pressed="${(r.levels || {})[c.id] === l.k}">${esc(tr(l.label))}</button>`).join("")}</div></div>`).join("")}
+      <label class="ta" for="tool">${esc(T("toolQ"))}</label>
+      <textarea id="tool" class="short" placeholder="${esc(T("typeHere"))}">${esc(r.tool || "")}</textarea>
+      <label class="ta" for="change">${esc(T("change"))}</label>
+      <textarea id="change" placeholder="${esc(T("typeHere"))}">${esc(r.change || "")}</textarea>
+      <div class="actions"><button type="button" class="btn" id="copyBtn">${esc(T("copyRating"))}</button><span class="status" id="status" role="status"></span></div>
+      <div class="actions">${mailLinks(T("mail"), T("mailSubj") + tr(w.title), summary(w), "mailGrp")}</div>
+    </section>
+    <div class="nextprev">${prev ? `<a href="#${prev.id}">← ${esc(tr(prev.title))}</a>` : `<a href="#kriterien">← ${esc(T("crit"))}</a>`}${next ? `<a href="#${next.id}">${esc(tr(next.title))} →</a>` : `<a href="#planen">${esc(T("planTitle"))} →</a>`}</div>
+  </div>`;
+}
+
+function bindWorkflow(w){
+  const main = document.getElementById("main");
+  store[w.id] = store[w.id] || {levels:{}, change:""};
+  store[w.id].levels = store[w.id].levels || {};
+  const updMail = () => setMailHrefs(main.querySelector("#mailGrp"), T("mailSubj") + tr(w.title), summary(w));
+  updMail();
+  main.querySelectorAll(".opts button").forEach(b => b.addEventListener("click", () => {
+    store[w.id].levels[b.dataset.c] = b.dataset.l;
+    main.querySelectorAll(`.opts button[data-c="${b.dataset.c}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    save(); updMail(); renderSide(); markNav(w.id);
+  }));
+  const ta = main.querySelector("#change");
+  ta.addEventListener("input", () => { store[w.id].change = ta.value; save(); updMail(); });
+  const tt = main.querySelector("#tool");
+  tt.addEventListener("input", () => { store[w.id].tool = tt.value; save(); updMail(); });
+  main.querySelector("#copyBtn").addEventListener("click", () => copyText(summary(w), main.querySelector("#status"), T("copiedPadlet")));
+  const ci = main.querySelector("#copyInstr");
+  if (ci) ci.addEventListener("click", () => copyText(classText(w), main.querySelector("#cstatus"), T("copied")));
+  main.querySelector("#copyPrompt").addEventListener("click", () => copyText(tr(w.prompt), main.querySelector("#pstatus"), T("copied")));
+}
+
+const PKEY = "lerndesign-planung-v1";
+const PKINDS = ["ohne","ki","pruefen","refl","lk"];
+const PDEF = ["ohne","ki","pruefen","ohne","refl"];
+let plan = null;
+function loadPlan(){
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PKEY) || "null"); } catch(e) { p = null; }
+  if (!p || !Array.isArray(p.steps)) p = {};
+  return {title:p.title||"", goal:p.goal||"", role:p.role||"", kipp:p.kipp||"", tool:p.tool||"",
+    steps:PDEF.map((k,i) => ({kind:(p.steps&&p.steps[i]&&PKINDS.includes(p.steps[i].kind)) ? p.steps[i].kind : k, text:(p.steps&&p.steps[i]&&p.steps[i].text)||""}))};
+}
+const savePlan = () => { try { localStorage.setItem(PKEY, JSON.stringify(plan)); } catch(e) {} };
+const roleName = i => (ROLES[i] ? tr(ROLES[i].name) : "");
+function planChecks(){
+  const k = plan.steps.map(s => s.kind);
+  const firstKi = k.indexOf("ki");
+  const ohneFirst = k.includes("ohne") && (firstKi < 0 || k.indexOf("ohne") < firstKi);
+  return [[ohneFirst,"pcOhne"],[k.includes("pruefen"),"pcPruef"],[k[k.length-1] === "refl","pcRefl"]];
+}
+function planSummary(){
+  const lines = [`${T("planTitle")}: ${plan.title || T("pUntitled")}`];
+  if (plan.goal) lines.push(`${T("goals")}: ${plan.goal}`);
+  if (plan.role !== "") lines.push(`${T("pRole")}: ${roleName(+plan.role)}`);
+  lines.push("");
+  plan.steps.forEach((s,i) => lines.push(`${i+1}. [${tr(TAGLABEL[s.kind])}] ${s.text}`));
+  lines.push("");
+  if (plan.kipp) lines.push(`${T("kipp")}: ${plan.kipp}`);
+  if (plan.tool) lines.push(`${T("toolLbl")}: ${plan.tool}`);
+  return lines.join("\n");
+}
+function planen(){
+  plan = plan || loadPlan();
+  const ri = plan.role === "" ? -1 : +plan.role;
+  return `<div class="wrap plan">
+    <p class="kicker">${esc(T("planNav"))}</p>
+    <h2 class="page">${esc(T("planTitle"))}</h2>
+    <p class="lead">${esc(T("planLead"))}</p>
+    <div class="field"><label class="ta" for="pTitle">${esc(T("pTitle"))}</label><input type="text" id="pTitle" value="${esc(plan.title)}" placeholder="${esc(T("typeHere"))}"></div>
+    <div class="field"><label class="ta" for="pGoal">${esc(T("pGoal"))}</label><input type="text" id="pGoal" value="${esc(plan.goal)}" placeholder="${esc(T("typeHere"))}"></div>
+    <div class="field"><label class="ta" for="pRole">${esc(T("pRole"))}</label>
+      <select id="pRole"><option value="">${esc(T("pChoose"))}</option>${ROLES.map((r,i) => `<option value="${i}" ${ri === i ? "selected" : ""}>${esc(tr(r.name))}</option>`).join("")}</select>
+      <p class="rolehint" id="pRoleHint">${ri >= 0 ? `${esc(T("pRoleKipp"))} ${esc(tr(ROLES[ri].kipp))}` : ""}</p></div>
+    <h3 class="section">${esc(T("pSteps"))}</h3>
+    ${plan.steps.map((s,i) => `<div class="pstep"><div class="num ${s.kind}" id="pn${i}" aria-hidden="true">${i+1}</div><div>
+      <select data-i="${i}" class="pkind" aria-label="${esc(T("pStep"))} ${i+1}">${PKINDS.map(k => `<option value="${k}" ${s.kind === k ? "selected" : ""}>${esc(tr(TAGLABEL[k]))}</option>`).join("")}</select>
+      <textarea data-i="${i}" class="ptext" aria-label="${esc(T("pStep"))} ${i+1}" placeholder="${esc(T("pH" + (i+1)))}">${esc(s.text)}</textarea></div></div>`).join("")}
+    <div class="pchecks" id="pChecks" aria-live="polite"></div>
+    <div class="field"><label class="ta" for="pKipp">${esc(T("pKipp"))}</label><textarea id="pKipp" class="short" placeholder="${esc(T("typeHere"))}">${esc(plan.kipp)}</textarea></div>
+    <div class="field"><label class="ta" for="pTool">${esc(T("toolQ"))}</label><textarea id="pTool" class="short" placeholder="${esc(T("typeHere"))}">${esc(plan.tool)}</textarea></div>
+    <p class="hint">${esc(T("pHint"))}</p>
+    <div class="actions"><button type="button" class="btn" id="pCopy">${esc(T("pCopy"))}</button><button type="button" class="btn ghost" id="pClear">${esc(T("pClear"))}</button><span class="status" id="pStatus" role="status"></span></div>
+    <div class="actions">${mailLinks(T("mail"), T("pMailSubj") + (plan.title || T("pUntitled")), planSummary(), "pMail")}</div>
+    <div class="nextprev"><a href="#${WF[WF.length-1].id}">← ${esc(tr(WF[WF.length-1].title))}</a><a href="#home">${esc(T("overview"))}</a></div>
+  </div>`;
+}
+function bindPlan(){
+  const main = document.getElementById("main");
+  const upd = () => {
+    savePlan();
+    setMailHrefs(main.querySelector("#pMail"), T("pMailSubj") + (plan.title || T("pUntitled")), planSummary());
+    main.querySelector("#pChecks").innerHTML = planChecks().map(([ok,k]) => `<span class="${ok ? "ok" : ""}">${ok ? "✓" : "○"} ${esc(T(k))}</span>`).join("");
+  };
+  [["#pTitle","title"],["#pGoal","goal"],["#pKipp","kipp"],["#pTool","tool"]].forEach(([sel,key]) => {
+    const el = main.querySelector(sel); el.addEventListener("input", () => { plan[key] = el.value; upd(); });
+  });
+  const rs = main.querySelector("#pRole");
+  rs.addEventListener("change", () => {
+    plan.role = rs.value;
+    main.querySelector("#pRoleHint").textContent = rs.value === "" ? "" : `${T("pRoleKipp")} ${tr(ROLES[+rs.value].kipp)}`;
+    upd();
+  });
+  main.querySelectorAll(".pkind").forEach(el => el.addEventListener("change", () => {
+    const i = +el.dataset.i; plan.steps[i].kind = el.value;
+    main.querySelector("#pn" + i).className = "num " + el.value; upd();
+  }));
+  main.querySelectorAll(".ptext").forEach(el => el.addEventListener("input", () => { plan.steps[+el.dataset.i].text = el.value; upd(); }));
+  main.querySelector("#pCopy").addEventListener("click", () => copyText(planSummary(), main.querySelector("#pStatus"), T("copied")));
+  const cl = main.querySelector("#pClear");
+  let armed = false;
+  cl.addEventListener("click", () => {
+    if (!armed) { armed = true; main.querySelector("#pStatus").textContent = T("pClearQ"); return; }
+    try { localStorage.removeItem(PKEY); } catch(e) {}
+    plan = null; render(false);
+  });
+  upd();
+}
+
+function markNav(v){
+  document.querySelectorAll(".nav a").forEach(a => {
+    if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+
+function render(scroll){
+  document.documentElement.lang = lang;
+  document.title = {de:"Lerndesign mit KI: Workflows", en:"Learning Design with AI: Workflows", cs:"Design výuky s AI: Workflowy"}[lang];
+  const v = (location.hash || "#home").slice(1);
+  const main = document.getElementById("main");
+  const i = WF.findIndex(w => w.id === v);
+  renderSide();
+  if (i >= 0) { main.innerHTML = workflow(WF[i], i); bindWorkflow(WF[i]); }
+  else if (v === "rollen") main.innerHTML = rollen();
+  else if (v === "kriterien") main.innerHTML = kriterien();
+  else if (v === "planen") { main.innerHTML = planen(); bindPlan(); }
+  else {
+    main.innerHTML = home();
+    const ca = main.querySelector("#copyAll");
+    if (ca) ca.addEventListener("click", () => copyText(allSummary(), main.querySelector("#astatus"), T("copied")));
+  }
+  markNav(i >= 0 ? WF[i].id : (["rollen","kriterien","planen"].includes(v) ? v : "home"));
+  
+  if (scroll !== false) {
+    document.getElementById("side").classList.remove("open");
+    window.scrollTo(0, 0);
+  }
+}
+
+window.addEventListener("hashchange", () => render(true));
+render(true);
+</script>
+</body>
+</html>

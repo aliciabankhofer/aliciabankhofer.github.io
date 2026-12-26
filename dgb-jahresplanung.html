@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Digitale Grundbildung: Kompetenzen und Themen für vier Lernjahre, mit einem Bereich für die eigene Planung. Von Alicia Bankhofer.">
+<link rel="canonical" href="https://bankhoferedu.com/dgb-jahresplanung">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digitale Grundbildung Jahresplanung">
+<meta property="og:description" content="Digitale Grundbildung: Kompetenzen und Themen für vier Lernjahre, mit einem Bereich für die eigene Planung. Von Alicia Bankhofer.">
+<meta property="og:url" content="https://bankhoferedu.com/dgb-jahresplanung">
+<meta property="og:image" content="https://bankhoferedu.com/img/share.png">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<title>Digitale Grundbildung Jahresplanung</title>
+<style>
+.backsite{display:inline-block;color:var(--gd);font-weight:700;font-size:15px;padding:0 0 14px}
+[hidden]{display:none!important}
+:root{--g:#89BF2D;--gd:#546F2C;--gl:#e9f4d7;--ink:#1d1d1f;--gray:#5f6368;--line:#e2e2dc;--bg:#fbfbf9;--si:#b4400c;--yc:#d2f5bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35}
+header{padding:28px 32px 0;max-width:1680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{font-size:40px;font-weight:800;letter-spacing:-.5px}
+.yearname{font-size:40px;font-weight:800;letter-spacing:-.5px;text-align:right}
+.ctx{color:var(--gray);font-size:16px;text-align:right;margin-top:2px}
+nav.years{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+nav.years button{font:inherit;font-size:17px;font-weight:700;padding:10px 20px;border:2px solid transparent;border-radius:999px;cursor:pointer;color:var(--ink);background:#ececE6}
+nav.years button.yt[aria-selected="true"]{background:var(--deep)!important;border-color:var(--ink)}
+nav.years button.ot{background:#fff;border-color:#c9c9c2}
+nav.years button.ot:hover{background:var(--gl)}
+nav.years button.ot[aria-selected="true"]{background:var(--g);border-color:var(--gd)}
+nav.years button:hover{filter:brightness(.96)}
+button{transition:transform .08s,filter .08s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.pl-bar .act:hover,.pj-chips button:hover,.seg button:hover,.clbtn:hover,.hit button:hover{background:var(--gl)}
+.pl-bar .act:active,.clbtn:active,.hit button:active,.clbtn[aria-expanded="true"]{background:var(--g);border-color:var(--gd)}
+.pl-bar .act.primary:hover{background:var(--g);color:var(--ink)}
+.pl-bar .yr[aria-pressed="true"]{background:var(--deep)!important;border-color:var(--ink)}
+.pj-chips button[aria-pressed="true"]:hover,.seg button[aria-pressed="true"]:hover{background:var(--g)}
+.flash{animation:flash .6s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(29,29,31,.5)}100%{box-shadow:0 0 0 10px rgba(29,29,31,0)}}
+.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid #c9c9c2;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;padding:7px 14px;border:0;background:#fff;cursor:pointer;color:var(--ink)}
+.seg button+button{border-left:1px solid #c9c9c2}
+.seg button[aria-pressed="true"]{background:var(--g);color:var(--ink);font-weight:700}
+label.tog{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+label.tog input{width:18px;height:18px;accent-color:var(--si)}
+input.search{font:inherit;font-size:15px;padding:7px 12px;border:1px solid #c9c9c2;border-radius:8px;min-width:220px;background:#fff}
+.legend{margin-left:auto;font-size:14px;color:var(--gray);display:flex;gap:14px;flex-wrap:wrap}
+.legend b{color:var(--ink)}
+.legend .s{color:var(--si)}
+main{max-width:1680px;margin:0 auto;padding:22px 32px 40px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.col h2{font-size:24px;font-weight:800;margin-bottom:12px}
+.sem{margin-bottom:18px}
+.semlab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.semlab .si{color:var(--si)}
+.box{background:var(--yc);padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.box p{font-size:15.5px}
+.box p.dim,.chip.dim{opacity:.25}
+.themes{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 0;align-items:center}
+.thlab{width:100%;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray)}
+.intro{font-size:15px;color:var(--gray);margin:0 0 18px;max-width:1100px}
+.intro b{color:var(--ink)}
+.chip{font-size:14px;font-weight:700;padding:4px 10px;border:1.5px solid #bdbdb6;border-radius:999px;background:#fff}
+.chip span{font-weight:400;color:var(--gray);margin-left:4px}
+.chip.si{color:var(--si);border-color:var(--si)}
+.chip.si span{color:var(--si)}
+.results{display:flex;flex-direction:column;gap:10px;max-width:1200px}
+.rcount{font-size:16px;font-weight:700;margin-bottom:6px}
+.hit{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:8px solid var(--c);padding:10px 14px}
+.hit .where{font-size:13px;color:var(--gray);line-height:1.3}
+.hit .where b{display:block;color:var(--ink);font-size:14px}
+.hit .txt{font-size:15.5px}
+.hit .kind{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);display:block;margin-bottom:2px}
+.hit .kind.si{color:var(--si)}
+.hit button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #c9c9c2;border-radius:8px;background:#fff;cursor:pointer;white-space:nowrap}
+@media (max-width:640px){.hit{grid-template-columns:1fr}}
+.pview{overflow-x:auto}
+table.pm{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px}
+.pm th,.pm td{vertical-align:top;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.pm thead th{font-size:18px;font-weight:800;position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink)}
+.pm thead th span{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px;border:1px solid #c9c9c2}
+.pm th.rn{width:210px;font-size:15px;font-weight:700}
+.pm tr.grp td{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray);padding-top:22px;border-bottom:1px solid #c9c9c2}
+.pi{background:var(--c);padding:7px 10px;margin-bottom:6px;font-size:14.5px;line-height:1.3}
+.pi small{display:block;font-size:12px;color:var(--gray);margin-top:2px}
+.pintro{font-size:15px;color:var(--gray);margin:0 0 14px;max-width:1100px}
+.clbtn{font:inherit;font-size:15px;font-weight:700;padding:7px 14px;border:1.5px solid var(--gd);border-radius:8px;background:#fff;cursor:pointer}
+aside.cl{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;border-left:1px solid #c9c9c2;box-shadow:-8px 0 24px rgba(0,0,0,.08);overflow-y:auto;padding:24px 26px 40px;z-index:10;transform:translateX(100%);transition:transform .2s}
+aside.cl.open{transform:none}
+aside.cl .x{position:sticky;top:0;float:right;font:inherit;font-size:22px;line-height:1;border:0;background:#fff;cursor:pointer;padding:2px 6px}
+aside.cl h2{font-size:24px;font-weight:800;margin-bottom:6px}
+aside.cl h3{font-size:16px;font-weight:800;margin:18px 0 6px}
+aside.cl .clnote{font-size:14px;color:var(--gray)}
+aside.cl ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+aside.cl li{font-size:14.5px;padding-left:22px;position:relative}
+aside.cl li::before{position:absolute;left:0;font-weight:800}
+aside.cl li.a::before,.add{content:"+";color:#2f7d32;font-weight:800}
+aside.cl li.r::before,.rem{content:"−";color:#b3261e;font-weight:800}
+aside.cl li.i{padding-left:0}
+aside.cl li.m::before,.mov{content:"→";color:#5f6368;font-weight:800}
+.planner{display:flex;flex-direction:column;gap:16px}
+.pl-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pl-bar .yr{font:inherit;font-size:15px;font-weight:700;padding:7px 14px;border:2px solid transparent;border-radius:999px;cursor:pointer}
+
+.pl-bar .act{font:inherit;font-size:14px;padding:7px 12px;border:1px solid #c9c9c2;border-radius:8px;background:#fff;cursor:pointer}
+.pl-bar .act.primary{background:var(--gd);color:#fff;border-color:var(--gd)}
+.pl-status{font-size:13px;color:var(--gray);margin-left:auto}
+.pl-sem{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray);margin-top:6px}
+.pl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--yc);padding:12px;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.mcard h3{font-size:18px;font-weight:800}
+.ent{display:flex;gap:6px;align-items:flex-start;background:var(--yc);padding:6px 8px;font-size:14px;line-height:1.3}
+.ent .k{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray)}
+.ent .k.si{color:var(--si)}
+.ent .tx{flex:1}
+.ent button{font:inherit;border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;color:var(--gray);padding:0 2px}
+.mcard select,.mcard input{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid #c9c9c2;border-radius:6px;background:#fff;width:100%}
+.mcard .add{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.toast{font-size:13px;color:#2f7d32}
+@media (max-width:1100px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pl-grid{grid-template-columns:1fr}}
+.pj-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pj-chips button{font:inherit;font-size:14.5px;font-weight:700;padding:7px 14px;border:1.5px solid #bdbdb6;border-radius:999px;background:#fff;cursor:pointer}
+.pj-chips button[aria-pressed="true"]{background:var(--g);color:var(--ink);border-color:var(--gd)}
+.pj-chips input{font:inherit;font-size:14.5px;padding:7px 12px;border:1.5px dashed #bdbdb6;border-radius:999px;min-width:240px}
+.pj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:4px}
+.pj-col h3{font-size:18px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.pj-col h3 span{width:14px;height:14px;border:1px solid #c9c9c2;display:inline-block}
+.idea{background:var(--c);padding:10px 12px;margin-bottom:8px;font-size:15px;line-height:1.3}
+.idea small{display:block;font-size:12.5px;color:#3c4043;margin-top:4px}
+.idea small b{font-weight:700}
+@media (max-width:1100px){.pj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pj-grid{grid-template-columns:1fr}}
+.empty{font-size:14px;color:var(--gray);font-style:italic;padding:4px 2px}
+mark{background:#ffe27a;color:inherit;padding:0 1px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+details ul{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:8px;max-width:1100px}
+details li{font-size:15.5px}
+footer{max-width:1680px;margin:0 auto;padding:0 32px 32px;color:var(--gray);font-size:13px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{margin-left:0}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}h1,.yearname{font-size:30px}.top{align-items:flex-start}.yearname,.ctx{text-align:left}header,main{padding-left:18px;padding-right:18px}}
+@media print{nav.years,.bar{display:none}body{background:#fff}main{padding-top:8px}}
+</style>
+<style>footer{font-size:12.5px!important}</style></head>
+<body>
+<header>
+  <a class="backsite" href="/ressourcen">← Zur Website</a>
+  <div class="top">
+    <h1>Digitale Grundbildung</h1>
+    <div><div class="yearname" id="yearname"></div><div class="ctx" id="ctx"></div></div>
+  </div>
+  <nav class="years" role="tablist" aria-label="Lernjahr" id="years"></nav>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Semester" id="seg">
+      <button data-s="0" aria-pressed="true">Ganzes Jahr</button>
+      <button data-s="1" aria-pressed="false">1. Semester</button>
+      <button data-s="2" aria-pressed="false">2. Semester</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="si"> Safer Internet hervorheben</label>
+    <input class="search" id="q" type="search" placeholder="Alle Lernjahre durchsuchen, z. B. Cybermobbing" aria-label="Kompetenzen und Themen durchsuchen">
+    <button class="clbtn" id="helpopen" aria-expanded="false" aria-controls="help">So funktioniert’s</button>
+    <button class="clbtn" id="clopen" aria-expanded="false" aria-controls="cl">Änderungen</button>
+    <div class="legend"><span><b>A</b> analog</span><span><b>PC</b> EDV-Saal</span><span><b>iPad</b> Tablet</span><span class="s"><b class="s">SI</b> Safer Internet</span></div>
+  </div>
+</header>
+<main>
+  <p class="intro"><b>So ist die Seite aufgebaut:</b> In den farbigen Feldern stehen die „Ich kann“-Kompetenzen. Darunter stehen die <b>Themen</b>, an denen diese Kompetenzen im Unterricht erarbeitet werden. Themen in Orange gehören zum Safer-Internet-Schwerpunkt.</p>
+  <div class="grid" id="grid"></div>
+  <div class="pview" id="pview" tabindex="0" role="region" aria-label="Produkte" hidden></div>
+  <div class="planner" id="planner" hidden></div>
+  <div class="planner" id="projview" hidden></div>
+  <div class="results" id="results" hidden></div>
+  <details id="notes"><summary>Hinweise zur Umsetzung</summary><ul id="notelist"></ul></details>
+</main>
+<aside class="cl" id="help" aria-label="So nutzt du diese Seite"><button class="x" id="helpclose" aria-label="Schließen">×</button><h2>So nutzt du diese Seite</h2>
+<p class="clnote">Für Lehrer*innen der Digitalen Grundbildung.</p>
+<h3>Das Wichtigste zuerst</h3>
+<ul>
+<li class="i"><b>Die Einteilung nach Lernjahren gilt.</b> Die Kompetenzen bauen von Jahr zu Jahr aufeinander auf. Was in einem Lernjahr steht, sollte in diesem Jahr auch vorkommen.</li>
+<li class="i"><b>Innerhalb des Jahres bist du flexibel.</b> Reihenfolge, Semester und Monat kannst du an deine Klasse, die Phänomene und den Stundenplan anpassen.</li>
+<li class="i"><b>Vorschläge sind Vorschläge.</b> Was „Vorschlag erstellen“ unter „Meine Planung“ und die Ideen unter „Phänomene“ anbieten, ist eine Hilfe zum Starten, keine Vorgabe.</li>
+</ul>
+<h3>Die Reiter</h3>
+<ul>
+<li class="i"><b>1. bis 4. Lernjahr:</b> In den farbigen Feldern stehen die „Ich kann“-Kompetenzen in den fünf Bereichen des Lehrplans, darunter die Themen dazu. Mit dem Semesterfilter siehst du nur ein Semester. A, PC und iPad zeigen, womit gearbeitet wird. Orange markiert Safer Internet. Unten stehen Hinweise zur Umsetzung.</li>
+<li class="i"><b>Produkte:</b> was die Schüler*innen in jedem Lernjahr erstellen und wie die Produkte von Jahr zu Jahr anspruchsvoller werden.</li>
+<li class="i"><b>Phänomene:</b> Ideen, wie die Kinder ihre DGB-Kompetenzen in den Phänomenen der Schule anwenden. Für ein anderes Thema einfach ins Feld tippen.</li>
+<li class="i"><b>Meine Planung:</b> deine eigene Planung nach Monaten. Lass dir einen Vorschlag erstellen und passe ihn an, oder trage selbst ein. Die Planung wird nur in diesem Browser gespeichert. Kopiere sie oder lade sie als Tabelle herunter, um sie zu sichern.</li>
+</ul>
+<h3>Weitere Funktionen</h3>
+<ul>
+<li class="i"><b>Suche:</b> findet Kompetenzen, Themen und Hinweise in allen Lernjahren. „Im Lernjahr zeigen“ springt direkt zur Stelle.</li>
+<li class="i"><b>Änderungen:</b> was sich gegenüber der Jahresplanung v4 geändert hat.</li>
+<li class="i"><b>Links:</b> jeder Reiter hat einen eigenen Link, den du Kolleg*innen schicken kannst.</li>
+</ul>
+<p class="clnote" style="margin-top:18px">Rückmeldungen und Ergänzungen bitte an Alicia Bankhofer.</p></aside>
+<aside class="cl" id="cl" aria-label="Änderungen gegenüber v4"><button class="x" id="clclose" aria-label="Schließen">×</button>
+<h2>Änderungen gegenüber v4</h2>
+<p class="clnote">Vergleich mit der Jahresplanung v4 (Stand 11.09.2022). <span class="add">+</span> hinzugefügt, <span class="rem">−</span> entfernt, <span class="mov">→</span> verschoben oder geändert.</p>
+<h3>Aufbau</h3>
+<ul>
+<li class="a">Jedes Lernjahr ist in 1. und 2. Semester geteilt</li>
+<li class="a">Kennzeichnung, wo unterrichtet wird: A (analog), PC (EDV-Saal), iPad</li>
+<li class="a">Safer-Internet-Themen gesammelt im 2. Semester, orange markiert</li>
+<li class="a">Themen sind als Schlagwörter unter den Kompetenzen gekennzeichnet</li>
+<li class="a">Suche über alle Lernjahre, Semesterfilter, Hinweise zur Umsetzung</li>
+<li class="a">Anleitung „So funktioniert’s“ für Kolleg*innen</li>
+<li class="a">Reiter „Phänomene“: wie DGB-Kompetenzen in den Phänomenen der Schule angewendet werden, mit Ideen für eigene Themen</li>
+<li class="a">Reiter „Meine Planung“: eigene Jahresplanung nach Monaten erstellen, mit Vorschlag, eigenen Projekten und Export</li>
+<li class="a">Reiter „Produkte“: was in jedem Lernjahr erstellt wird, mit einer Progression der Videoformate (Bildschirmaufnahme, Legetechnik, Folienaufnahme, Stop-Motion, Whiteboard-Animation, Stummfilm, Kurzfilm)</li>
+</ul>
+<h3>1. Lernjahr (ohne eigene Geräte)</h3>
+<ul>
+<li class="r">Grundlagenkurs iPad</li>
+<li class="r">Alle Tablet-Bezüge in den „Ich kann“-Sätzen</li>
+<li class="m">„In Social Media und Messenger-Apps kommunizieren“ wird zu „über meine Nutzung nachdenken“</li>
+<li class="m">Animationen mit Scratch am PC statt am iPad</li>
+<li class="a">Grundlagenkurs EDV-Saal, Schulkonto, Regeln im EDV-Saal</li>
+<li class="a">Urheberrecht und Recht am eigenen Bild als Safer-Internet-Thema (vorgezogen: im Lehrplan Urheberrecht ab der 2. Klasse, Recht am eigenen Bild in der 4. Klasse; passt im 1. Lernjahr zu „personenbezogene Daten schützen“)</li>
+<li class="a">Dateien in der Cloud des Schulkontos speichern, wiederfinden und teilen (Cloud-Theorie bleibt laut Lehrplan im 3. Lernjahr)</li>
+<li class="a">Zehnfingersystem</li>
+<li class="a">Binär verstehen (analog)</li>
+<li class="a">Ozobot: Farbcodes und OzoBlockly</li>
+<li class="a">Einen Ablauf am Bildschirm aufnehmen und erklären</li>
+<li class="a">Probleme am PC erkennen und Hilfe nutzen</li>
+</ul>
+<h3>2. Lernjahr (iPads ab dem 2. Semester)</h3>
+<ul>
+<li class="m">Grundlagenkurs iPad und Tablet-Kompetenzen aus dem 1. Lernjahr, jetzt im 2. Semester</li>
+<li class="m">Kommunikationsmittel von Handeln zu Kommunikation</li>
+<li class="a">KI-Bewusstsein ohne Tool-Nutzung: KI im Alltag, KI-Bilder und -Texte erkennen</li>
+<li class="a">E-Mails formell und informell schreiben</li>
+<li class="a">Bits und Bytes, Dateigröße (Lehrplan: binäre Struktur)</li>
+<li class="a">Lehrplan-Ergänzungen: freie Software, Medien sind nie neutral, Mitbestimmung durch digitale Kommunikation, Daten zwischen Geräten austauschen</li>
+<li class="a">Scratch-Spiel, micro:bit mit MakeCode, Funknachrichten</li>
+<li class="a">Datenpakete unplugged, Bildschirmzeit</li>
+</ul>
+<h3>3. Lernjahr (iPads und EDV-Saal)</h3>
+<ul>
+<li class="a">KI-Werkzeug unter Anleitung testen</li>
+<li class="a">Tabellen in Word einfügen und formatieren</li>
+<li class="a">Webseiten-Aufbau in Google Slides</li>
+<li class="a">Vibe Coding (angeleitet)</li>
+<li class="a">Scratch: Variablen und Bedingungen</li>
+<li class="a">Smart Home mit micro:bit-Sensoren, Robotik mit micro:bit und Ozobot</li>
+<li class="a">Zwei-Faktor-Authentifizierung</li>
+<li class="a">Digitale Barrierefreiheit als Thema, Start des digitalen Portfolios</li>
+<li class="m">Kompetenzen auf zwei Semester verteilt</li>
+</ul>
+<h3>4. Lernjahr (iPads und EDV-Saal)</h3>
+<ul>
+<li class="a">HTML-Grundlagen und Vibe Coding</li>
+<li class="a">Berufsorientierung: Online-Bewerbung, Vorstellungsgespräch, digitale Spur</li>
+<li class="a">micro:bit- oder Ozobot-Projekt, Netzwerkprotokolle</li>
+<li class="a">Abschlussportfolio</li>
+<li class="m">Kompetenzen auf zwei Semester verteilt</li>
+</ul>
+</aside>
+<style>.disc{max-width:900px;margin:8px auto 28px;padding:0 max(5vw,16px);font-size:12.5px;line-height:1.5;color:#6b7560;text-align:center}</style><style>.unidisc{max-width:900px;margin:0 auto;padding:24px 20px 32px;text-align:center;font-size:13px;line-height:1.6;color:light-dark(#555B4E,#C9CDC2)}.unidisc p{margin:0;font-size:13px;color:inherit;max-width:none}.unidisc a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:400;display:inline-block;padding:4px 2px}</style><div class="unidisc" role="contentinfo" aria-label="Disclaimer"><div lang="de"><p>Inhalt, Konzept und Prüfung: Alicia Bankhofer. Umsetzung als Website: Claude.</p><p>Lizenz: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Zuletzt aktualisiert: 26. Dezember 2026.</p><p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div></div>
+<script>
+const DATA = [{"year": 1, "context": "Analog und EDV-Saal, keine persönlichen Geräte", "color": "#d2f5bd", "sem": {"1": {"label": "1. Semester · analog und EDV-Saal", "si": false, "cols": [{"area": "Orientierung", "stmts": ["Ich kann erklären, wie ein digitales Gerät funktioniert.", "Ich kann die Bestandteile von digitalen Geräten nennen.", "Ich kann erklären, wie ein Computer mit 0 und 1 Informationen darstellt.", "Ich kann Daten eingeben, bearbeiten, speichern und exportieren (EVA).", "Ich kann Dateien erstellen, Dokumente formatieren und Medien gestalten.", "Ich kann mit dem Zehnfingersystem auf der Tastatur schreiben."], "themes": [{"name": "Grundlagenkurs EDV-Saal", "tag": "PC"}, {"name": "Tastatur und Tasten", "tag": "PC"}, {"name": "Zehnfingersystem", "tag": "PC"}, {"name": "Binär verstehen", "tag": "A"}]}, {"area": "Information", "stmts": ["Ich kann Bilder und Informationen im Internet suchen.", "Ich kann eine Suchmaschine nutzen und Suchanfragen optimieren.", "Ich kann Dokumente am PC finden, umbenennen und im Schulkonto ablegen.", "Ich kann Regeln im EDV-Saal benennen und einhalten."], "themes": [{"name": "Arbeiten im Browser", "tag": "PC"}]}, {"area": "Kommunikation", "stmts": ["Ich kann mich mit meinem Schulkonto an- und abmelden.", "Ich kann mit anderen online zusammenarbeiten.", "Ich kann in Lern- und Kollaborationsplattformen kommunizieren."], "themes": [{"name": "Lernplattform", "tag": "PC"}, {"name": "Kommunikation per E-Mail", "tag": "PC"}]}, {"area": "Produktion", "stmts": ["Ich kann erklären, was ein Algorithmus ist und Beispiele im Alltag erkennen.", "Ich kann eigene Handlungsanleitungen mit Sequenzen und Schleifen schreiben.", "Ich kann wirkungsvolle Präsentationen gestalten."], "themes": [{"name": "Coding ohne Computer", "tag": "A"}, {"name": "Ozobot: Farbcodes", "tag": "A"}]}, {"area": "Handeln", "stmts": ["Ich kann erklären, wie die physischen Komponenten von Computern funktionieren.", "Ich kann ein Betriebssystem am PC nutzen.", "Ich kann die geschichtliche Entwicklung von Medien und Geräten beschreiben.", "Ich kann Dateien herunterladen und verwalten.", "Ich kann Dateien in der Cloud meines Schulkontos speichern, wiederfinden und teilen."], "themes": [{"name": "Speichermedien", "tag": "A/PC"}, {"name": "Speicherorte und Cloud", "tag": "PC"}, {"name": "Medienwandel", "tag": "A"}]}]}, "2": {"label": "2. Semester · analog und EDV-Saal", "si": true, "cols": [{"area": "Orientierung", "stmts": ["Ich kann die Arbeit und das Leben in der digitalisierten Gesellschaft beschreiben und mit analogen Zugängen vergleichen.", "Ich kann meine Mediennutzung analysieren und reflektieren."], "themes": [{"name": "Medientagebuch", "tag": "A"}, {"name": "Digital und analog im Alltag", "tag": "A"}]}, {"area": "Information", "stmts": ["Ich kann Informationen aus dem Internet sichten und bewerten.", "Ich kann Informationen eingeben, speichern, kopieren, abrufen, ändern, löschen und sichern.", "Ich kann erklären, dass Bilder, Musik und Texte im Internet jemandem gehören, und gebe die Quelle an."], "themes": [{"name": "Aufbau von Webseiten", "tag": "PC"}, {"name": "Internetquellen angeben", "tag": "PC"}, {"name": "Urheberrecht: Wem gehört das Bild?", "tag": "SI"}]}, {"area": "Kommunikation", "stmts": ["Ich kann erklären, wie meine persönlichen Daten gespeichert und verwendet werden.", "Ich kann meine personenbezogenen Daten schützen.", "Ich kann im Internet respektvoll und verantwortungsbewusst kommunizieren.", "Ich kann über meine Nutzung von Social Media und Messenger-Apps nachdenken.", "Ich kann erklären, warum ich fragen muss, bevor ich Fotos von anderen mache oder teile."], "themes": [{"name": "Gefahren im Netz", "tag": "SI"}, {"name": "Mein Passwort schützen", "tag": "SI"}, {"name": "Recht am eigenen Bild", "tag": "SI"}]}, {"area": "Produktion", "stmts": ["Ich kann Ideen und Daten digital darstellen und über ihre Wirkung reflektieren.", "Ich kann einfache Berechnungen durchführen und visuell darstellen.", "Ich kann digitale Umfragen durchführen und Feedback einholen.", "Ich kann einen Ablauf am Bildschirm aufnehmen und erklären."], "themes": [{"name": "Coding Concepts", "tag": "PC"}, {"name": "Ozobot Bit+ mit OzoBlockly", "tag": "PC"}, {"name": "Animationen (Scratch)", "tag": "PC"}]}, {"area": "Handeln", "stmts": ["Ich kann produktiv am PC arbeiten.", "Ich kann Probleme am PC erkennen und Hilfe nutzen."], "themes": [{"name": "Hilfe holen, Probleme lösen", "tag": "PC"}]}]}}, "notes": [{"sem": 1, "text": "September: In den ersten zwei Wochen gibt es meist noch keine Logins (spätestens in der 3. Woche). Bis dahin analog arbeiten: Kennenlernen, Regeln, Coding ohne Computer. Sobald die Logins da sind: anmelden, Passwort eintippen, Tastatur kennenlernen, dann den Browser. Binär verstehen geht ganz analog: mit Bit-Karten, mit den Fingern zählen, den eigenen Namen in Binärcode schreiben und von anderen entschlüsseln lassen (AH1). Zehnfingersystem nicht als Block, sondern laufend: 5 bis 10 Minuten zu Beginn jeder Stunde im EDV-Saal (z. B. typewriter.at, Tipp10, agilefingers). Ozobots lesen Farbcodes von Papier und brauchen dafür kein Gerät. Speicherorte früh unterrichten: ohne eigenes Gerät geht Arbeit verloren, wenn sie nicht im Schulkonto oder auf dem Schullaufwerk landet. Das Anmelden mit Passwort ist Routine ab der ersten Woche; das Thema sichere Passwörter folgt im 2. Semester."}, {"sem": 2, "text": "Urheberrecht und Recht am eigenen Bild schon im 1. Lernjahr, weil viele Kinder bereits Fotos posten und teilen: an Alltagsfällen aus der Klasse arbeiten (Gruppenfoto im Klassenchat, Bild aus der Google-Suche fürs Referat) und gemeinsame Klassenregeln für Fotos festhalten. Material z. B. bei saferinternet.at. Im 2. Lernjahr folgen Creative Commons und Remix, im 4. Lernjahr die rechtliche Vertiefung. Ozobot Bit+ mit OzoBlockly: im Browser (Chrome oder Edge) programmieren und das Programm per USB-Kabel laden (Connect, dann Load). Je zwei Kinder teilen sich einen PC und einen Bit+, getestet wird auf einer Papierstrecke am Tisch. Vorher im EDV-Saal prüfen, ob die IT den USB-Zugriff aus dem Browser erlaubt."}]}, {"year": 2, "context": "1. Semester analog und EDV-Saal, ab dem 2. Semester iPads", "color": "#fbf3bf", "sem": {"1": {"label": "1. Semester · analog und EDV-Saal", "si": false, "cols": [{"area": "Orientierung", "stmts": ["Ich kann geeignete Tools und Apps (auch freie Software) nutzen, um Aufgaben zu erledigen.", "Ich kann Aspekte von Online-Shopping und -Spielen beschreiben.", "Ich kann User-Interfaces und User-Erfahrungen analysieren.", "Ich kann Medienkonsum und Medienproduktion in der Gesellschaft analysieren."], "themes": [{"name": "Schriftarten", "tag": "PC"}, {"name": "Nachrichtenwelt", "tag": "A"}, {"name": "Digitales Design", "tag": "PC"}]}, {"area": "Information", "stmts": ["Ich kann Daten filtern, sortieren, interpretieren und darstellen.", "Ich kann beschreiben, wie das Netz Informationen bereitstellt.", "Ich kann Creative Commons beschreiben und nutzen.", "Ich kann Dateiformate und -größen erkennen.", "Ich kann erklären, wie Bits und Bytes die Größe von Dateien bestimmen."], "themes": [{"name": "Diagramme und Tabellen", "tag": "PC"}, {"name": "Mindmaps und Infografiken", "tag": "PC"}, {"name": "Bild- und Dateiformate", "tag": "A/PC"}]}, {"area": "Kommunikation", "stmts": ["Ich kann erklären, wie Netzwerke funktionieren.", "Ich kann erklären, wie Soziale Netzwerke funktionieren und wie sie finanziert werden.", "Ich kann erkennen, welche Kommunikationsmodi für welche Situationen passend sind.", "Ich kann E-Mails formell und informell schreiben, mit Betreff, Anrede, Anhang und Gruß."], "themes": [{"name": "Datenpakete unplugged", "tag": "A"}, {"name": "Kommunikationsmittel", "tag": "A"}, {"name": "E-Mails schreiben", "tag": "PC"}]}, {"area": "Produktion", "stmts": ["Ich kann Inhalte und Informationen digital erstellen und darstellen.", "Ich kann einfache Programme schreiben, testen und debuggen.", "Ich kann beschreiben, wie Programme Daten speichern und verarbeiten."], "themes": [{"name": "Programmieren", "tag": "PC"}, {"name": "Scratch: eigenes Spiel", "tag": "PC"}, {"name": "micro:bit mit MakeCode", "tag": "PC"}]}, {"area": "Handeln", "stmts": ["Ich kann erklären, wie digitale Kommunikation die Gesellschaft beeinflusst.", "Ich kann zeigen, wie digitale Kommunikation zur Mitbestimmung genutzt wird.", "Ich kann ökologische Aspekte digitaler Medien erklären."], "themes": [{"name": "Einkaufen und die Umwelt", "tag": "A"}]}]}, "2": {"label": "2. Semester · iPads kommen", "si": true, "cols": [{"area": "Orientierung", "stmts": ["Ich kann Auswirkungen der Digitalität erkennen und weiß, dass Medien nie neutral sind.", "Ich kann Hilfen in Software und Hardware für Menschen mit Einschränkungen erkennen.", "Ich kann erkennen, wo mir KI im Alltag begegnet.", "Ich kann AR bedienen."], "themes": [{"name": "Grundlagenkurs iPad", "tag": "iPad"}, {"name": "KI im Alltag", "tag": "A"}]}, {"area": "Information", "stmts": ["Ich kann Bilder und Dokumente am Tablet finden, umbenennen und speichern.", "Ich kann KI-generierte Bilder und Texte erkennen und hinterfragen."], "themes": [{"name": "E-Bücher und Hörbücher", "tag": "iPad"}]}, {"area": "Kommunikation", "stmts": ["Ich kann eine negative Sprache in der Online-Kommunikation erkennen.", "Ich kann beschreiben, wie Meinungen online gebildet und manipuliert werden.", "Ich kann Betrug im Internet beschreiben und Gefahren vorbeugen.", "Ich kann Phishing beschreiben."], "themes": [{"name": "Fake News", "tag": "SI"}, {"name": "Memes und Challenges", "tag": "SI"}, {"name": "Hass im Netz", "tag": "SI"}]}, {"area": "Produktion", "stmts": ["Ich kann audio/visuelle/auditive Inhalte erzeugen, adaptieren, analysieren und bei Bedarf veröffentlichen.", "Ich kann Urheberrechte beachten."], "themes": [{"name": "Video- und Audioproduktion", "tag": "iPad"}]}, {"area": "Handeln", "stmts": ["Ich kann darstellen, wie Hardware und Software zusammenarbeiten.", "Ich kann ein Tablet mit dem Netzwerk verbinden und Daten austauschen.", "Ich kann ein Betriebssystem am Tablet nutzen und anpassen.", "Ich kann erklären, was ich für meine Gesundheit beachten muss.", "Ich kann technische Probleme melden oder lösen."], "themes": [{"name": "Troubleshooting", "tag": "iPad"}, {"name": "Bildschirmzeit", "tag": "iPad"}, {"name": "micro:bit: Funknachrichten", "tag": "PC/iPad"}]}]}}, "notes": [{"sem": 1, "text": "Binär aus dem 1. Lernjahr aufgreifen und mit Bits, Bytes und Dateigrößen verbinden. Netzwerke als Rollenspiel mit Datenpaketen. Neu aus dem Lehrplan: freie Software, binäre Struktur, Beteiligung an Diskurs- und Entscheidungsprozessen."}, {"sem": 2, "text": "Das dichteste Semester: Geräteeinführung und Safer Internet fallen zusammen. Die Handeln-Spalte ist zugleich der Grundlagenkurs iPad, und die Safer-Internet-Themen lassen sich direkt am neuen Gerät bearbeiten."}]}, {"year": 3, "context": "iPads und EDV-Saal", "color": "#fbd6e9", "sem": {"1": {"label": "1. Semester", "si": false, "cols": [{"area": "Orientierung", "stmts": ["Ich kann Anwendungen von Technik in Umwelt und Gesellschaft beschreiben.", "Ich kann beschreiben, wie KI funktioniert und Anwendungsbeispiele benennen.", "Ich kann ein KI-Werkzeug unter Anleitung testen und Ergebnisse vergleichen."], "themes": [{"name": "Internet-of-Things", "tag": ""}, {"name": "Künstliche Intelligenz", "tag": ""}, {"name": "Smart Home mit micro:bit-Sensoren", "tag": ""}]}, {"area": "Information", "stmts": ["Ich kann geeignete Quellen nutzen und bewerten.", "Ich kann Suchergebnisse verwalten.", "Ich kann grafische Darstellungen analysieren.", "Ich kann Muster in Datendarstellungen erkennen.", "Ich kann aus Daten Ergebnisse auswerten und Auswirkungen vorhersagen."], "themes": [{"name": "Big Data", "tag": ""}, {"name": "Prognosen", "tag": ""}]}, {"area": "Kommunikation", "stmts": ["Ich kann erklären, wie cloudbasierte Systeme funktionieren.", "Ich kann mit anderen an digitalen Projekten arbeiten.", "Ich kann Mediennutzung in der Gesellschaft analysieren und reflektieren."], "themes": [{"name": "Crowdsourcing", "tag": ""}]}, {"area": "Produktion", "stmts": ["Ich kann Elemente von Computational Thinking beschreiben und programmieren.", "Ich kann populäre Medienkulturen beschreiben und erproben.", "Ich kann effiziente Lösungen in Programmierumgebungen entwickeln.", "Ich kann Einstellungen in Software und Hardware anpassen.", "Ich kann Tabellen in einem Textdokument einfügen und formatieren: Spaltenbreite, Rahmen, Schattierung und Ausrichtung.", "Ich kann den Aufbau einer Webseite planen und als Prototyp gestalten.", "Ich kann unter Anleitung mit KI-Hilfe einfachen Code erzeugen und testen."], "themes": [{"name": "Massenmedienphänomene", "tag": ""}, {"name": "Augmented Reality", "tag": ""}, {"name": "Tabellen in Word gestalten", "tag": ""}, {"name": "Scratch: Variablen und Bedingungen", "tag": ""}, {"name": "Webseiten-Aufbau in Google Slides", "tag": ""}, {"name": "Vibe Coding (angeleitet)", "tag": ""}]}, {"area": "Handeln", "stmts": ["Ich kann die Aufgaben beschreiben, die ein digitales Gerät im Alltag erledigt.", "Ich kann ökologische Fragen bei Produktion und Entsorgung von Geräten beschreiben."], "themes": [{"name": "Green-IT", "tag": ""}, {"name": "Robotik mit micro:bit und Ozobot", "tag": ""}]}]}, "2": {"label": "2. Semester", "si": true, "cols": [{"area": "Orientierung", "stmts": ["Ich kann den Begriff „Barrierefreiheit“ im digitalen Bereich erklären und Beispiele benennen.", "Ich kann digitale Technologien in Alltag und Beruf beschreiben und Nachteile evaluieren."], "themes": [{"name": "Digitale Barrierefreiheit", "tag": ""}]}, {"area": "Information", "stmts": ["Ich kann manipulative und subjektive Darstellungen in Medienkulturen erkennen."], "themes": [{"name": "Trolls", "tag": "SI"}]}, {"area": "Kommunikation", "stmts": ["Ich kann Informationen verschlüsselt übertragen.", "Ich kann digitale Identitäten reflektiert gestalten.", "Ich kann Identitätsdiebstahl vorbeugen.", "Ich kann Passwort-Maßnahmen und 2FA einsetzen.", "Ich kann Strategien gegen Cybermobbing und Cybergrooming anwenden."], "themes": [{"name": "Zivilcourage", "tag": "SI"}, {"name": "Privatsphäre", "tag": "SI"}]}, {"area": "Produktion", "stmts": ["Ich kann eigene mediale Produkte auf Barrierefreiheit prüfen.", "Ich kann ein Betriebssystem barrierefrei konfigurieren.", "Ich kann meine Arbeiten in einem digitalen Portfolio sammeln und reflektieren."], "themes": [{"name": "Propaganda", "tag": ""}, {"name": "Digitales Portfolio", "tag": ""}]}, {"area": "Handeln", "stmts": ["Ich kann Vorkehrungen treffen, um ein Gerät vor Schadsoftware zu schützen."], "themes": [{"name": "Malware", "tag": "SI"}]}]}}, "notes": [{"sem": 1, "text": "Webseiten: Aufbau und Navigation zuerst als Prototyp in Google Slides (verlinkte Folien). Vibe Coding nur angeleitet und über ein Gerät oder Konto der Lehrperson, da viele KI-Tools Altersgrenzen haben; Ziel ist zu sehen, wie aus einer Beschreibung Code entsteht, und ihn zu testen."}]}, {"year": 4, "context": "iPads und EDV-Saal", "color": "#cbf6ee", "sem": {"1": {"label": "1. Semester", "si": false, "cols": [{"area": "Orientierung", "stmts": ["Ich kann den Medienwandel in der Gesellschaft beschreiben und kommentieren.", "Ich kann Normen, Klischees und Vorurteile in Medien durchschauen und durchbrechen.", "Ich kann automatisierte Assistenzsysteme beschreiben."], "themes": [{"name": "E-Mobilität", "tag": ""}, {"name": "Diskriminierung", "tag": ""}]}, {"area": "Information", "stmts": ["Ich kann Datensicherungen und -wiederherstellungen ausführen.", "Ich kann Informationen und Inhalte aktualisieren und anpassen.", "Ich kann Informationen und Inhalte für verschiedene Formate aufbereiten."], "themes": [{"name": "Wissensformate", "tag": ""}]}, {"area": "Kommunikation", "stmts": ["Ich kann die Funktion von Protokollen in Netzwerken darstellen."], "themes": [{"name": "Netzwerkprotokolle", "tag": ""}]}, {"area": "Produktion", "stmts": ["Ich kann eigene Programme mit Schleifen und Konditionalen entwickeln.", "Ich kann gemeinsam mit anderen Software nutzen, um Inhalte zu gestalten.", "Ich kann geeignete Apps und Webtools für verschiedene Aufgaben nutzen.", "Ich kann mit AR Dinge darstellen.", "Ich kann eine einfache Webseite mit HTML erstellen.", "Ich kann mit KI-Hilfe Code erzeugen, testen und erklären, was er macht."], "themes": [{"name": "HTML-Grundlagen", "tag": ""}, {"name": "Vibe Coding", "tag": ""}, {"name": "Webanwendungen", "tag": ""}, {"name": "Projektplanung", "tag": ""}, {"name": "App-Entwicklung", "tag": ""}, {"name": "micro:bit- oder Ozobot-Projekt", "tag": ""}]}, {"area": "Handeln", "stmts": ["Ich kann das Zusammenspiel von Hardware, Systemsoftware und Applikationen vergleichend analysieren.", "Ich kann Software zur Verschlüsselung von Daten einsetzen.", "Ich kann mich online bewerben: Lebenslauf, Bewerbungsschreiben und Bewerbungsportale.", "Ich kann mich auf ein Vorstellungsgespräch vorbereiten, auch per Video.", "Ich kann prüfen, wie meine digitale Spur auf Arbeitgeber*innen wirkt."], "themes": [{"name": "Werbung", "tag": ""}, {"name": "Digitale Arbeitswelt", "tag": ""}, {"name": "Berufsorientierung", "tag": ""}, {"name": "Online-Bewerbung", "tag": ""}, {"name": "Vorstellungsgespräch", "tag": ""}]}]}, "2": {"label": "2. Semester", "si": true, "cols": [{"area": "Orientierung", "stmts": ["Ich kann die Grenzen und Möglichkeiten von künstlicher Intelligenz reflektieren."], "themes": [{"name": "Deep Fakes", "tag": "SI"}]}, {"area": "Information", "stmts": ["Ich kann Datenmissbrauch und -überwachung erklären.", "Ich kann Datenmanipulationen durchschauen und durchbrechen."], "themes": [{"name": "Ortung", "tag": "SI"}, {"name": "Gesichtserkennung", "tag": "SI"}]}, {"area": "Kommunikation", "stmts": ["Ich kann beschreiben, wie soziale Medien mich und die Gesellschaft beeinflussen.", "Ich kann Algorithmen sozialer Medien durchschauen und durchbrechen.", "Ich kann Urheberrecht und das Recht am eigenen Bild beachten."], "themes": [{"name": "Virale Postings", "tag": "SI"}, {"name": "Influencer*innen", "tag": "SI"}, {"name": "Datenschutzrecht", "tag": "SI"}]}, {"area": "Produktion", "stmts": ["Ich kann die Auswirkungen und Einflüsse von Medienprodukten evaluieren.", "Ich kann ästhetische und technische Kompetenzen in Medienprojekten zeigen.", "Ich kann mein digitales Portfolio abschließen und präsentieren."], "themes": []}, {"area": "Handeln", "stmts": ["Ich kann aufzeigen, wie digitale Kommunikation zu zivilgesellschaftlicher Partizipation genutzt wird.", "Ich kann evaluieren, wie Konfigurationen die Eigenständigkeit von User*innen einschränken.", "Ich kann Strategien gegen Betrug und Missbrauch einsetzen."], "themes": [{"name": "Digital Citizenship", "tag": "SI"}]}]}}, "notes": [{"sem": 1, "text": "Berufsorientierung verbindet sich mit der Digitalen Arbeitswelt: Lebenslauf als formatiertes Dokument, Bewerbung über ein Portal oder per E-Mail, Vorstellungsgespräch als Rollenspiel und als Videocall üben. Die eigene digitale Spur knüpft an die digitale Identität aus dem 3. Lernjahr an. Erst HTML-Grundlagen von Hand (Struktur, Überschriften, Links, Bilder), dann Vibe Coding: Die Schüler*innen lassen sich Code von einer KI erzeugen, prüfen ihn mit ihrem HTML-Wissen, verbessern ihn und kennzeichnen den KI-Anteil."}]}];
+const PRODUCTS = [{"group": "Text und Dokumente", "rows": [{"name": "Dokumente", "cells": {"1": [{"t": "Steckbrief als formatiertes Textdokument", "s": 1, "d": "PC"}], "2": [{"t": "Gedicht in verschiedenen Schriftarten gestalten", "s": 1, "d": "PC"}], "3": [{"t": "Kalender, Buchcover und Flyer", "s": 1, "d": ""}, {"t": "Formatierte Tabelle in Word, z. B. Stundenplan", "s": 1, "d": ""}], "4": [{"t": "Speisekarte und Preisliste mit Tabulatoren", "s": 1, "d": ""}]}}, {"name": "E-Mails", "cells": {"1": [{"t": "Erste E-Mail mit dem Schulkonto", "s": 1, "d": "PC"}], "2": [{"t": "Formelle und informelle E-Mail", "s": 1, "d": "PC"}], "4": [{"t": "Bewerbungs-E-Mail", "s": 1, "d": ""}]}}, {"name": "Bewerbungsunterlagen", "cells": {"4": [{"t": "Lebenslauf und Anschreiben", "s": 1, "d": ""}]}}, {"name": "Anleitungen und Algorithmen", "cells": {"1": [{"t": "Schritt-für-Schritt-Anleitung, unplugged", "s": 1, "d": "A"}], "2": [{"t": "Anleitung in Pseudocode", "s": 1, "d": "PC"}]}}, {"name": "Bericht", "cells": {"3": [{"t": "Faktencheck-Bericht mit drei Quellen", "s": 2, "d": ""}], "4": [{"t": "Bericht zu Green IT an der Schule", "s": 1, "d": ""}]}}, {"name": "Glossar", "cells": {"4": [{"t": "Glossar Computergrundlagen mit Bildern und Links", "s": 1, "d": ""}]}}, {"name": "Wissensformate", "cells": {"4": [{"t": "Wiki-Artikel oder Tutorial", "s": 1, "d": ""}]}}]}, {"group": "Präsentieren und Visualisieren", "rows": [{"name": "Digitale Präsentationen", "cells": {"1": [{"t": "Erste Präsentation: gut und schlecht", "s": 1, "d": "PC"}], "2": [{"t": "Frühes Computerspiel in Keynote nachbauen und erklären", "s": 2, "d": "iPad"}], "3": [{"t": "Ergebnispräsentation eines Teamprojekts", "s": 1, "d": ""}], "4": [{"t": "Präsentation in drei Stufen: mild, medium, spicy", "s": 1, "d": ""}]}}, {"name": "Plakate", "cells": {"1": [{"t": "Plakat mit Regeln für die Mediennutzung", "s": 2, "d": "A"}], "2": [{"t": "Gestaltetes Plakat mit passender Schrift", "s": 1, "d": "PC"}], "4": [{"t": "Poster zur Meinungsumfrage Gesichtserkennung", "s": 2, "d": ""}]}}, {"name": "Mindmaps", "cells": {"1": [{"t": "Mindmap auf Papier zum Medienwandel", "s": 1, "d": "A"}], "2": [{"t": "Digitale Mindmap, z. B. Einkaufen und Umwelt", "s": 1, "d": "PC"}]}}, {"name": "Infografiken", "cells": {"2": [{"t": "Infografik zu einem selbst gewählten Thema", "s": 1, "d": "PC"}], "3": [{"t": "Infografik mit Tipps gegen Cybergrooming", "s": 2, "d": ""}, {"t": "Do's und Don'ts zu Gesundheit und Medien", "s": 1, "d": ""}], "4": [{"t": "Infografik für die Safer-Internet-Kampagne", "s": 2, "d": ""}]}}, {"name": "Tabellen und Visualisierungen", "cells": {"1": [{"t": "Diagramm aus einer Klassenumfrage", "s": 2, "d": "PC"}], "2": [{"t": "Diagramme aus Daten, z. B. Temperaturen in Wien", "s": 1, "d": "PC"}], "3": [{"t": "Datengeschichte mit Prognose", "s": 1, "d": ""}], "4": [{"t": "Tabellenkalkulation mit Formeln", "s": 1, "d": ""}]}}, {"name": "Zeitstrahl", "cells": {"2": [{"t": "Menschen und Meilensteine der Mediengeschichte", "s": 2, "d": "iPad"}], "3": [{"t": "Timeline zur Geschichte der KI", "s": 1, "d": ""}]}}, {"name": "Umfragen", "cells": {"1": [{"t": "Digitale Umfrage in der Klasse", "s": 2, "d": "PC"}], "3": [{"t": "Umfrageprojekt im Team", "s": 1, "d": ""}], "4": [{"t": "Meinungsumfrage an der Schule", "s": 2, "d": ""}]}}]}, {"group": "Bild, Comic und Fotostory", "rows": [{"name": "Codes und Verschlüsselung", "cells": {"1": [{"t": "Eigener Name in Binärcode", "s": 1, "d": "A"}], "2": [{"t": "Bild aus Bits auf Karopapier", "s": 1, "d": "A"}], "3": [{"t": "Verschlüsselte Nachricht", "s": 2, "d": ""}]}}, {"name": "Comics und Fotostory", "cells": {"1": [{"t": "Comic oder Storyboard auf Papier", "s": 1, "d": "A"}], "2": [{"t": "Digitaler Comic", "s": 1, "d": "PC"}, {"t": "Fotostory zu Memes und Challenges", "s": 2, "d": "iPad"}], "3": [{"t": "Fotostory zu Cybermobbing und Zivilcourage", "s": 2, "d": ""}]}}, {"name": "Fotos und digitale Bilder", "cells": {"2": [{"t": "Pixelkunst", "s": 1, "d": "A/PC"}, {"t": "Fotos von Schriften im Alltag", "s": 2, "d": "iPad"}], "3": [{"t": "KI-Bilder mit dokumentiertem Prompt", "s": 1, "d": ""}, {"t": "Porträtfotos", "s": 2, "d": ""}]}}, {"name": "Urheberrecht und Lizenzen", "cells": {"1": [{"t": "Referat mit Bildquellen und Klassenregeln für Fotos", "s": 2, "d": "PC"}], "2": [{"t": "Mona-Lisa-Remix mit CC-Lizenzangabe", "s": 1, "d": "PC"}], "4": [{"t": "Eigenes Werk unter einer CC-Lizenz", "s": 1, "d": ""}]}}, {"name": "E-Books", "cells": {"2": [{"t": "Barrierefreies E-Book zur Nachrichtenwelt", "s": 2, "d": "iPad"}], "4": [{"t": "Beitrag zum Jahrbuch", "s": 2, "d": ""}]}}]}, {"group": "Audio und Video", "rows": [{"name": "Videos aller Art", "cells": {"1": [{"t": "Bildschirmaufnahme, z. B. sicheres Passwort", "s": 2, "d": "PC"}, {"t": "Legetechnik-Video (Kamera nötig)", "s": 2, "d": "PC"}], "2": [{"t": "Folienaufnahme: Präsentation mit Ton aufzeichnen", "s": 1, "d": "PC"}, {"t": "Stop-Motion-Video", "s": 2, "d": "iPad"}, {"t": "Erklärvideo zu Bildrechten", "s": 2, "d": "iPad"}], "3": [{"t": "Whiteboard-Animation, z. B. zu KI oder IoT", "s": 1, "d": ""}, {"t": "Video mit Tipps fürs Chatten", "s": 2, "d": ""}, {"t": "Stummfilm", "s": 2, "d": ""}], "4": [{"t": "Kurzfilm Gender und Medien", "s": 1, "d": ""}, {"t": "Video für die Safer-Internet-Kampagne", "s": 2, "d": ""}]}}, {"name": "Podcasts und Interviews", "cells": {"2": [{"t": "Audioaufnahme oder Podcast zu Fake News", "s": 2, "d": "iPad"}], "3": [{"t": "Interview-Podcast „Schönheit und Social Media“", "s": 2, "d": ""}], "4": [{"t": "Interviews für den Green-IT-Bericht", "s": 1, "d": ""}]}}, {"name": "Musikstücke", "cells": {"2": [{"t": "Jingle für den Podcast", "s": 2, "d": "iPad"}], "3": [{"t": "Eigener Soundtrack für einen Film", "s": 2, "d": ""}], "4": [{"t": "Musikstück mit KI-Hilfe, gekennzeichnet", "s": 1, "d": ""}]}}, {"name": "Social-Media-Postings und Reels (ohne Veröffentlichung)", "cells": {"1": [{"t": "Ermutigendes Posting auf Padlet", "s": 2, "d": "PC"}], "2": [{"t": "Ratgeber-Posting zu einem Safer-Internet-Thema", "s": 2, "d": "iPad"}], "3": [{"t": "Trost-Botschaft als GIF oder Kurzvideo", "s": 1, "d": ""}], "4": [{"t": "Reel für die Safer-Internet-Kampagne", "s": 2, "d": ""}]}}]}, {"group": "Programmieren und Web", "rows": [{"name": "Dinge in Scratch", "cells": {"1": [{"t": "Animation", "s": 2, "d": "PC"}], "2": [{"t": "Eigenes Spiel", "s": 1, "d": "PC"}], "3": [{"t": "Spiel mit Variablen und Bedingungen", "s": 1, "d": ""}]}}, {"name": "Spiele programmieren", "cells": {"2": [{"t": "Scratch-Spiel", "s": 1, "d": "PC"}], "3": [{"t": "Scratch-Spiel mit Punktestand", "s": 1, "d": ""}], "4": [{"t": "Browser-Spiel mit Vibe Coding", "s": 1, "d": ""}]}}, {"name": "Roboter und micro:bit", "cells": {"1": [{"t": "Ozobot-Strecke mit Farbcodes", "s": 1, "d": "A"}, {"t": "Ozobot-Programm in OzoBlockly", "s": 2, "d": "PC"}], "2": [{"t": "micro:bit-Programm in MakeCode", "s": 1, "d": "PC"}, {"t": "Funknachrichten zwischen micro:bits", "s": 2, "d": "iPad/PC"}], "3": [{"t": "Smart-Home- oder Robotik-Prototyp", "s": 1, "d": ""}], "4": [{"t": "micro:bit- oder Ozobot-Projekt", "s": 1, "d": ""}]}}, {"name": "App-Prototypen", "cells": {"1": [{"t": "App-Prototyp auf Papier", "s": 2, "d": "A"}], "2": [{"t": "Klickbarer App-Prototyp in Keynote", "s": 2, "d": "iPad"}], "3": [{"t": "Selbstporträt als App in Swift Playgrounds", "s": 1, "d": ""}], "4": [{"t": "App-Prototyp zu einem echten Problem", "s": 1, "d": ""}]}}, {"name": "Webseiten", "cells": {"3": [{"t": "Webseiten-Prototyp in Google Slides", "s": 1, "d": ""}, {"t": "Barrierefreie Website in Google Sites", "s": 2, "d": ""}], "4": [{"t": "HTML-Webseite von Hand", "s": 1, "d": ""}]}}, {"name": "Web-Apps", "cells": {"3": [{"t": "Einfacher Code mit KI-Hilfe, angeleitet", "s": 1, "d": ""}], "4": [{"t": "Web-App mit Vibe Coding, KI-Anteil gekennzeichnet", "s": 1, "d": ""}]}}, {"name": "AR-Szenen", "cells": {"4": [{"t": "Eigene AR-Szene", "s": 1, "d": ""}]}}]}, {"group": "Reflexion", "rows": [{"name": "Medientagebuch", "cells": {"1": [{"t": "Medientagebuch mit eigenen Regeln", "s": 2, "d": "A"}]}}, {"name": "Portfolios", "cells": {"3": [{"t": "Start des digitalen Portfolios", "s": 2, "d": ""}], "4": [{"t": "Abschlussportfolio mit Präsentation", "s": 2, "d": ""}]}}]}];
+const DEEP = {1:"#8fd667", 2:"#efd34a", 3:"#ee8fc0", 4:"#6fdcc8"};
+const PROJECTS = {"projects": [{"name": "Berufsorientierung", "years": {"1": [{"t": "Berufe mit und ohne Computer: Lernplakat", "d": "A", "s": "Arbeit in der digitalisierten Gesellschaft beschreiben"}, {"t": "Interview mit einem Elternteil über den Beruf, als Steckbrief", "d": "PC", "s": "Dokumente erstellen und formatieren"}], "2": [{"t": "Infografik: Welche digitalen Fähigkeiten braucht man in Berufen?", "d": "PC", "s": "Daten und Ideen visualisieren"}, {"t": "Interview-Podcast mit einer berufstätigen Person (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Wie verändert KI Berufe? Präsentation mit Beispielen", "d": "", "s": "Technologien im Beruf beschreiben, Nachteile evaluieren"}, {"t": "Was finden Arbeitgeber*innen online über mich?", "d": "", "s": "digitale Identität und Reputation schützen"}], "4": [{"t": "Bewerbungsmappe mit Lebenslauf, Anschreiben und Bewerbungs-E-Mail", "d": "", "s": "Online-Bewerbung"}, {"t": "Vorstellungsgespräch als Videocall üben", "d": "", "s": "Berufsorientierung, digitale Kommunikation"}, {"t": "Berufe-Wiki der Klasse", "d": "", "s": "digitale Arbeitswelt, Wissensformate"}]}}, {"name": "Erwachsenwerden", "years": {"1": [{"t": "Klassenregeln für Fotos: Recht am eigenen Bild", "d": "A", "s": "personenbezogene Daten schützen"}, {"t": "Medientagebuch mit eigenen Regeln für Bildschirmzeit", "d": "A", "s": "Mediennutzung reflektieren"}], "2": [{"t": "Fotostory zu Gruppendruck, Memes und Challenges (ab 2. Semester)", "d": "iPad", "s": "Meinungsbildung und Manipulation beschreiben"}, {"t": "Ratgeber-Posting: Was tun bei Hass im Netz?", "d": "iPad", "s": "negative Sprache online erkennen"}], "3": [{"t": "Interview-Podcast „Schönheit und Social Media“", "d": "", "s": "Darstellungsformen erproben, reflektieren"}, {"t": "Fotostory zu Cybermobbing und Zivilcourage", "d": "", "s": "Strategien gegen Cybermobbing anwenden"}, {"t": "Digitale Identität: Wie zeige ich mich online?", "d": "", "s": "digitale Identitäten reflektiert gestalten"}], "4": [{"t": "Bewerbung und Vorstellungsgespräch als Videocall üben", "d": "", "s": "Berufsorientierung"}, {"t": "Influencer*innen analysieren, Kurzfilm zu Gender und Medien", "d": "", "s": "Klischees erkennen und durchbrechen"}]}}, {"name": "Expert*innen", "years": {"1": [{"t": "Recherche mit Linksammlung und Quellenangabe", "d": "PC", "s": "Suchmaschinen nutzen, Quellen angeben"}, {"t": "Präsentation zum Expertenthema", "d": "PC", "s": "Präsentationen gestalten"}], "2": [{"t": "Folienaufnahme: das Expertenthema mit Ton erklärt", "d": "PC", "s": "Inhalte digital erstellen und darstellen"}, {"t": "Infografik oder digitale Mindmap", "d": "PC", "s": "Daten und Ideen visualisieren"}], "3": [{"t": "Faktencheck-Bericht mit drei Quellen", "d": "", "s": "Quellen nutzen und bewerten"}, {"t": "Webseiten-Prototyp in Google Slides, dann Website", "d": "", "s": "Webseiten planen und gestalten"}], "4": [{"t": "Wiki-Artikel oder Tutorial", "d": "", "s": "Inhalte für Formate aufbereiten"}, {"t": "Präsentation mit gekennzeichneter KI-Recherche", "d": "", "s": "KI reflektiert nutzen"}]}}, {"name": "Fahrrad", "years": {"1": [{"t": "Fahrradgeschichte schreiben und als Scratch-Animation umsetzen", "d": "PC", "s": "Texte gestalten, erste Animation"}, {"t": "Ozobot-Verkehrsparcours mit Kreuzungen und Farbcodes", "d": "A", "s": "Algorithmen, Sequenzen und Schleifen"}, {"t": "Fahrradgeschichte als Legetechnik-Video (Kamera nötig)", "d": "PC", "s": "Medien gestalten"}], "2": [{"t": "Fahrradgeschichte als Scratch-Spiel", "d": "PC", "s": "Programme schreiben, testen, debuggen"}, {"t": "Infografik: Das verkehrssichere Fahrrad", "d": "PC", "s": "Daten und Ideen visualisieren"}, {"t": "Fahrradprüfung als Stop-Motion-Video (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Schulweg mit dem Rad: Strecken und Zeiten als Diagramm", "d": "", "s": "Datendarstellungen analysieren"}, {"t": "Fahrradlicht oder Blinker mit dem micro:bit", "d": "", "s": "Robotik, Computational Thinking"}], "4": [{"t": "E-Bike und Fahrrad im Vergleich: Präsentation", "d": "", "s": "E-Mobilität (Lehrplan 4. Klasse)"}, {"t": "Was weiß die Navigations-App über mich? Ortung und Datenschutz", "d": "", "s": "Datenmissbrauch und Überwachung erklären"}]}}, {"name": "Klimawandel und Nachhaltigkeit", "years": {"1": [{"t": "Medientagebuch: Wie lange sind meine Geräte eingeschaltet?", "d": "A", "s": "Mediennutzung reflektieren"}, {"t": "Klassenumfrage zum Schulweg mit Diagramm", "d": "PC", "s": "Daten visuell darstellen"}], "2": [{"t": "Infografik: Der Weg eines Handys von der Mine bis zum Müll", "d": "PC", "s": "ökologische Aspekte digitaler Medien"}, {"t": "Lebenszyklus eines Handys als Stop-Motion-Video (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Green IT: Stromverbrauch der Schulgeräte schätzen und als Datengeschichte darstellen", "d": "", "s": "ökologische Fragen bei Produktion und Entsorgung"}, {"t": "Klimastation mit dem micro:bit-Temperatursensor", "d": "", "s": "Internet of Things, Sensoren"}], "4": [{"t": "Green-IT-Dokumentarfilm mit Interviews", "d": "", "s": "Medienprojekte gestalten"}, {"t": "Faktencheck zu Klima-Falschmeldungen und Deep Fakes", "d": "", "s": "Datenmanipulation durchschauen"}]}}, {"name": "Profi-Projekt: Präsentieren lernen", "years": {"1": [{"t": "Präsentation: gut und schlecht im Vergleich", "d": "PC", "s": "wirkungsvolle Präsentationen gestalten"}, {"t": "Kurzvortrag mit Lernplakat", "d": "A", "s": "Darstellungsformen und ihre Wirkung"}], "2": [{"t": "Folienaufnahme: Präsentation mit Ton aufzeichnen", "d": "PC", "s": "Inhalte digital erstellen und darstellen"}, {"t": "Folien mit passender Schrift und klarem Design", "d": "PC", "s": "Schriftarten, digitales Design"}], "3": [{"t": "Präsentation mit eigenen Daten und Diagrammen", "d": "", "s": "grafische Darstellungen analysieren"}, {"t": "Präsentation barrierefrei gestalten und prüfen", "d": "", "s": "Barrierefreiheit prüfen, Barrieren beseitigen"}], "4": [{"t": "Präsentation in drei Stufen: mild, medium, spicy", "d": "", "s": "Folienmaster, Animationen, Diagramme"}, {"t": "Portfolio-Präsentation mit gekennzeichneter KI-Hilfe", "d": "", "s": "reflektieren, KI verantwortungsvoll nutzen"}]}}, {"name": "Unterwegs sein", "years": {"1": [{"t": "Schulweg als Schritt-für-Schritt-Anleitung", "d": "A", "s": "Algorithmen formulieren"}, {"t": "Ozobot fährt den Schulweg mit Farbcodes nach", "d": "A", "s": "Algorithmen ausführen, Sequenzen"}], "2": [{"t": "Wie kommt die Karte aufs Handy? Netzwerke spielen", "d": "A", "s": "Netzwerke und Datenpakete erklären"}, {"t": "Ausflug als Stop-Motion oder Fotostory (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Schrittzähler mit dem micro:bit", "d": "", "s": "Sensoren, Computational Thinking"}, {"t": "Reiseblog als Website in Google Sites", "d": "", "s": "Webseiten gestalten"}], "4": [{"t": "Was wissen Apps über meine Wege? Ortung untersuchen", "d": "", "s": "Datenmissbrauch und Überwachung erklären"}, {"t": "Verkehrsmittel im Vergleich: E-Mobilität", "d": "", "s": "E-Mobilität (Lehrplan 4. Klasse)"}]}}, {"name": "WasSerleben", "years": {"1": [{"t": "Klassenumfrage zum Wasserverbrauch mit Diagramm", "d": "PC", "s": "einfache Berechnungen, Daten visuell darstellen"}, {"t": "Bildschirmaufnahme: drei Tipps zum Wassersparen", "d": "PC", "s": "Inhalte erklären und präsentieren"}], "2": [{"t": "Infografik: Woher kommt das Wiener Wasser?", "d": "PC", "s": "Daten visualisieren und organisieren"}, {"t": "Diagramme aus echten Daten zu Niederschlag oder Verbrauch", "d": "PC", "s": "Daten filtern, sortieren, interpretieren"}, {"t": "Wasserkreislauf als Stop-Motion-Video (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Datengeschichte mit Prognose zum Wasserverbrauch", "d": "", "s": "Muster erkennen, Auswirkungen vorhersagen"}, {"t": "micro:bit misst die Feuchtigkeit der Pflanzenerde", "d": "", "s": "Internet of Things, Smart Home"}], "4": [{"t": "Wasserrechner als Web-App mit Vibe Coding", "d": "", "s": "mit KI-Hilfe Code erzeugen und prüfen"}, {"t": "Kampagne „Wasser sparen“ als Video oder Reel (ohne Veröffentlichung)", "d": "", "s": "Medienprodukte gestalten und evaluieren"}]}}, {"name": "Lernen lernen", "years": {"1": [{"t": "Wochenplan für Hausübungen und Tests auf Papier", "d": "A", "s": "Informationen strukturieren und sichern"}, {"t": "Mitschrift im Heft oder als Dokument: Überschriften, Aufzählungen, Markierungen", "d": "A/PC", "s": "Dokumente erstellen und formatieren"}, {"t": "Lernkarten auf Papier zum Wiederholen", "d": "A", "s": "Informationen sammeln und strukturieren"}], "2": [{"t": "Mindmap als Lernzusammenfassung", "d": "PC", "s": "Ideen visualisieren und organisieren"}, {"t": "Digitale Lernkarten oder ein Quiz zur Testvorbereitung", "d": "PC", "s": "geeignete Tools auswählen und bedienen"}, {"t": "Lernvideo: Ich erkläre den Stoff mit eigener Stimme (ab 2. Semester)", "d": "iPad", "s": "Inhalte erklären, audiovisuell gestalten"}], "3": [{"t": "Cornell-Notizen in einem digitalen Dokument", "d": "", "s": "Informationen strukturieren und aufbereiten"}, {"t": "Lernplan als Tabelle mit Wochenübersicht", "d": "", "s": "Tabellen formatieren"}, {"t": "KI als Lernhilfe: Übungsfragen erstellen lassen und prüfen (angeleitet)", "d": "", "s": "KI-Werkzeuge unter Anleitung testen"}], "4": [{"t": "Eigene Lernstrategie im Portfolio reflektieren", "d": "", "s": "reflektieren, Portfolio"}, {"t": "KI-Lernassistent: Was hilft, was schadet? Regeln für die Klasse", "d": "", "s": "Grenzen und Möglichkeiten von KI reflektieren"}]}}, {"name": "Leseprojekt", "years": {"1": [{"t": "Chorisches Lesen aufnehmen und anhören (Bildschirm- oder Audioaufnahme am PC)", "d": "PC", "s": "Medien erstellen, eigene Wirkung reflektieren"}, {"t": "Lesetagebuch: Was und wie viel lese ich auf Papier und am Bildschirm?", "d": "A", "s": "Mediennutzung analysieren"}], "2": [{"t": "Reziprokes Lesen mit Rollenkarten, Ergebnisse als digitale Mindmap", "d": "PC", "s": "Informationen sichten und strukturieren"}, {"t": "Hörbuch einer Klassengeschichte aufnehmen (ab 2. Semester)", "d": "iPad", "s": "E-Bücher und Hörbücher, Audio erzeugen"}], "3": [{"t": "Lesen am Bildschirm: Vorlesefunktion und Lesehilfen ausprobieren", "d": "", "s": "Barrierefreiheit, Einstellungen anpassen"}, {"t": "Buchempfehlung als Podcast oder Fotostory", "d": "", "s": "Darstellungsformen erproben"}], "4": [{"t": "Webseiten kritisch lesen: Quellen und Absicht erkennen", "d": "", "s": "Medienprodukte evaluieren"}, {"t": "Lesestrategien als Tutorial für jüngere Klassen", "d": "", "s": "Inhalte für Formate aufbereiten"}]}}, {"name": "Märchen", "years": {"1": [{"t": "Märchen als Comic oder Storyboard auf Papier", "d": "A", "s": "Darstellungsformen und ihre Wirkung"}, {"t": "Ozobot spielt einen Märchenweg mit Farbcodes nach", "d": "A", "s": "Algorithmen formulieren und ausführen"}, {"t": "Märchen als Legetechnik-Video (Kamera nötig)", "d": "PC", "s": "Medien gestalten"}], "2": [{"t": "Märchen als Scratch-Animation", "d": "PC", "s": "Programme schreiben, testen, debuggen"}, {"t": "Märchen-E-Book mit Bildern und Audio (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Märchen modern erzählt als Fotostory", "d": "", "s": "Darstellungsformen erproben"}, {"t": "Märchenfiguren mit KI-Bildern, Prompt dokumentiert, und die Frage: Wem gehört das Bild?", "d": "", "s": "KI unter Anleitung nutzen, Urheberrecht"}], "4": [{"t": "Interaktives Märchen als HTML-Seite: Wähle dein Ende", "d": "", "s": "Webseiten mit HTML erstellen"}, {"t": "Märchenszene in Augmented Reality", "d": "", "s": "mit AR Dinge darstellen"}]}}, {"name": "Lebenswelten", "years": {"1": [{"t": "Medientagebuch: mein Medienalltag", "d": "A", "s": "Mediennutzung analysieren und reflektieren"}, {"t": "Digital und analog: Wie lebten unsere Großeltern? Präsentation", "d": "PC", "s": "Leben mit und ohne Digitalisierung vergleichen"}], "2": [{"t": "Interview mit der Familie als Podcast (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}, {"t": "Infografik zu einer Klassenumfrage über Lebenswelten", "d": "PC", "s": "Daten erfassen und darstellen"}], "3": [{"t": "Barrierefreie Website „Unser Bezirk“", "d": "", "s": "Webseiten gestalten, Barrierefreiheit prüfen"}, {"t": "Umfrageprojekt im Team mit Auswertung", "d": "", "s": "Crowdsourcing und Umfragen"}], "4": [{"t": "Berufe früher und heute: Wiki-Artikel", "d": "", "s": "Wissensformate, digitale Arbeitswelt"}, {"t": "Kurzfilm über die eigene Lebenswelt", "d": "", "s": "Medienprojekte gestalten"}]}}, {"name": "Geschichten aus aller Welt", "years": {"1": [{"t": "Geschichte als Comic oder Storyboard auf Papier", "d": "A", "s": "Darstellungsformen und ihre Wirkung"}, {"t": "Steckbrief eines Landes als formatiertes Dokument", "d": "PC", "s": "Dokumente formatieren"}], "2": [{"t": "Digitaler Comic zu einer Geschichte", "d": "PC", "s": "Inhalte digital gestalten"}, {"t": "E-Book mit Audio in mehreren Sprachen (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen, Barrierefreiheit"}], "3": [{"t": "Geschichte als Whiteboard-Animation", "d": "", "s": "Darstellungsformen erproben"}, {"t": "Podcast: Familiengeschichten erzählen", "d": "", "s": "Interviews planen und durchführen"}], "4": [{"t": "Geschichtensammlung als Website mit CC-Lizenzen", "d": "", "s": "Urheberrecht und Recht am eigenen Bild"}, {"t": "Szene aus einer Geschichte in Augmented Reality", "d": "", "s": "mit AR Dinge darstellen"}]}}], "templates": {"1": [{"t": "Comic oder Storyboard zu {T}", "d": "A", "s": "Darstellungsformen und ihre Wirkung"}, {"t": "Bildschirmaufnahme: {T} in zwei Minuten erklärt", "d": "PC", "s": "Inhalte erklären und präsentieren"}, {"t": "Klassenumfrage zu {T} mit Diagramm", "d": "PC", "s": "Daten visuell darstellen"}, {"t": "Ozobot-Parcours zu {T}", "d": "A", "s": "Algorithmen formulieren und ausführen"}], "2": [{"t": "Infografik zu {T}", "d": "PC", "s": "Daten und Ideen visualisieren"}, {"t": "Scratch-Animation zu {T}", "d": "PC", "s": "Programme schreiben, testen, debuggen"}, {"t": "Podcast oder Interview zu {T} (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}, {"t": "Stop-Motion- oder Erklärvideo zu {T} (ab 2. Semester)", "d": "iPad", "s": "audiovisuelle Inhalte erzeugen"}], "3": [{"t": "Barrierefreie Website zu {T}", "d": "", "s": "Webseiten gestalten, Barrierefreiheit prüfen"}, {"t": "Datengeschichte zu {T}", "d": "", "s": "Daten analysieren und vorhersagen"}, {"t": "Fotostory zu {T}", "d": "", "s": "Darstellungsformen erproben"}, {"t": "Whiteboard-Animation zu {T}", "d": "", "s": "Inhalte erklären"}], "4": [{"t": "Kampagne zu {T}: Video, Reel oder Infografik", "d": "", "s": "Medienprodukte gestalten und evaluieren"}, {"t": "Quiz oder Web-App zu {T} mit Vibe Coding", "d": "", "s": "mit KI-Hilfe Code erzeugen und prüfen"}, {"t": "AR-Szene zu {T}", "d": "", "s": "mit AR Dinge darstellen"}, {"t": "Wiki-Artikel oder Tutorial zu {T}", "d": "", "s": "Inhalte für Formate aufbereiten"}]}};
+const AREAS = ["Orientierung","Information","Kommunikation","Produktion","Handeln"];
+let state = {y:1, s:0, si:false, q:""};
+try { const v = JSON.parse(localStorage.getItem("dgb-plan")||"{}"); if (v.y) state.y = v.y; if (v.s!==undefined) state.s = v.s; } catch(e) {}
+const h = location.hash.match(/jahr-(\d)/); if (h) state.y = +h[1]; if (location.hash === "#produkte") state.y = 0; if (location.hash === "#meine-planung") state.y = -1; if (location.hash === "#projekte" || location.hash === "#phaenomene") state.y = -2;
+
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
+const stem = w => w.length > 5 ? w.replace(/(en|e|n|s)$/, "") : w;
+const words = () => norm(state.q).split(/\s+/).filter(Boolean).map(stem);
+function hl(t){ let e = esc(t); if(!state.q) return e;
+  state.q.split(/\s+/).filter(Boolean).map(stem).forEach(w => { const q = esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); e = e.replace(new RegExp("("+q+")(?![^<]*>)","gi"),"<mark>$1</mark>"); });
+  return e; }
+function match(t){ const n = norm(t); return words().every(w => n.includes(w)); }
+function save(){ try{ localStorage.setItem("dgb-plan", JSON.stringify({y:state.y,s:state.s})); }catch(e){} }
+
+const yearsEl = document.getElementById("years");
+DATA.forEach(d => {
+  const b = document.createElement("button");
+  b.setAttribute("role","tab"); b.textContent = d.year + ". Lernjahr";
+  b.className = "yt"; b.style.background = d.color; b.style.setProperty("--deep", DEEP[d.year]); b.dataset.y = d.year;
+  b.onclick = () => { state.y = d.year; history.replaceState(null,"","#jahr-"+d.year); render(); };
+  yearsEl.appendChild(b);
+});
+{ const b = document.createElement("button"); b.setAttribute("role","tab"); b.textContent = "Produkte"; b.dataset.y = 0; b.className = "ot";
+  b.onclick = () => { state.y = 0; history.replaceState(null,"","#produkte"); render(); }; yearsEl.appendChild(b); }
+{ const b = document.createElement("button"); b.setAttribute("role","tab"); b.textContent = "Phänomene"; b.dataset.y = -2; b.className = "ot";
+  b.onclick = () => { state.y = -2; history.replaceState(null,"","#phaenomene"); render(); }; yearsEl.appendChild(b); }
+{ const b = document.createElement("button"); b.setAttribute("role","tab"); b.textContent = "Meine Planung"; b.dataset.y = -1; b.className = "ot";
+  b.onclick = () => { state.y = -1; history.replaceState(null,"","#meine-planung"); render(); }; yearsEl.appendChild(b); }
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { state.s = +b.dataset.s; render(); });
+document.getElementById("si").onchange = e => { state.si = e.target.checked; render(); };
+document.getElementById("q").oninput = e => { state.q = e.target.value.trim(); render(); };
+
+function render(){
+  save();
+  yearsEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", +b.dataset.y === state.y));
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === state.s));
+  document.getElementById("si").parentElement.style.visibility = state.y <= 0 ? "hidden" : "";
+  document.getElementById("seg").style.visibility = state.y < 0 ? "hidden" : "";
+  const pv = document.getElementById("pview"), plv = document.getElementById("planner");
+  document.querySelector(".intro").hidden = state.y <= 0 || !!state.q;
+  plv.hidden = true; document.getElementById("projview").hidden = true;
+  if (state.y === -1 && !state.q) { pv.hidden = true; renderPlanner(); return; }
+  if (state.y === -2 && !state.q) { pv.hidden = true; renderProjects(); return; }
+  if (state.y === 0 && !state.q) { renderProducts(); return; }
+  pv.hidden = true;
+  if (state.y <= 0) { document.getElementById("yearname").textContent = "Suche"; document.getElementById("ctx").textContent = ""; renderSearch(); document.getElementById("grid").hidden = true; document.getElementById("results").hidden = false; document.getElementById("notes").style.display = "none"; return; }
+  const d = DATA.find(x => x.year === state.y);
+  document.documentElement.style.setProperty("--yc", d.color);
+  document.getElementById("yearname").textContent = d.year + ". Lernjahr";
+  document.getElementById("ctx").textContent = d.context;
+  yearsEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", +b.dataset.y === state.y));
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === state.s));
+  const sems = state.s ? [state.s] : [1,2];
+  const grid = document.getElementById("grid"), res = document.getElementById("results");
+  if (state.q) { renderSearch(); grid.hidden = true; res.hidden = false; document.getElementById("notes").style.display = "none"; return; }
+  grid.hidden = false; res.hidden = true;
+  let out = "";
+  AREAS.forEach((area, i) => {
+    out += `<section class="col"><h2>${area}</h2>`;
+    sems.forEach(sn => {
+      const sem = d.sem[sn]; const c = sem.cols[i];
+      const st = c.stmts.filter(match), th = c.themes.filter(t => match(t.name));
+      out += `<div class="sem"><div class="semlab">${sn}. Semester${sem.si ? ' <span class="si">· Safer Internet</span>' : ''}</div>`;
+      if (!st.length && !th.length) { out += `<div class="empty">${state.q ? "Kein Treffer" : "Keine Einträge"}</div></div>`; return; }
+      if (st.length) out += `<div class="box">` + st.map(t => `<p class="${state.si ? "dim" : ""}">${hl(t)}</p>`).join("") + `</div>`;
+      if (th.length) out += `<div class="themes"><div class="thlab">Themen</div>` + th.map(t => {
+        const si = t.tag === "SI"; const dim = state.si && !si ? " dim" : "";
+        return `<div class="chip${si ? " si" : ""}${dim}">${hl(t.name)}${t.tag ? `<span>${esc(t.tag)}</span>` : ""}</div>`;
+      }).join("") + `</div>`;
+      out += `</div>`;
+    });
+    out += `</section>`;
+  });
+  document.getElementById("grid").innerHTML = out;
+  const notes = d.notes.filter(n => sems.includes(n.sem));
+  document.getElementById("notes").style.display = notes.length ? "" : "none";
+  document.getElementById("notelist").innerHTML = notes.map(n => `<li><b>${n.sem}. Semester:</b> ${esc(n.text)}</li>`).join("");
+}
+/* ---------- Projekte ---------- */
+let proj = { i: 0, custom: "" };
+function renderProjects(){
+  document.getElementById("yearname").textContent = "Phänomene";
+  document.getElementById("ctx").textContent = "DGB-Kompetenzen in fächerübergreifenden Phänomenen anwenden";
+  ["grid","results","pview"].forEach(id => document.getElementById(id).hidden = true);
+  document.getElementById("notes").style.display = "none";
+  const el = document.getElementById("projview"); el.hidden = false;
+  const custom = proj.i === -1;
+  const name = custom ? proj.custom : PROJECTS.projects[proj.i].name;
+  let out = `<p class="pintro">In den Phänomenen wird der Unterricht aufgelöst und ein Thema in allen Fächern bearbeitet. Hier siehst du, wie die Kinder dabei ihre DGB-Kompetenzen anwenden und festigen können. Die Ideen sind nach Lernjahr geordnet, weil ein Phänomen in verschiedenen Jahren vorkommen kann. Für ein anderes Thema gib es im Feld neben den Phänomenen ein.</p>`;
+  out += `<div class="pj-chips">` + PROJECTS.projects.map((p, i) => `<button data-i="${i}" aria-pressed="${proj.i === i}">${esc(p.name)}</button>`).join("")
+    + `<input id="pjcustom" placeholder="Eigenes Thema, z. B. Weltraum" aria-label="Eigenes Phänomen-Thema" value="${esc(proj.custom)}"></div>`;
+  if (custom && !proj.custom) { out += `<div class="empty">Gib ein Thema ein, um Ideen zu sehen.</div>`; }
+  else {
+    out += `<div class="pj-grid">` + DATA.map(d => {
+      const items = custom ? PROJECTS.templates[d.year].map(x => ({...x, t: x.t.replace("{T}", proj.custom)})) : (PROJECTS.projects[proj.i].years[d.year] || []);
+      return `<div class="pj-col"><h3><span style="background:${d.color}"></span>${d.year}. Lernjahr</h3>` + items.map(x =>
+        `<div class="idea" style="--c:${d.color}">${esc(x.t)}<small><b>Übt:</b> ${esc(x.s)}${x.d ? " · " + esc(x.d) : ""}</small></div>`).join("") + `</div>`;
+    }).join("") + `</div>`;
+  }
+  el.innerHTML = out;
+  el.querySelectorAll(".pj-chips button").forEach(b => b.onclick = () => { proj.i = +b.dataset.i; renderProjects(); });
+  const inp = document.getElementById("pjcustom");
+  inp.oninput = () => { proj.custom = inp.value.trim(); proj.i = -1; renderProjects(); const n = document.getElementById("pjcustom"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+}
+/* ---------- Meine Planung ---------- */
+const MONTHS = [["Sep","September",1],["Okt","Oktober",1],["Nov","November",1],["Dez","Dezember",1],["Jan","Jänner",1],["Feb","Februar",2],["Mar","März",2],["Apr","April",2],["Mai","Mai",2],["Jun","Juni",2]];
+let plan = { y: 1, plans: {} };
+let store = { db: null, ref: null, mode: "browser", status: "In diesem Browser gespeichert" };
+try { const v = JSON.parse(localStorage.getItem("dgb-meine-planung") || "null"); if (v && v.plans) plan = v; } catch(e) {}
+function curPlan(){ if (!plan.plans[plan.y]) plan.plans[plan.y] = {}; return plan.plans[plan.y]; }
+function themesFor(y, sem){ const d = DATA.find(x => x.year === y); const out = [];
+  const cols = d.sem[sem].cols; const max = Math.max(...cols.map(c => c.themes.length));
+  for (let i = 0; i < max; i++) cols.forEach(c => { if (c.themes[i]) out.push({t: c.themes[i].name, k: c.themes[i].tag === "SI" ? "Safer Internet" : "Thema"}); });
+  return out; }
+function productsFor(y, sem){ const out = []; PRODUCTS.forEach(g => g.rows.forEach(r => (r.cells[y] || []).forEach(it => { if (it.s === sem) out.push({t: it.t, k: "Produkt"}); }))); return out; }
+let saveTimer = null, writing = false, again = false;
+function persist(){
+  try { localStorage.setItem("dgb-meine-planung", JSON.stringify(plan)); } catch(e) {}
+  if (!store.ref) return;
+  clearTimeout(saveTimer); saveTimer = setTimeout(async function w(){
+    if (writing) { again = true; return; }
+    writing = true; setStatus("Speichert …");
+    try { await store.ref.set({ y: plan.y, plans: JSON.parse(JSON.stringify(plan.plans)), updated: new Date().toISOString() }); setStatus("In deinem Konto gespeichert"); }
+    catch(e) { store.ref = null; store.mode = "browser"; setStatus("Nur in diesem Browser gespeichert"); }
+    writing = false; if (again) { again = false; w(); }
+  }, 800);
+}
+function setStatus(t){ store.status = t; const el = document.getElementById("plstatus"); if (el) el.textContent = t; }
+
+function planText(){
+  const d = DATA.find(x => x.year === plan.y); const p = curPlan();
+  let t = `Meine Jahresplanung Digitale Grundbildung, ${plan.y}. Lernjahr\n`;
+  MONTHS.forEach(([k, name, sem], i) => { if (i === 0 || i === 5) t += `\n${sem}. Semester\n`; const e = p[k] || []; t += `${name}: ${e.length ? e.map(x => x.t).join("; ") : "-"}\n`; });
+  return t; }
+function planCsv(){
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"'; const p = curPlan();
+  let rows = [["Lernjahr","Semester","Monat","Art","Eintrag"]];
+  MONTHS.forEach(([k, name, sem]) => (p[k] || []).forEach(x => rows.push([plan.y, sem, name, x.k, x.t])));
+  return "﻿" + rows.map(r => r.map(q).join(";")).join("\r\n"); }
+const WEIGHT = { Sep: 0.4, Okt: 1, Nov: 1, Dez: 0.8, Jan: 1, Feb: 1, Mar: 1, Apr: 0.8, Mai: 1, Jun: 0.4 };
+const START = {
+  1: [ {t:"Woche 1 bis 2, noch ohne Logins: Kennenlernen, Regeln, Coding ohne Computer", k:"Schulstart"},
+       {t:"Sobald die Logins da sind (spätestens 3. Woche): anmelden, Passwort eintippen", k:"Schulstart"},
+       {t:"Grundlagenkurs EDV-Saal", k:"Thema"}, {t:"Tastatur und Tasten", k:"Thema"},
+       {t:"Arbeiten im Browser", k:"Thema"} ],
+  other: [ {t:"Woche 1: Ankommen, Wiederholung, Regeln", k:"Schulstart"} ] };
+const END = [ {t:"Letzte Woche: Abschluss, Reflexion, Dateien sichern und aufräumen", k:"Schulschluss"} ];
+function suggest(){
+  const p = {}; MONTHS.forEach(m => p[m[0]] = []);
+  const start = plan.y === 1 ? START[1] : START.other;
+  start.forEach(x => p.Sep.push(x));
+  const preset = new Set(start.map(x => x.t));
+  [1,2].forEach(sem => {
+    const months = MONTHS.filter(m => m[2] === sem).map(m => m[0]);
+    const w = months.map(m => (plan.y === 1 && m === "Sep") ? 0 : WEIGHT[m]);
+    const tot = w.reduce((a, b) => a + b, 0);
+    const place = list => list.forEach((x, i) => {
+      const pos = (i + 0.5) / list.length * tot; let acc = 0;
+      for (let j = 0; j < months.length; j++) { acc += w[j]; if (pos <= acc || j === months.length - 1) { p[months[j]].push(x); break; } }
+    });
+    place(themesFor(plan.y, sem).filter(x => !preset.has(x.t)));
+    place(productsFor(plan.y, sem));
+  });
+  END.forEach(x => p.Jun.push(x));
+  plan.plans[plan.y] = p; persist(); renderPlanner(); }
+function renderPlanner(){
+  const d = DATA.find(x => x.year === plan.y); const p = curPlan();
+  document.documentElement.style.setProperty("--yc", d.color);
+  document.getElementById("yearname").textContent = "Meine Planung";
+  document.getElementById("ctx").textContent = "Eigene Jahresplanung nach Monaten";
+  ["grid","results","pview","projview"].forEach(id => document.getElementById(id).hidden = true);
+  document.getElementById("notes").style.display = "none";
+  const el = document.getElementById("planner"); el.hidden = false;
+  let out = `<p class="pintro">Wähle ein Lernjahr und lass dir einen Vorschlag erstellen, oder plane selbst: Für jeden Monat kannst du Themen und Produkte aus der Jahresplanung oder eigene Projekte und Aktivitäten eintragen. ${store.mode === "account" ? "Deine Planung wird in deinem Konto gespeichert und ist nur für dich sichtbar." : "Deine Planung wird in diesem Browser gespeichert. Kopiere oder lade sie herunter, um sie zu sichern."}</p>`;
+  out += `<div class="pl-bar">` + DATA.map(x => `<button class="yr" data-py="${x.year}" style="background:${x.color};--deep:${DEEP[x.year]}" aria-pressed="${x.year === plan.y}">${x.year}. Lernjahr</button>`).join("")
+    + `<button class="act primary" id="plsuggest">Vorschlag erstellen</button><button class="act" id="plcopy">Als Text kopieren</button><button class="act" id="pldl">Als Tabelle herunterladen</button><button class="act" id="plclear">Leeren</button><span class="toast" id="pltoast"></span><span class="pl-status" id="plstatus">${esc(store.status)}</span></div>`;
+  [1,2].forEach(sem => {
+    const extra = d.sem[sem].label.replace(/^\d\. Semester( · )?/, "");
+    out += `<div class="pl-sem">${sem}. Semester${extra ? " · " + esc(extra) : ""}</div><div class="pl-grid">`;
+    MONTHS.filter(m => m[2] === sem).forEach(([k, name]) => {
+      const e = p[k] || [];
+      const used = new Set(e.map(x => x.t));
+      const th = themesFor(plan.y, sem).filter(x => !used.has(x.t)), pr = productsFor(plan.y, sem).filter(x => !used.has(x.t));
+      out += `<div class="mcard"><h3>${name}</h3>` + e.map((x, i) => `<div class="ent"><div class="tx"><span class="k${x.k === "Safer Internet" ? " si" : ""}">${esc(x.k)}</span>${esc(x.t)}</div><button data-m="${k}" data-i="${i}" aria-label="Entfernen">×</button></div>`).join("")
+        + `<div class="add"><select data-m="${k}" aria-label="Thema oder Produkt für ${name} hinzufügen"><option value="">+ Thema oder Produkt</option>`
+        + (th.length ? `<optgroup label="Themen">` + th.map(x => `<option value="${esc(JSON.stringify(x))}">${esc(x.t)}${x.k === "Safer Internet" ? " (SI)" : ""}</option>`).join("") + `</optgroup>` : "")
+        + (pr.length ? `<optgroup label="Produkte">` + pr.map(x => `<option value="${esc(JSON.stringify(x))}">${esc(x.t)}</option>`).join("") + `</optgroup>` : "")
+        + `</select><input data-m="${k}" placeholder="Eigenes Projekt, Enter zum Hinzufügen" aria-label="Eigenes Projekt für ${name}"></div></div>`;
+    });
+    out += `</div>`;
+  });
+  el.innerHTML = out;
+  el.querySelectorAll(".yr").forEach(b => b.onclick = () => { plan.y = +b.dataset.py; persist(); renderPlanner(); });
+  el.querySelectorAll(".ent button").forEach(b => b.onclick = () => { p[b.dataset.m].splice(+b.dataset.i, 1); persist(); renderPlanner(); });
+  el.querySelectorAll(".mcard select").forEach(s => s.onchange = () => { if (!s.value) return; (p[s.dataset.m] = p[s.dataset.m] || []).push(JSON.parse(s.value)); persist(); renderPlanner(); });
+  el.querySelectorAll(".mcard input").forEach(inp => inp.onkeydown = ev => { if (ev.key === "Enter" && inp.value.trim()) { (p[inp.dataset.m] = p[inp.dataset.m] || []).push({t: inp.value.trim(), k: "Eigenes"}); persist(); renderPlanner(); const n = el.querySelector(`.mcard input[data-m="${inp.dataset.m}"]`); if (n) n.focus(); } });
+  el.querySelectorAll('.act').forEach(b => b.addEventListener('click', () => { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }));
+  const toast = t => { const x = document.getElementById("pltoast"); x.textContent = t; setTimeout(() => { if (x.textContent === t) x.textContent = ""; }, 3000); };
+  document.getElementById("plsuggest").onclick = () => {
+    const has = Object.values(p).some(a => a && a.length);
+    if (has && !document.getElementById("plsuggest").dataset.confirm) { document.getElementById("plsuggest").dataset.confirm = "1"; document.getElementById("plsuggest").textContent = "Überschreiben? Nochmal klicken"; return; }
+    suggest(); };
+  document.getElementById("plclear").onclick = () => {
+    const b = document.getElementById("plclear"); if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "Wirklich leeren?"; return; }
+    plan.plans[plan.y] = {}; persist(); renderPlanner(); };
+  document.getElementById("plcopy").onclick = async () => { try { await navigator.clipboard.writeText(planText()); toast("Kopiert"); } catch(e) { toast("Kopieren nicht möglich"); } };
+  document.getElementById("pldl").onclick = async () => {
+    try { 
+      const u = URL.createObjectURL(new Blob([planCsv()], {type: "text/csv;charset=utf-8"})), l = document.createElement("a"); l.href = u; l.download = `Jahresplanung_DGB_${plan.y}_Lernjahr.csv`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); toast("Heruntergeladen"); }
+    catch(e) { toast(e && e.code === "declined" ? "Abgebrochen" : "Herunterladen nicht möglich"); } };
+}
+function renderProducts(){
+  document.getElementById("yearname").textContent = "Produkte";
+  document.getElementById("ctx").textContent = "Was die Schüler*innen in jedem Lernjahr erstellen";
+  document.getElementById("grid").hidden = true; document.getElementById("results").hidden = true;
+  document.getElementById("notes").style.display = "none";
+  const pv = document.getElementById("pview"); pv.hidden = false;
+  const semTxt = state.s ? `Angezeigt: nur ${state.s}. Semester.` : "Angezeigt: ganzes Jahr.";
+  let out = `<p class="pintro">Jede Zeile ist eine Produktart, jede Spalte ein Lernjahr. So sieht man, wie ein Produkt von Jahr zu Jahr anspruchsvoller wird. Unter jedem Produkt stehen Semester und Gerät (A analog, PC EDV-Saal, iPad). ${semTxt}</p>`;
+  out += `<table class="pm"><thead><tr><th class="rn">Produktart</th>` + DATA.map(d => `<th><span style="background:${d.color}"></span>${d.year}. Lernjahr</th>`).join("") + `</tr></thead><tbody>`;
+  PRODUCTS.forEach(g => {
+    out += `<tr class="grp"><td colspan="5">${esc(g.group)}</td></tr>`;
+    g.rows.forEach(r => {
+      out += `<tr><th class="rn" scope="row">${esc(r.name)}</th>`;
+      DATA.forEach(d => {
+        const items = (r.cells[d.year] || []).filter(it => !state.s || it.s === state.s);
+        out += `<td>` + items.map(it => `<div class="pi" style="--c:${d.color}">${esc(it.t)}<small>${it.s}. Semester${it.d ? " · " + esc(it.d) : ""}</small></div>`).join("") + `</td>`;
+      });
+      out += `</tr>`;
+    });
+  });
+  pv.innerHTML = out + `</tbody></table>`;
+}
+function renderSearch(){
+  const hits = [];
+  DATA.forEach(d => [1,2].forEach(sn => {
+    if (state.s && state.s !== sn) return;
+    const sem = d.sem[sn];
+    sem.cols.forEach((c, i) => {
+      c.stmts.forEach(t => { if (match(t)) hits.push({d, sn, area: AREAS[i], kind: "Kompetenz", t}); });
+      c.themes.forEach(t => { if (match(t.name)) hits.push({d, sn, area: AREAS[i], kind: t.tag === "SI" ? "Thema · Safer Internet" : "Thema", si: t.tag === "SI", t: t.name + (t.tag && t.tag !== "SI" ? " (" + t.tag + ")" : "")}); });
+    });
+    d.notes.filter(n => n.sem === sn && match(n.text)).forEach(n => hits.push({d, sn, area: "Hinweis", kind: "Hinweis", t: n.text}));
+  }));
+  const semTxt = state.s ? " im " + state.s + ". Semester" : "";
+  let out = `<div class="rcount">${hits.length} ${hits.length === 1 ? "Treffer" : "Treffer"} für „${esc(state.q)}“ in allen Lernjahren${semTxt}</div>`;
+  if (!hits.length) out += `<div class="empty">Kein Treffer. Versuche ein kürzeres Wort, z. B. „Mobbing“ statt „Cybermobbing-Strategien“.</div>`;
+  out += hits.map((h, k) => `<div class="hit" style="--c:${h.d.color}"><div class="where"><b>${h.d.year}. Lernjahr</b>${h.sn}. Semester · ${h.area}</div><div class="txt"><span class="kind${h.si ? " si" : ""}">${h.kind}</span>${hl(h.t)}</div><button data-k="${k}">Im Lernjahr zeigen</button></div>`).join("");
+  const res = document.getElementById("results"); res.innerHTML = out;
+  res.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => {
+    const h = hits[+b.dataset.k]; const q = state.q;
+    state.y = h.d.year; state.s = h.sn; state.q = ""; document.getElementById("q").value = "";
+    history.replaceState(null, "", "#jahr-" + h.d.year); render();
+    const ww = q.split(/\s+/).filter(Boolean).map(x => stem(norm(x)));
+    document.querySelectorAll("#grid .box p, #grid .chip").forEach(el => { const n = norm(el.textContent); if (ww.every(w => n.includes(norm(w)))) { el.style.outline = "3px solid #f2b705"; el.style.outlineOffset = "2px"; } });
+    const first = document.querySelector('#grid [style*="outline"]'); if (first && first.scrollIntoView) first.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+}
+const cl = document.getElementById("cl"), clb = document.getElementById("clopen");
+const hp = document.getElementById("help"), hpb = document.getElementById("helpopen");
+function setCl(o){ cl.classList.toggle("open", o); clb.setAttribute("aria-expanded", o); if (o) setHelp(false); }
+function setHelp(o){ hp.classList.toggle("open", o); hpb.setAttribute("aria-expanded", o); if (o) setCl(false); if (!o) { try { localStorage.setItem("dgb-help-seen", "1"); } catch(e) {} } }
+clb.onclick = () => setCl(!cl.classList.contains("open"));
+hpb.onclick = () => setHelp(!hp.classList.contains("open"));
+document.getElementById("clclose").onclick = () => setCl(false);
+document.getElementById("helpclose").onclick = () => setHelp(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setCl(false); setHelp(false); } });
+{ let seen = false; try { seen = !!localStorage.getItem("dgb-help-seen"); } catch(e) {} if (!seen) setHelp(true); }
+window.addEventListener("hashchange", () => { const m = location.hash.match(/jahr-(\d)/); if (m) { state.y = +m[1]; render(); } else if (location.hash === "#produkte") { state.y = 0; render(); } else if (location.hash === "#meine-planung") { state.y = -1; render(); } else if (location.hash === "#projekte" || location.hash === "#phaenomene") { state.y = -2; render(); } });
+render();
+</script>
+</body>
+</html>

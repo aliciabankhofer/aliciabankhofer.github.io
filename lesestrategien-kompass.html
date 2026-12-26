@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Die passende Lesestrategie für einen Text finden und in die Stunde einplanen. Von Alicia Bankhofer.">
+<link rel="canonical" href="https://bankhoferedu.com/lesestrategien-kompass">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lesestrategien-Kompass">
+<meta property="og:description" content="Die passende Lesestrategie für einen Text finden und in die Stunde einplanen. Von Alicia Bankhofer.">
+<meta property="og:url" content="https://bankhoferedu.com/lesestrategien-kompass">
+<meta property="og:image" content="https://bankhoferedu.com/img/share.png">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<title>Lesestrategien-Kompass</title>
+<style>
+@font-face{font-family:'Nunito';src:url(/fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url(/fonts/nunito-sans.woff2) format('woff2');font-weight:200 1000;font-style:normal;font-display:swap}
+.backbar{padding:4px max(5vw,16px) 0}.backsite{display:inline-block;color:var(--oink,#546F2C);font-weight:700;font-size:15px;padding:10px 0}
+/* VOICE everyday teaching tool, warm and friendly
+   IDEA a school card box: strategy cards, bookmark role cards, flip flashcards
+   PICTURE live card grid, a reciprocal-reading table with rotating roles, a big flip card
+   COLOUR school lime #89BF2D field, school olive #546F2C for actions, dark green ink
+   TYPE Nunito display + Nunito Sans text
+   LAYOUT lime band + sticky section nav; filters left, cards right; phone: stacked, tray as sticky bar */
+:root{color-scheme:light dark;--lime:#89BF2D;--olive:#546F2C;--bg:light-dark(#ffffff,#11160b);--ink:light-dark(#1d2a0e,#eef5e2);--soft:light-dark(#566345,#a9b897);--card:light-dark(#ffffff,#1a2213);--line:light-dark(#dfe9cf,#2f3b22);--tint:light-dark(#f1f8e3,#222e15);--tint2:light-dark(#e7ecdd,#28311c);--oink:light-dark(#546F2C,#b9dd7a);--skin:#f4cfaa;--hair:#6b4423;--paper:#ffffff;--line-ink:#1d2a0e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.top{background:var(--lime);color:#1d2a0e}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.top h1{font-size:clamp(32px,4.6vw,50px);font-weight:900;text-wrap:balance}
+.top p{margin:10px 0 0;font-size:17px;max-width:62ch}
+.readers{display:flex;align-items:flex-end;gap:2px}
+.readers svg{width:clamp(64px,8vw,104px);height:auto}
+.readers svg:nth-child(2){width:clamp(80px,10vw,132px)}
+.ask{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ask span{font-weight:700;margin-right:4px}
+.preset{font:700 15px "Nunito Sans",sans-serif;border:2px solid var(--olive);background:#ffffffe6;color:#1d2a0e;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.preset:hover{background:#fff}
+.preset[aria-pressed=true]{background:var(--olive);color:#fff}
+.tip{margin-top:18px;background:#ffffffd9;color:#1d2a0e;border-radius:14px;padding:12px 16px;font-size:15px;max-width:820px;display:flex;gap:12px;align-items:center}
+.tip svg{flex:none;width:44px;height:44px}
+.tip b{font-family:Nunito,sans-serif}
+body{padding-bottom:76px}
+.appbar{position:sticky;top:0;z-index:6;background:var(--lime);color:#1d2a0e;padding:8px max(5vw,16px);box-shadow:0 2px 0 #00000014}
+.abw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;color:#1d2a0e;text-decoration:none;font:900 20px Nunito,sans-serif}
+.brand svg{width:40px;height:40px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#1d2a0e;text-decoration:none;font:800 15px Nunito,sans-serif;padding:8px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.tabs a:hover{background:#ffffff59}
+.tabs a[aria-current=page]{background:var(--olive);color:#fff}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--olive);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(2vw,8px) calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font:800 13px Nunito,sans-serif;padding:4px 2px;border-radius:12px;min-height:56px;text-align:center;line-height:1.15}
+.bnav a svg{width:34px;height:26px}
+.bnav span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:480px){.bnav a{font-size:11.5px}.bnav a svg{width:28px;height:22px}}
+.bnav a[aria-current=page]{background:#ffffff2e}
+.bnav a:hover{background:#ffffff1f}
+.bnav b{position:absolute;top:2px;right:calc(50% - 30px);background:var(--lime);color:#1d2a0e;font:900 12px Nunito,sans-serif;border-radius:999px;min-width:20px;height:20px;padding:0 5px;display:flex;align-items:center;justify-content:center}
+.b.ipadbtn{display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a0e;text-decoration:none;font:900 15px Nunito,sans-serif;border:2px solid var(--olive);border-radius:999px;padding:4px 14px 4px 6px;min-height:44px;box-shadow:0 3px 0 var(--olive)}
+.ipadbtn svg{width:32px;height:32px}
+.ipadbtn:hover{transform:translateY(-1px)}
+.ipadbtn[aria-current=page]{background:var(--olive);color:#fff}
+.ipf{margin-bottom:18px}
+.ilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.icard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.icard.in{border-color:var(--olive);box-shadow:0 0 0 2px var(--olive) inset}
+.icard h3{font-size:18px}
+.icard p{margin:0;font-size:15px}
+.irow{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.irow .add{margin-top:0;flex:1}
+.lnk{font:800 14px Nunito,sans-serif;border:2px solid var(--olive);background:transparent;color:var(--oink);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.kv.on{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 150px);padding:24px max(4vw,16px)}
+.kh{margin:0;font-size:14px;color:var(--soft);text-align:center}
+.vt{font-size:clamp(28px,3.6vw,40px);font-weight:900;text-wrap:balance}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.sec-h{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.sec-h svg{width:52px;height:52px;flex:none}
+.sec-h h2{font-size:clamp(26px,3vw,34px)}
+.lead{margin:0 0 20px;max-width:70ch;color:var(--soft)}
+.main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.filters{position:sticky;top:76px;display:grid;gap:18px}
+.fg h3{font-size:15px;margin-bottom:8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px "Nunito Sans",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#1d2a0e}
+input[type=search],.seat input{width:100%;font:16px "Nunito Sans",sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.reset{font:700 14px "Nunito Sans",sans-serif;background:none;border:0;color:var(--oink);cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+label.kern{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+label.kern input{width:20px;height:20px;accent-color:var(--olive)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:28px}
+.legend{display:flex;gap:8px;font-size:14px;flex-wrap:wrap}
+.carousel{position:relative}
+.grid{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 18px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--lime) transparent}
+.grid:focus-visible{outline:3px solid var(--olive);outline-offset:4px;border-radius:12px}
+.card{flex:0 0 min(320px,84%);scroll-snap-align:start;min-height:330px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arr{width:48px;height:48px;border-radius:50%;border:2px solid var(--olive);background:var(--card);color:var(--oink);font:900 22px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arr:hover{background:var(--tint)}
+.arr:disabled{opacity:.35;cursor:default}
+#pos{font:800 16px Nunito,sans-serif;white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap;flex:1;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+.dot.on{background:var(--olive);width:22px;border-radius:6px}
+.dot.picked{box-shadow:0 0 0 2px var(--lime)}
+.swipehint{font-size:14px;color:var(--soft)}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #1d2a0e14}
+.card.in{border-color:var(--olive);box-shadow:0 0 0 2px var(--olive) inset}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ctop svg{width:40px;height:36px;flex:none}
+.phases{display:flex;gap:4px;flex-wrap:wrap}
+.ph{font:700 12px "Nunito Sans",sans-serif;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ph.vor{background:var(--tint);color:var(--oink);box-shadow:inset 0 0 0 1px var(--lime)}
+.ph.waehrend{background:var(--lime);color:#1d2a0e}
+.ph.nach{background:var(--olive);color:#fff}
+.card h3{font-size:19px;font-weight:800}
+.star{color:var(--oink);font-weight:800}
+.cat{font-size:13px;color:var(--soft);font-weight:600}
+.card p{margin:0;font-size:15px}
+.meta{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap}
+.card details{font-size:15px}
+.card summary{cursor:pointer;font-weight:700;color:var(--oink);min-height:32px;padding-top:4px}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin-bottom:4px}
+.why{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:14px}
+.esl{background:var(--tint2);border-radius:10px;padding:8px 10px;font-size:14px}
+.esl b{display:inline-block;background:var(--olive);color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:1px 7px;margin-right:6px}
+.ipad{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:14px}
+.ipad b{display:inline-block;background:var(--lime);color:#1d2a0e;font:800 12px Nunito,sans-serif;border-radius:6px;padding:1px 7px;margin-right:6px}
+.tools{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tools span{font-size:12px;font-weight:700;border:1px solid var(--lime);border-radius:6px;padding:0 6px;color:var(--oink)}
+.lang{display:inline-flex;border:2px solid var(--olive);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.lang button{font:800 14px Nunito,sans-serif;border:0;background:transparent;color:var(--oink);padding:8px 16px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--olive);color:#fff}
+.src{font-size:13px;color:var(--soft);margin-top:6px}
+.add{margin-top:auto;font:800 15px Nunito,sans-serif;border:0;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--olive);color:#fff}
+.in .add,.add.on{background:var(--tint);color:var(--oink);box-shadow:inset 0 0 0 1.5px var(--olive)}
+.empty{grid-column:1/-1;background:var(--tint);border-radius:18px;padding:28px;text-align:center}
+.rz{background:var(--tint)}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mark{position:relative;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);border-radius:16px 16px 0 0;padding:22px 16px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mark:nth-child(odd){background:var(--lime);color:#1d2a0e}
+.mark:nth-child(even){background:var(--olive);color:#fff}
+.hole{width:18px;height:18px;border-radius:50%;background:var(--tint);box-shadow:inset 0 0 0 2px #1d2a0e33}
+.mark svg{width:92px;height:80px}
+.letter{font:900 48px/1 Nunito,sans-serif}
+.mark h3{font-size:18px}
+.mark p{margin:0;font-size:15px}
+.mark ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px;display:grid;gap:4px;width:100%}
+.mark li{background:#ffffff40;border-radius:8px;padding:4px 8px}
+.mark:nth-child(even) li{background:#ffffff1f}
+.sim{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:10px;align-items:center;justify-items:center}
+.seat{width:100%;max-width:170px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;text-align:center;transition:transform .2s,border-color .2s}
+.seat.active{border-color:var(--olive);transform:scale(1.05);box-shadow:0 0 0 3px var(--lime)}
+.seat input{padding:6px 8px;text-align:center;font-weight:700}
+.badge{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font:800 14px Nunito,sans-serif;border-radius:999px;padding:3px 10px}
+.badge.r0,.badge.r2{background:var(--lime);color:#1d2a0e}
+.badge.r1,.badge.r3{background:var(--olive);color:#fff}
+.s0{grid-column:2;grid-row:1}.s1{grid-column:3;grid-row:2}.s2{grid-column:2;grid-row:3}.s3{grid-column:1;grid-row:2}
+.desk{grid-column:2;grid-row:2;width:100%;aspect-ratio:1;max-width:170px;border-radius:50%;background:var(--lime);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1d2a0e;font:800 16px Nunito,sans-serif;box-shadow:inset 0 -8px 0 #00000014}
+.desk svg{width:62%;height:auto}
+.flow ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.flow li{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.flow li b{font:900 20px Nunito,sans-serif;width:28px;flex:none}
+.flow li.now{border-color:var(--olive);background:var(--tint2);font-weight:700}
+#status{font-size:17px;font-weight:700;margin:0 0 14px;min-height:3em}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;border:2px solid var(--olive);background:var(--olive);color:#fff}
+.btn.ghost{background:transparent;color:var(--oink)}
+.fcwrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px}
+.fc{width:min(720px,100%);height:min(62svh,560px);min-height:400px;perspective:1600px;cursor:pointer}
+.fin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px 26px;display:flex;flex-direction:column}
+.front{background:var(--lime);color:#1d2a0e;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:0 10px 0 var(--olive)}
+.front svg{width:150px;height:130px}
+.front h3{font-size:clamp(26px,4vw,38px);font-weight:900;text-wrap:balance}
+.front .hint{font-size:14px;opacity:.75}
+.back{background:var(--card);border:2px solid var(--olive);transform:rotateY(180deg);overflow:auto;gap:8px;box-shadow:0 10px 0 var(--olive)}
+.back h3{font-size:22px}
+.back p{margin:0}
+.fcbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+#fcCount{font:800 16px Nunito,sans-serif;min-width:70px;text-align:center}
+.tray{background:var(--tint)}
+.tray h2{font-size:30px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.col{background:var(--card);border-radius:16px;padding:14px 16px;min-height:120px;border:1.5px solid var(--line)}
+.col h3{font-size:17px;margin-bottom:8px;color:var(--oink)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.item:first-of-type{border-top:0}
+.item button{border:0;background:none;color:var(--soft);font:700 20px sans-serif;cursor:pointer;width:36px;height:36px;border-radius:8px}
+.item button:hover{background:var(--tint)}
+.none{color:var(--soft);font-size:14px}
+.pmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 18px;max-width:900px}
+.pmeta label{display:grid;gap:4px;font:800 14px Nunito,sans-serif}
+.pmeta .wide{grid-column:span 2}.pmeta .full{grid-column:1/-1}
+@media(max-width:600px){.pmeta .wide{grid-column:1/-1}}
+.pmeta input,.pmeta textarea{font:16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--oink);background:transparent}
+.mhint{font-size:13px;color:var(--soft);margin:8px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+#msg{font-size:14px;color:var(--oink);font-weight:700}
+#out{width:100%;min-height:160px;margin-top:12px;font:14px/1.5 "Nunito Sans",sans-serif;border-radius:12px;border:1.5px solid var(--line);padding:12px;background:var(--card);color:var(--ink);display:none}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}.sim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.filters{position:static;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.readers{justify-content:center}.cols{grid-template-columns:minmax(0,1fr)}.brand{font-size:18px}.brand svg{width:32px;height:32px}.tabs{width:100%}.tabs a{font-size:14px;padding:6px 11px;min-height:36px}}
+@media(max-width:420px){.marks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.card,.fin,.seat{transition:none}.card:hover{transform:none}}
+</style>
+<style>.bnav a[aria-current=page]{background:#3b4f1d!important}</style><style>footer{font-size:12.5px!important}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="ob" viewBox="0 0 64 40"><path d="M32 8C24 2 12 2 4 6v28c8-4 20-4 28 2z" style="fill:var(--paper);stroke:var(--line-ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 8c8-6 20-6 28-2v28c-8-4-20-4-28 2z" style="fill:var(--paper);stroke:var(--line-ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 13c6-2 12-2 17 0M10 19c6-2 12-2 17 0M10 25c6-2 12-2 17 0M37 13c5-2 11-2 17 0M37 19c5-2 11-2 17 0M37 25c5-2 11-2 17 0" style="stroke:var(--lime)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="reader" viewBox="0 0 64 64"><path d="M15 64c0-15 7-23 17-23s17 8 17 23z" style="fill:var(--olive)"/><circle cx="32" cy="20" r="12" style="fill:var(--skin)"/><path d="M20 19a12 12 0 0 1 24 0c-4-4-10-6-15-4-4 1-6 3-9 4z" style="fill:var(--hair)"/><path d="M26.5 21q2 2 4 0M33.5 21q2 2 4 0M29.5 26q2.5 2 5 0" style="stroke:var(--line-ink)" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="24.5" r="2" fill="#f59a9a"/><circle cx="39.5" cy="24.5" r="2" fill="#f59a9a"/><use href="#ob" x="9" y="36" width="46" height="29"/><circle cx="11" cy="49" r="3.2" style="fill:var(--skin)"/><circle cx="53" cy="49" r="3.2" style="fill:var(--skin)"/></symbol>
+<symbol id="buddy" viewBox="0 0 64 56"><path d="M12 8l3 4M32 2v5M52 8l-3 4" style="stroke:var(--olive)" stroke-width="2.5" stroke-linecap="round"/><use href="#ob" x="0" y="14" width="64" height="40"/><circle cx="19" cy="34" r="3" style="fill:var(--line-ink)"/><circle cx="45" cy="34" r="3" style="fill:var(--line-ink)"/><circle cx="20" cy="33" r="1" fill="#fff"/><circle cx="46" cy="33" r="1" fill="#fff"/><path d="M27 41q5 5 10 0" style="stroke:var(--line-ink)" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="13" cy="40" r="2.4" fill="#f59a9a"/><circle cx="51" cy="40" r="2.4" fill="#f59a9a"/></symbol>
+<symbol id="rA" viewBox="0 0 92 80"><use href="#reader" x="0" y="14" width="66" height="66"/><path d="M58 4h28a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H70l-8 7v-7h-4a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z" style="fill:var(--paper);stroke:var(--line-ink)" stroke-width="2"/><text x="72" y="25" text-anchor="middle" style="font:900 18px Nunito,sans-serif;fill:var(--line-ink)">?</text></symbol>
+<symbol id="rB" viewBox="0 0 92 80"><use href="#buddy" x="2" y="22" width="64" height="56"/><path d="M58 4h28a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H70l-8 7v-7h-4a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z" style="fill:var(--paper);stroke:var(--line-ink)" stroke-width="2"/><path d="M60 12h24M60 18h20M60 24h14" style="stroke:var(--olive)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="rC" viewBox="0 0 92 80"><use href="#ob" x="2" y="30" width="72" height="45"/><circle cx="58" cy="34" r="15" style="fill:#ffffff99;stroke:var(--line-ink)" stroke-width="4"/><path d="M69 45l14 14" style="stroke:var(--line-ink)" stroke-width="7" stroke-linecap="round"/><text x="58" y="41" text-anchor="middle" style="font:900 19px Nunito,sans-serif;fill:var(--line-ink)">??</text></symbol>
+<symbol id="rD" viewBox="0 0 92 80"><use href="#buddy" x="0" y="22" width="60" height="52"/><path d="M58 20h18v-8l14 16-14 16v-8H58z" style="fill:var(--paper);stroke:var(--line-ink)" stroke-width="2" stroke-linejoin="round"/><text x="70" y="33" text-anchor="middle" style="font:900 14px Nunito,sans-serif;fill:var(--line-ink)">?</text></symbol>
+<symbol id="tab" viewBox="0 0 64 64"><rect x="8" y="4" width="48" height="56" rx="8" style="fill:var(--line-ink)"/><rect x="12" y="9" width="40" height="44" rx="3" style="fill:var(--paper)"/><circle cx="32" cy="56.5" r="1.8" fill="#fff"/><use href="#ob" x="15" y="20" width="34" height="21"/><circle cx="46" cy="14" r="4" style="fill:var(--lime)"/><path d="M44.5 14h3M46 12.5v3" stroke="#1d2a0e" stroke-width="1.4"/></symbol>
+</defs>
+</svg>
+
+<div class="backbar"><a class="backsite" href="/ressourcen">← Zur Website</a></div><header class="appbar"><div class="wrap abw"><a class="brand" href="#karten"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#reader"/></svg><span>Lesestrategien-Kompass</span></a><nav class="tabs" aria-label="Bereiche"><a href="#karten" data-v="karten">Karteikarten</a><a href="#kompass" data-v="kompass">Strategie finden</a><a href="#reziprok" data-v="reziprok">Reziprokes Lesen</a><a href="#ipad" data-v="ipad">iPad-Strategien</a><a href="#stunde" data-v="stunde">Meine Stundenplanung</a></nav></div></header>
+<style>
+.hrow{width:100%;justify-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:start;margin-bottom:14px}
+.hrow.solo{grid-template-columns:minmax(0,1fr);justify-items:end;margin-bottom:-8px}
+.hrow .lead,.hrow p{margin-bottom:0}
+@media(max-width:900px){.hrow{grid-template-columns:minmax(0,1fr)}.hrow.solo{justify-items:stretch}}
+.fp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;width:min(100%,400px);background:var(--olive);color:#fff;text-decoration:none;border-radius:20px;padding:16px 20px;box-shadow:0 6px 18px #1d2a0e33;transition:transform .15s}
+.fp:hover{transform:translateY(-2px)}
+.fp svg{width:50px;height:50px}
+.fp small{display:block;font:800 13px Nunito,sans-serif;color:#d6ecae}
+.fp strong{display:block;font:900 21px/1.15 Nunito,sans-serif}
+.fp span.s{display:block;font-size:14px;margin-top:4px}
+.fp em{display:block;font-style:normal;font-size:12px;color:#d6ecae;margin-top:6px}
+.goipad{display:inline-flex;align-items:center;margin-top:8px;font:800 14px Nunito,sans-serif;color:var(--oink);text-decoration:underline}
+</style>
+<template id="fpTpl"><a class="fp" href="/lesestrategien-am-ipad">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="4" width="44" height="56" rx="8" fill="#26301A"/><rect x="14" y="9" width="36" height="44" rx="3" fill="#F7FAEF"/><path d="M19 18h26M19 25h20M19 32h24" stroke="#89BF2D" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="43" r="6" fill="#c6402f"/></svg>
+<div><small>Feinplanung</small><strong>16 Leseaktivitäten mit Bordmitteln*</strong><span class="s">Ablauf, Niveaus und Vorlagen für Keynote und Notizen</span><em>*iWork (Keynote, Pages, Numbers) plus Freeform, Sprachmemos, Notizen, Kamera, Fotos, Vorschau, iMovie, GarageBand</em></div></a></template>
+<main>
+<section class="view kv" id="karten">
+<div class="wrap">
+<div class="fcwrap"><p class="kh">Antippen zum Umdrehen · wischen oder Pfeiltasten zum Blättern</p>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Karteikarte umdrehen"><div class="fin"><div class="face front" id="fcFront"></div><div class="face back" id="fcBack"></div></div></div>
+<div class="fcbar">
+<button class="btn ghost" id="fcPrev" type="button">Zurück</button>
+<span id="fcCount">1 / 1</span>
+<button class="btn ghost" id="fcNext" type="button">Weiter</button>
+<button class="btn" id="fcFlip" type="button">Umdrehen</button>
+<button class="btn ghost" id="fcShuffle" type="button">Mischen</button>
+<label class="kern"><input type="checkbox" id="fcFilter"> Nur gefilterte Strategien</label>
+</div>
+</div>
+</div>
+</section>
+<section class="view" id="kompass">
+<div class="band top"><div class="wrap"><h2 class="vt">Welche Strategie passt zu meinem Text?</h2><p>Textart, Leseziel und Phase wählen, durch die Karten wischen und passende Strategien für die Stunde sammeln. Jede Karte hat einen Tipp für den Englischunterricht (ESL) und eine handlungsorientierte iPad-Challenge mit Bordmitteln: Sprachmemos, Keynote-Audio, Kamera, iMovie, Freeform und die Vorschau-App zum Markieren.</p>
+<div class="ask" id="presets"><span>Schnellstart:</span></div>
+<div class="tip"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#reader"/></svg><div><b>Zuerst prüfen:</b> Liest die Klasse flüssig? Unter ca. 100 Wörtern pro Minute (mit sinngebender Betonung, max. 5 % Fehler) zuerst Lautleseverfahren einsetzen. Neue Strategien immer modellieren, dann gemeinsam und schließlich selbstständig üben.</div></div>
+</div></div>
+<div class="band">
+<div class="wrap main">
+<aside class="filters" aria-label="Filter">
+<div class="fg"><h3>Suche</h3><input id="q" type="search" placeholder="z. B. Mindmap, Grafik, KI"></div>
+<div class="fg"><h3>Textart</h3><div class="chips" data-g="text"></div></div>
+<div class="fg"><h3>Leseziel</h3><div class="chips" data-g="goal"></div></div>
+<div class="fg"><h3>Phase</h3><div class="chips" data-g="phase"></div></div>
+<div class="fg"><h3>Sozialform</h3><div class="chips" data-g="social"></div></div>
+<div class="fg"><h3>iPad-Werkzeug</h3><div class="chips" data-g="ipad"></div></div>
+<div class="fg row">
+<label class="kern"><input type="checkbox" id="kern"> Nur Kernstrategien</label>
+<button class="reset" id="reset" type="button">Filter zurücksetzen</button>
+</div>
+</aside>
+<div>
+<div class="head">
+<h2 id="count">Strategien</h2>
+<div class="legend"><span class="ph vor">vor dem Lesen</span><span class="ph waehrend">während</span><span class="ph nach">nach dem Lesen</span></div>
+</div>
+<p class="swipehint">Wischen oder mit den Pfeilen blättern. Mit "+ Zur Planung" auswählen.</p>
+<div class="carousel">
+<div class="grid" id="grid" tabindex="0" aria-label="Strategiekarten, mit Pfeiltasten blättern"></div>
+<div class="cnav">
+<span id="pos">1 / 1</span>
+<div class="dots" id="dots"></div>
+<div class="arrows"><button class="arr" id="cPrev" type="button" aria-label="Vorherige Karte">&#8249;</button><button class="arr" id="cNext" type="button" aria-label="Nächste Karte">&#8250;</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="view band rz" id="reziprok">
+<div class="wrap">
+<div class="sec-h"><svg viewBox="0 0 92 80" aria-hidden="true"><use href="#rC"/></svg><h2>Reziprokes Lesen</h2></div>
+<p class="lead">Vierergruppen erschließen einen Text Absatz für Absatz. Jede Person hat eine Rolle, nach jedem Absatz wird gewechselt. Die vier Rollen bündeln die Kernstrategien Fragen, Zusammenfassen, Klären und Vorhersagen.</p>
+<div class="lang" role="group" aria-label="Sprache der Rollenkarten"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
+<div class="marks" id="marks"></div>
+<div class="sim">
+<div class="table" id="table">
+<div class="desk" id="desk"><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#ob"/></svg><span id="deskTxt">Absatz 1</span></div>
+</div>
+<div class="flow">
+<h3 style="font-size:22px;margin-bottom:10px">Ablauf pro Absatz</h3>
+<p id="status" role="status"></p>
+<ol id="flow"></ol>
+<div class="row">
+<button class="btn ghost" id="rzBack" type="button">Zurück</button>
+<button class="btn" id="rzNext" type="button">Nächster Schritt</button>
+<button class="reset" id="rzReset" type="button">Neu starten</button>
+</div>
+<p class="note">Namen sind Beispiele und lassen sich direkt am Tisch ändern. Bei Dreiergruppen übernimmt A zusätzlich das Zusammenfassen (Variante nach Reitbrecht). Vorher modellieren: die Lehrkraft spielt alle vier Rollen einmal laut vor.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="view band" id="ipad">
+<div class="wrap">
+<div class="sec-h"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tab"/></svg><h2>iPad-Strategien</h2></div>
+<p class="lead">Alle handlungsorientierten iPad-Challenges auf einen Blick, nur mit Bordmitteln: Sprachmemos, Keynote-Audio, Kamera, iMovie, Freeform, Live Text und die Vorschau-App zum Markieren von PDFs und Bildern (ab iPadOS 26).</p>
+<div class="chips ipf" id="ipf"></div>
+<div class="ilist" id="ilist"></div>
+</div>
+</section>
+<section class="view" id="stunde"><div class="band tray">
+<div class="wrap">
+<div class="sec-h"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#reader"/></svg><h2>Meine Stundenplanung</h2></div>
+<p class="lead">Ausgewählte Strategien, sortiert nach Phase. Als Text kopieren, per E-Mail senden oder in die Stundenplanung einfügen.</p>
+<div class="pmeta"><label>Klasse<input id="pKl" type="text" placeholder="z. B. 3F" autocomplete="off"></label><label>Datum<input id="pDa" type="text" placeholder="z. B. 09.12." autocomplete="off"></label><label class="wide">Text / Thema<input id="pTh" type="text" placeholder="z. B. An amazing young person, SB S. 36 und 37" autocomplete="off"></label><label class="full">Notizen<textarea id="pNo" rows="2" placeholder="z. B. Gruppen, Material, Hausübung"></textarea></label></div>
+<div class="cols" id="cols"></div>
+<div class="actions">
+<button class="btn" id="copy" type="button">Als Text kopieren</button>
+<a class="btn ghost" id="mail" href="mailto:">Per E-Mail senden</a>
+<button class="btn ghost" id="show" type="button">Text anzeigen</button>
+<button class="btn ghost" id="clear" type="button">Planung leeren</button>
+<span id="msg" role="status"></span>
+</div>
+<textarea id="out" readonly aria-label="Stundenplan als Text"></textarea>
+<p class="mhint">Öffnet sich kein Mail-Programm? Dann „Als Text kopieren“ und in eine neue E-Mail einfügen.</p>
+</div>
+</div>
+<section class="band"><div class="wrap"><footer>Quellen: Reitbrecht, S. (2022): Fachlernen braucht Lesekompetenzen, ÖSZ. ÖSZ (2023): #LesenDigital, Praxis &amp; Wissen 03. Aspalter, C.: Zum Textverstehen durch Lesestrategien, PH Wien. Brägger, G.: Kartenset Lesestrategien. SenBWF/LISUM (2011): Rollenkarten für das reziproke Lesen, ProLesen-Transfer Berlin. Kernstrategien = in den Materialien als zentral bzw. empirisch gestützt hervorgehoben.</footer></div></section>
+</section>
+</main>
+<style>.disc{max-width:900px;margin:8px auto 28px;padding:0 max(5vw,16px);font-size:12.5px;line-height:1.5;color:#6b7560;text-align:center}</style><style>.unidisc{max-width:900px;margin:0 auto;padding:24px 20px 32px;text-align:center;font-size:13px;line-height:1.6;color:light-dark(#555B4E,#C9CDC2)}.unidisc p{margin:0;font-size:13px;color:inherit;max-width:none}.unidisc a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:400;display:inline-block;padding:4px 2px}</style><div class="unidisc" role="contentinfo" aria-label="Disclaimer"><div lang="de"><p>Ideen, Konzept und Prüfung: Alicia Bankhofer. Tool: Claude.</p><p>Lizenz: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Zuletzt aktualisiert: 26. Dezember 2026.</p><p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="mailto:aliciabankhofer@gmail.com">Feedback</a></p></div></div>
+<nav class="bnav" aria-label="Bereiche unten"><a href="#karten" data-v="karten"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#buddy"/></svg><span>Karteikarten</span></a><a href="#kompass" data-v="kompass"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#reader"/></svg><span>Strategie finden</span></a><a href="#reziprok" data-v="reziprok"><svg viewBox="0 0 92 80" aria-hidden="true"><use href="#rC"/></svg><span>Reziprokes Lesen</span></a><a href="#ipad" data-v="ipad"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tab"/></svg><span>iPad-Strategien</span></a><a href="#stunde" data-v="stunde"><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#ob"/></svg><span>Meine Stundenplanung</span><b id="stBadge">0</b></a></nav>
+<script>
+{
+const G={
+text:[["sach","Sachtext / Fachtext"],["lit","Literarischer Text"],["grafik","Grafik / Diagramm"],["digital","Digital / Online"],["ki","KI-Text"]],
+goal:[["ueberblick","Überblick"],["info","Info finden"],["detail","Detailverständnis"],["wort","Wortschatz"],["fluss","Leseflüssigkeit"],["motiv","Motivation"],["kritisch","Kritisch bewerten"]],
+phase:[["vor","vor"],["waehrend","während"],["nach","nach"]],
+social:[["einzel","Einzeln"],["partner","Partner"],["gruppe","Gruppe"],["klasse","Klasse"]],
+ipad:[["a","Audio"],["v","Video"],["f","Foto"],["m","Markieren (Vorschau)"],["k","Keynote / Freeform"]]};
+const PH={vor:"vor",waehrend:"während",nach:"nach"};
+const S=[
+{id:"tandem",n:"Lautlesetandem",c:"Wiederholend · Leseflüssigkeit",k:1,ph:["waehrend"],t:["sach","lit"],g:["fluss"],s:["partner"],m:"15 Min., mehrmals pro Woche",d:"Trainer*in und Sportler*in lesen einen bekannten Text gemeinsam halblaut.",st:["Paare nach Leseflüssigkeit bilden: stärker = Trainer*in.","Bereits besprochenen Text gemeinsam halblaut, Wort für Wort im gleichen Tempo lesen.","Stockt die Sportlerin: 4 Sekunden warten, dann hilft der Trainer.","Zeichen geben, wenn man allein weiterlesen will; ca. 4 Wiederholungen pro Text."],w:"Leseflüssigkeit ist Voraussetzung für Textverstehen: erst wenn Dekodieren automatisiert ist, bleibt Kapazität fürs Verstehen.",src:"Reitbrecht 2022, 3.2; #LesenDigital 3.3; Brägger"},
+{id:"wiederholt",n:"Aufnehmen und anhören",c:"Wiederholend · Leseflüssigkeit",k:0,ph:["waehrend"],t:["sach","lit"],g:["fluss"],s:["einzel"],m:"10 Min.",d:"Text laut lesen, aufnehmen, anhören, verbessern. Auch als Diagnose nutzbar.",st:["Text einmal leise lesen.","Laut vorlesen und mit Handy, Vocaroo oder MS Reading Progress aufnehmen.","Anhören: Flüssig? Deutlich? Wo stocke ich?","Noch einmal lesen und es besser machen."],w:"Wiederholtes Lautlesen trainiert Worterkennung; die Aufnahme gibt der Lehrkraft einen schnellen Einblick in die Leseflüssigkeit.",src:"Reitbrecht 2022, 3.2; Brägger"},
+{id:"theater",n:"Lesetheater",c:"Wiederholend · Leseflüssigkeit",k:0,ph:["waehrend","nach"],t:["lit"],g:["fluss","motiv"],s:["gruppe"],m:"1 bis 2 Std.",d:"Kurze literarische Texte als Lese-Script mit verteilten Rollen üben und vorspielen.",st:["Text in ein Script umwandeln (Figuren, Erzähler); ältere Lernende schreiben es selbst.","Jede*r übt die eigene Rolle mehrmals leise und halblaut.","Betonung besprechen: Wie klingt die Figur?","Der Klasse vorlesen."],w:"Verbindet wiederholtes Lesen mit Motivation und sinngebender Betonung.",src:"#LesenDigital 3.3; Brägger"},
+{id:"audio",n:"Lesen mit Audio",c:"Wiederholend · Leseflüssigkeit",k:0,ph:["waehrend"],t:["lit","sach"],g:["fluss","motiv"],s:["einzel"],m:"10 bis 20 Min.",d:"Hörbuch oder Vorlesefunktion abspielen und leise mitlesen, dann selbst laut lesen.",st:["Abschnitt anhören und mit dem Finger mitlesen.","Audio stoppen, Abschnitt selbst laut lesen.","Unklare Stellen zurückspulen und wiederholen."],w:"Die professionelle Stimme ersetzt den starken Lesepartner; besonders wertvoll für DaZ-Lernende.",src:"#LesenDigital 3.3; Brägger"},
+{id:"ziel",n:"Leseziel aus der Aufgabe ableiten",c:"Metakognitiv · Planen",k:1,ph:["vor"],t:["sach","lit","grafik","digital","ki"],g:["ueberblick","info","detail"],s:["einzel","klasse"],m:"5 Min.",d:"Aufgabe vor dem Text lesen, Leseziel formulieren, passende Leseart wählen.",st:["Aufgabe steht über dem Text, nicht danach.","Was verlangt die Aufgabe? Leseziel in einem Satz formulieren.","Leseart wählen: orientierend (Thema), selektiv (Info), intensiv (Zusammenhänge).","Nach dem Lesen prüfen: Ziel erreicht?"],w:"Gemeinsam Leseziele setzen ist laut Meta-Studie (Okkinga et al. 2018) ein wichtiger Schritt für erfolgreiches Strategietraining mit ganzen Klassen.",src:"Reitbrecht 2022, 4 und 4.2"},
+{id:"modell",n:"Strategie modellieren (lautes Denken)",c:"Lehrer*innen-Handlung · Vermittlung",k:1,ph:["vor"],t:["sach","lit","grafik","digital","ki"],g:["detail","info","ueberblick"],s:["klasse"],m:"10 Min. pro neuer Strategie",d:"Die Lehrkraft zeigt in der Ich-Form, was ein guter Leser denkt. Löst das Black-Box-Problem.",st:["Strategie erklären: Was? Wie? Warum?","Vorzeigen mit lautem Denken, auch Schwierigkeiten und Lösungswege.","Gemeinsam üben: \"Ich mache, ihr helft.\"","\"Ihr macht, ich helfe.\" Dann selbstständig üben."],w:"Strategien nur zu präsentieren reicht nicht; sie müssen beobachtbar werden. Musterskript zum Lesen einer Grafik bei Reitbrecht S. 20f.",src:"Aspalter (nach Philipp); Reitbrecht 2022, 4.3"},
+{id:"vorwissen",n:"Vorwissen aktivieren",c:"Vorbereitend · Elaborierend",k:1,ph:["vor"],t:["sach","grafik","digital"],g:["detail","wort"],s:["klasse","partner"],m:"5 bis 10 Min.",d:"Was wissen wir schon? Wissen sammeln, damit neue Inhalte andocken.",st:["Thema nennen, Brainstorming oder Mindmap.","Digital: Live-Wortwolke (z. B. Mentimeter).","Schlüsselwörter des Textes vorab klären.","Was möchte ich erfahren? Notieren."],w:"Themenbezogenes Wissen ist einer von vier Hauptfaktoren für Textverstehen (Cromley & Azevedo 2007).",src:"Reitbrecht 2022, 3.1 und 6.2; Brägger"},
+{id:"ueberschrift",n:"Überschrift und Bilder nutzen",c:"Vorbereitend",k:0,ph:["vor"],t:["sach","lit","digital"],g:["ueberblick","motiv"],s:["einzel","partner"],m:"5 Min.",d:"Aus Titel, Bildern und Grafiken Vermutungen bilden und nach dem Lesen überprüfen.",st:["Überschrift lesen: Worum könnte es gehen?","Bilder und Grafiken ansehen: Welche Hinweise geben sie?","Vermutungen notieren.","Nach dem Lesen: Stimmten sie?"],w:"Mit Neugier und einer Erwartung lesen erleichtert das Verstehen.",src:"Brägger"},
+{id:"skim",n:"Text überfliegen (orientierendes Lesen)",c:"Leseart · Skimming",k:0,ph:["vor"],t:["sach","digital","grafik"],g:["ueberblick"],s:["einzel"],m:"3 bis 5 Min.",d:"Schneller Überblick: Zwischenüberschriften, fett Gedrucktes, Anfang und Ende.",st:["Zwischenüberschriften und Schlüsselwörter suchen.","Ersten Satz jedes Abschnitts lesen.","Thema in einem Satz nennen."],w:"Passt, wenn nur das Kernthema gefragt ist oder geprüft wird, ob sich ein Text für die Aufgabe eignet. Im Digitalen besonders wichtig.",src:"Reitbrecht 2022, 2; #LesenDigital"},
+{id:"scan",n:"Gezielt suchen (selektives Lesen)",c:"Leseart · Scanning",k:0,ph:["waehrend"],t:["sach","digital","grafik"],g:["info"],s:["einzel"],m:"5 Min.",d:"Nur die gesuchte Information finden: mit Suchbegriffen querlesen.",st:["Suchbegriffe oder Informationsart festlegen (z. B. Zahlen, Jahre).","Text querlesen bzw. Suchfunktion nutzen (Strg+F, Wortanfänge wie aufbe*).","Zielinformation markieren."],w:"Spart Zeit, wenn die Aufgabe nur eine Information verlangt.",src:"Reitbrecht 2022, 4.2"},
+{id:"fragen",n:"Fragen an den Text stellen",c:"Elaborierend",k:1,ph:["vor","waehrend"],t:["sach","lit","digital"],g:["detail","motiv"],s:["einzel","partner"],m:"5 Min.",d:"Vor dem Lesen 2 bis 3 eigene Fragen notieren und beim Lesen beantworten.",st:["Was interessiert mich? 2 bis 3 Fragen notieren.","Beim Lesen Antworten markieren.","Danach: Hat der Text meine Fragen beantwortet?"],w:"Gibt dem Lesen ein eigenes Ziel und verknüpft Text und Vorwissen.",src:"Reitbrecht 2022, 4.1; #LesenDigital; Brägger"},
+{id:"markieren",n:"Wichtiges markieren",c:"Ordnend",k:1,ph:["waehrend"],t:["sach","digital"],g:["detail"],s:["einzel"],m:"10 Min.",d:"Abschnittsweise Schlüsselwörter und Kernsätze markieren, sparsam.",st:["Erst Abschnitt ganz lesen, dann markieren.","Pro Absatz nur Schlüsselwörter oder einen Kernsatz.","Bleistift oder digitale Markierfunktion nutzen.","Mit eigenen Worten wiedergeben."],w:"Ordnende Strategien reduzieren den Inhalt auf das Wesentliche und helfen beim Behalten.",src:"Reitbrecht 2022, 3.4; #LesenDigital 3.3; Brägger"},
+{id:"rand",n:"Absatzüberschriften und Randnotizen",c:"Ordnend",k:0,ph:["waehrend"],t:["sach","lit"],g:["detail"],s:["einzel","partner"],m:"15 Min.",d:"Text gliedern: jedem Absatz eine eigene Überschrift oder Kernaussage geben.",st:["Text in Abschnitte gliedern.","Pro Absatz eine Überschrift oder Kernaussage an den Rand.","Fragen und Gedanken am Rand notieren."],w:"Macht den Aufbau sichtbar; Basis für Zusammenfassungen.",src:"Reitbrecht 2022, 4.1; Brägger"},
+{id:"visual",n:"Textstruktur visualisieren",c:"Ordnend",k:1,ph:["nach"],t:["sach","grafik","digital"],g:["detail"],s:["einzel","partner"],m:"15 bis 20 Min.",d:"Inhalt als Mindmap, Flussdiagramm, Tabelle oder Diagramm darstellen.",st:["Passende Form wählen: Ablauf = Flussdiagramm, Vergleich = Tabelle, Thema = Mindmap.","Kernbegriffe und Verbindungen eintragen.","Digital: Mindmap-Tool oder Padlet.","Mit Partner vergleichen."],w:"Übertragung in eine andere Darstellungsform zeigt, ob Zusammenhänge verstanden wurden.",src:"Reitbrecht 2022, 4.1; #LesenDigital 3.3"},
+{id:"woerter",n:"Unbekannte Wörter erschließen",c:"Elaborierend · Wortschatz",k:1,ph:["waehrend"],t:["sach","lit","digital","grafik"],g:["wort","detail"],s:["einzel","partner"],m:"laufend",d:"Erst selbst erschließen, dann nachschlagen.",st:["Aus dem Kontext im Satz oder Absatz erschließen.","Wortteile zerlegen (Komposita), Wortstamm suchen (sprunghaft > springen).","Andere Sprachen nutzen (Internationalismen, Erstsprache).","Bildersuche, Wörterbuch oder Mini-Lexikon anlegen."],w:"Wortschatz ist im Fachunterricht eine zentrale Hürde; Mehrsprachigkeit ist dabei eine Ressource.",src:"Reitbrecht 2022, 4.1; Brägger"},
+{id:"inseln",n:"Verstehensinseln",c:"Leisen Phase 2",k:0,ph:["waehrend"],t:["sach"],g:["detail"],s:["einzel"],m:"15 Min.",d:"Vom Verstandenen ausgehen und Inseln schrittweise ausweiten.",st:["Text einmal global lesen.","Text weglegen, aus dem Gedächtnis Sätze notieren.","Zweites Lesen: alles Verstandene unterstreichen.","Unverstandene Wörter in ein kleines Lexikon."],w:"Stärkt das Selbstvertrauen: Lernende sehen, wie viel sie schon verstehen.",src:"Reitbrecht 2022, 4.1 (Praxisbeispiel Geographie)"},
+{id:"check",n:"Verstehen überprüfen (Zwischenstopp)",c:"Metakognitiv · Überwachen",k:1,ph:["waehrend"],t:["sach","lit","digital","ki"],g:["detail"],s:["einzel"],m:"laufend",d:"Nach jedem Abschnitt: Kann ich das in eigenen Worten sagen?",st:["Nach jedem Absatz kurz innehalten.","In eigenen Worten wiedergeben.","Wenn nein: zurückgehen, nochmal lesen, Hilfsmittel nutzen.","Bei Bedarf Strategie wechseln."],w:"Metakognitive Strategien sind besonders beim digitalen Lesen wichtig, wo der rote Faden leicht verloren geht.",src:"#LesenDigital 3.3; Brägger"},
+{id:"reziprok",n:"Reziprokes Lesen",c:"Kooperatives Verfahren",k:1,ph:["waehrend"],t:["sach","lit"],g:["detail"],s:["gruppe"],m:"30 bis 45 Min.",d:"Gruppen ab 3 erschließen einen Text Absatz für Absatz mit wechselnden Rollen.",st:["A: Abschnitt vorlesen und Fragen zum Inhalt stellen.","B: Abschnitt kurz zusammenfassen.","C: Schwierige Wörter und Stellen klären.","D: Vermuten, wie es weitergeht. Rollen nach jedem Absatz wechseln."],w:"Verbindet die vier Kernstrategien Klären, Fragen, Zusammenfassen, Vorhersagen. Eignet sich eher für Fortgeschrittene; Rollenkarten A bis D vorhanden.",src:"Reitbrecht 2022, 4.4; Aspalter; ProLesen Rollenkarten"},
+{id:"leisen",n:"5-Phasen-Modell nach Leisen",c:"Strategieabfolge",k:0,ph:["vor","waehrend","nach"],t:["sach"],g:["detail"],s:["einzel","klasse"],m:"1 Std.",d:"Kompletter Handlungsplan für detailliertes Verstehen.",st:["Orientierung: überfliegen.","Verstehensinseln suchen.","Details erschließen (markieren, Wörter klären, Mindmap).","Reflexion: in eigenen Worten wiedergeben.","Überprüfen: Fragen beantworten, Transfer herstellen."],w:"Statt Einzelstrategien ein umfassender Plan; gut für Fachtexte.",src:"Reitbrecht 2022, 4.1; Aspalter"},
+{id:"sq3r",n:"SQ3R / PQ4R (Fünf-Schritt-Methode)",c:"Strategieabfolge",k:0,ph:["vor","waehrend","nach"],t:["sach","digital"],g:["detail"],s:["einzel"],m:"30 Min.",d:"Survey, Question, Read, Recite, Review.",st:["Survey: Struktur überfliegen.","Question: Fragen zum Text formulieren.","Read: intensiv lesen, Notizen machen.","Recite und Review: wiedergeben, überprüfen (PQ4R: plus Reflect)."],w:"Klassisches Lesestrategieprogramm für eigenständiges Erarbeiten.",src:"#LesenDigital 3.3"},
+{id:"grafik",n:"Grafik systematisch lesen",c:"Multimodale Texte",k:0,ph:["waehrend"],t:["grafik"],g:["info","detail"],s:["einzel","klasse"],m:"10 bis 15 Min.",d:"Feste Reihenfolge: Titel, Quelle, Art, Achsen, Legende, dann Aussage.",st:["Titel und Quelle finden (seriös?).","Art der Grafik bestimmen.","x- und y-Achse, Einheiten, Legende erschließen.","Erst dann die Frage beantworten; mit Satzmustern versprachlichen."],w:"Grafiken wirken einfacher, verlangen aber eigene Strategien. Ideal zum Modellieren.",src:"Reitbrecht 2022, 4.3 und 5.3"},
+{id:"zusammen",n:"Zusammenfassen in eigenen Worten",c:"Elaborierend · Nach dem Lesen",k:0,ph:["nach"],t:["sach","lit","digital"],g:["detail"],s:["einzel","partner"],m:"10 Min.",d:"Kernaussagen kurz und in eigenen Worten wiedergeben.",st:["Markierte Kernaussagen sammeln.","Text weglegen, in 3 bis 5 Sätzen zusammenfassen.","Mit dem Text oder Partner abgleichen."],w:"Einbindung ins eigene Wissensnetz (Leisen Phase 4).",src:"Reitbrecht 2022, 4.1; Brägger"},
+{id:"puzzle",n:"Textpuzzle",c:"Nach dem Lesen · Textstruktur",k:0,ph:["nach"],t:["sach","lit"],g:["detail"],s:["partner"],m:"15 Min.",d:"Zerschnittenen Text rekonstruieren; Verknüpfungswörter werden sichtbar.",st:["Text in Teile zerlegen.","Paare ordnen die Teile.","Begründen: Welche Wörter (dann, deshalb, dies) helfen?"],w:"Schult den Blick für Textverknüpfung und Textsorte.",src:"Reitbrecht 2022, 6.3"},
+{id:"gruppenpuzzle",n:"Gruppenpuzzle (digital)",c:"Kooperatives Verfahren",k:0,ph:["waehrend","nach"],t:["sach","digital"],g:["detail"],s:["gruppe"],m:"1 bis 2 Std.",d:"Expertengruppen erarbeiten Teiltexte und unterrichten einander.",st:["Stammgruppen bilden, Teiltexte verteilen.","Expertengruppen lesen und planen ihren Leseprozess.","Zurück in die Stammgruppe, gegenseitig erklären.","Gemeinsames Produkt, z. B. digitales Board."],w:"Übt Planen, Überwachen und Regulieren beim digitalen Lesen.",src:"#LesenDigital 4.6"},
+{id:"quellen",n:"Quellen prüfen",c:"Kritisches Lesen · Digital",k:0,ph:["vor","nach"],t:["digital","ki"],g:["kritisch"],s:["einzel","partner"],m:"10 Min.",d:"Wer schreibt? Wann? Wo veröffentlicht? Aussagen vergleichen.",st:["Autor*in, Datum, Plattform prüfen.","Fakten von Meinungen unterscheiden.","Aussage in einer zweiten Quelle gegenprüfen."],w:"Online wählen Lernende Texte selbst aus und müssen ihre Glaubwürdigkeit bewerten (sourcing).",src:"Reitbrecht 2022, 5.3; #LesenDigital 3.2"},
+{id:"kisum",n:"Eigene vs. KI-Zusammenfassung",c:"Lesen mit KI",k:0,ph:["nach"],t:["sach","ki","lit"],g:["detail","kritisch"],s:["einzel"],m:"15 Min.",d:"Erst selbst zusammenfassen, dann mit der KI-Version vergleichen.",st:["Text selbst lesen und zusammenfassen.","KI: \"Fasse den Text in 5 Sätzen zusammen.\"","Vergleichen: Was fehlt, was wurde hinzugefügt?","KI fragen: \"Habe ich die Hauptaussagen richtig wiedergegeben?\""],w:"KI als Lesehilfe, nicht als Abkürzung. Schult zugleich kritischen Umgang mit KI.",src:"Brägger"},
+{id:"kifragen",n:"KI-Verständnisfragen",c:"Lesen mit KI",k:0,ph:["nach"],t:["sach","lit","ki"],g:["detail"],s:["einzel","partner"],m:"10 Min.",d:"KI stellt Verständnisfragen; Lernende antworten ohne nachzusehen.",st:["KI: \"Stelle mir drei Verständnisfragen zum Text.\"","Ohne Text beantworten.","Mit dem Text prüfen; eigene Fragen ergänzen und vergleichen."],w:"Zeigt Verständnislücken und trainiert Nachdenken über den Text.",src:"Brägger"},
+{id:"ssr",n:"Freie Lesezeit (SSR)",c:"Vielleseverfahren · Motivation",k:0,ph:["waehrend"],t:["lit","sach"],g:["motiv","fluss"],s:["einzel","klasse"],m:"20 Min., 3 bis 4 x pro Woche",d:"Regelmäßig freie, selbstgewählte Lektüre ohne Aufgaben.",st:["Feste Zeitfenster einplanen.","Lernende wählen ihre Lektüre selbst.","Keine Aufgaben dazu; die Lehrkraft liest mit."],w:"Fördert positive Leseerfahrungen und macht Lesen zur Gewohnheit.",src:"#LesenDigital 3.3"},
+{id:"reflex",n:"Reflexionsfragen und Lesetagebuch",c:"Metakognitiv · Reflexion",k:0,ph:["nach"],t:["sach","lit","grafik","digital","ki"],g:["detail","motiv"],s:["einzel","klasse"],m:"5 Min.",d:"Nach dem Lesen über Ziel, Strategien und nächstes Mal nachdenken.",st:["Leseziel erreicht?","Welche Strategien haben geholfen?","Was mache ich nächstes Mal anders, was genauso?"],w:"Klare Zielvorstellung ermöglicht Kontrolle des Leseprozesses und Überprüfung danach.",src:"Reitbrecht 2022, 4.2; Brägger"}];
+const ESL={
+tandem:"Pair a confident and a less confident reader with a textbook dialogue or story the class has already worked on. Reading aloud together also trains English pronunciation and word stress; the trainer models tricky words like 'thought' or 'Wednesday'.",
+wiederholt:"Students record themselves reading a short textbook text or their lines in a dialogue (learning platform or Vocaroo), listen back and compare with the textbook audio. Good homework for pronunciation and fluency.",
+theater:"Turn a short textbook story or a graded-reader chapter into a script with 4 to 6 roles. Learners practise intonation (questions, surprise, anger) and perform; give weaker readers shorter roles.",
+audio:"Play the textbook or audiobook recording while students follow the text, then pause and let them read the next lines themselves. Helps them link English spelling and sound, which differ so much from German.",
+ziel:"Put the task above the text, e.g. 'Find three things Tom does on Saturday' or 'Why does Emma write the email?'. In ESL this stops students translating every word when they only need the gist.",
+modell:"Think aloud in simple English with a short text on the board: 'Hmm, I don't know this word. The picture shows a dog, so maybe...'. Show that good readers guess from context and don't panic about unknown words.",
+vorwissen:"Before a unit text (e.g. London, pets, school in the UK) collect the English words the class already knows in a mind map or word cloud, and pre-teach 5 to 8 key words with pictures.",
+ueberschrift:"Use the title and pictures of a textbook page for a quick prediction round: 'I think the story is about...'. Students check after reading. A good warm-up that also practises I think / maybe / probably.",
+skim:"Give 1 to 2 minutes to answer: 'What kind of text is it and what is it about?' (email, blog post, story, poster). Trains learners not to read word for word.",
+scan:"Perfect for timetables, menus, TV guides, ads and websites: 'How much is a pizza?', 'When does the bus leave?'. Make it a race with a time limit.",
+fragen:"Before reading, pairs write two W-questions (Who, What, Where, Why...) they want answered. Practises English question forms at the same time.",
+markieren:"Students underline only answers to a given task, or key words in two colours (e.g. places and activities). With A1/A2 learners set a limit, e.g. max. 3 words per paragraph.",
+rand:"After each paragraph students write a 2 to 4 word heading in English ('Lisa's new school'). Variation: give jumbled headings to match to the paragraphs.",
+visual:"Turn the text into a table, timeline or map: a daily routine as a clock, a story as a story map (who, where, problem, solution), a comparison as a Venn diagram. The result doubles as a speaking prompt.",
+woerter:"Teach word attack in English: pictures and context first, then German-English cognates ('garden', 'music'), compounds ('bookshop'), and only then the word list or dictionary. Watch out for false friends ('become', 'gift').",
+inseln:"Ideal for a slightly too hard text: after the first reading, books closed, students write any words or sentences they remember; in the second reading they underline everything they understand. Weaker learners see how much English they already get.",
+check:"Agree on a stop signal: after each paragraph students tell their partner in one sentence what happened (in English, or in German at A1 level). If they can't, they reread.",
+reziprok:"Works well from 2nd year on with short stories and textbook texts. Use the English role cards and sentence starters in the Reziprokes Lesen section; A1 groups may clarify in German at first.",
+leisen:"For longer texts in 3rd and 4th year (e.g. a magazine article): skim, find what you understand, work out details with a word list, retell in English, answer questions.",
+sq3r:"Best for non-fiction in the upper Unterstufe (e.g. texts on animals or countries). Simplify it to three steps for younger learners: look, ask, read and check.",
+grafik:"Charts, maps, timetables and infographics in the textbook: model the steps in English ('The title is... The chart shows...'), then give sentence frames for describing it.",
+zusammen:"Give a frame: 'The text is about... First... Then... In the end...'. Or set a challenge: summary in 3 sentences or exactly 20 words.",
+puzzle:"Cut a short story, recipe or email into strips; pairs put them in order using signal words (first, then, after that, finally) and pronouns. Great linking-words practice.",
+gruppenpuzzle:"Expert groups read different short texts (e.g. four British cities or four famous people) and then teach their home group in English with a mini fact card.",
+quellen:"In English projects or Digitale Grundbildung: compare two short English websites on one topic. Who wrote it? When? Is it an ad? Use child-friendly sites.",
+kisum:"Upper Unterstufe: students write a 3 sentence summary, then compare it with an AI summary at A2 level and spot what is missing or invented. Check school AI rules and age limits first.",
+kifragen:"Generate comprehension questions at A1/A2 level with AI beforehand, or let older students use a school-approved tool. Students also write their own questions and compare.",
+ssr:"10 minutes of free reading in English once or twice a week with graded readers, comics or picture books from the class library. Students choose level and topic.",
+reflex:"End-of-lesson exit slip: 'Today I used the ... strategy. It helped me because...'. A1 learners can answer in German, later in English."};
+const IPAD={
+tandem:["Challenge 'Fluency Coach': pairs record their tandem reading in Voice Memos (Sprachmemos) in round 1 and again in round 4, listen to both and name one thing that got better.",["a"]],
+wiederholt:["Challenge 'Radio Reader': put the paragraph on a Keynote slide and record your reading on it (+ > Medien > Audio aufnehmen). Re-record until you are happy, then share your best take with the class.",["a","k"]],
+theater:["Challenge 'Audio drama': groups record their reader's theatre in Voice Memos or film it with the Camera, adding sound effects, or build a Keynote with one slide and recorded lines per scene. Class premiere at the end.",["a","v","k"]],
+audio:["Turn on Auswahl sprechen (Einstellungen > Bedienungshilfen > Gesprochene Inhalte), then select text and tap Sprechen to have it read aloud, or play the textbook audio. Challenge: record the same lines in Voice Memos and compare yourself with the model.",["a"]],
+ziel:["Mission slide: the first Keynote slide states the reading mission ('Find out what Mia's problem is'). Students screenshot or photograph the text and open it in the Vorschau app and highlight only what answers the mission.",["m","k"]],
+modell:["Record your own think-aloud as a screen recording (Bildschirmaufnahme) while you mark up the PDF in Vorschau, so students can rewatch it. Later challenge: students make their own think-aloud screen recording.",["v","m"]],
+vorwissen:["Challenge 'Picture hunt': before a unit, groups take or choose 3 photos that fit the topic (pets, my town) and label them with English words on a shared Freeform board or Keynote slide.",["f","k"]],
+ueberschrift:["Students photograph the title and pictures, write their prediction on the photo in Vorschau or record a 20-second voice prediction. After reading they add: 'I was right / wrong because...'.",["f","m","a"]],
+skim:["Challenge '60-second detective': Timer (Uhr) on 1 minute. Students skim and record one sentence in Voice Memos: 'This text is a ... about ...'.",["a"]],
+scan:["Challenge 'Scavenger hunt': photograph English texts (menus, signs, timetables). Teams use Live Text and search to find the answers; fastest correct team wins.",["f"]],
+fragen:["Students put their W-questions as sticky notes in Freeform next to a photo of the text and drag each note to 'answered' with the evidence once they find it.",["f","k"]],
+markieren:["Open the text as a PDF in the Vorschau app (iPadOS 26 or later) and highlight in two colours (e.g. yellow = places, green = activities). Then share the marked PDF with the teacher via AirDrop.",["m"]],
+rand:["In Vorschau, write headings by hand or in text boxes in the margin of the PDF. Challenge: partners swap iPads and check whether the headings fit the paragraphs.",["m"]],
+visual:["Build a story map, timeline or Venn diagram in Freeform or Keynote with photos, drawings and short English labels. Challenge: explain it in a 1-minute audio or video recording.",["k","f","a"]],
+woerter:["Tap and hold a word and use Look Up (Nachschlagen); translate photographed words with Live Text. Add new words with a photo and recorded pronunciation to a class picture dictionary in Keynote or Notizen.",["f","a","k"]],
+inseln:["After the first reading, students record everything they remember in Voice Memos. In the second reading they highlight what they understood in Vorschau and compare it with their recording.",["a","m"]],
+check:["Keynote with one paragraph per slide: at the end of each slide students record one summary sentence before moving on. The teacher can listen to the recordings afterwards.",["a","k"]],
+reziprok:["Groups film one round with the Camera, or record each role as audio; then they watch it back and pick the best question and summary. Show the role cards as Keynote slides on each iPad.",["v","a","k"]],
+leisen:["Keynote template with one slide per phase (orientation, islands, details, reflection, check): students add highlighted screenshots, an audio retell and a final quiz slide.",["k","m","a"]],
+sq3r:["A Pages or Notizen document with five headings (Survey, Question, Read, Recite, Review); the Recite step is an audio recording inserted into the document.",["a","k"]],
+grafik:["Photograph the chart, open it in Vorschau, mark title, axes and legend in different colours, then record a description using the sentence frames (Voice Memos or Keynote audio).",["f","m","a"]],
+zusammen:["Challenge '30-second news': students film a newsreader summary with the Camera ('Breaking news: ...'), max. 30 seconds, and add a title in iMovie if they like.",["v"]],
+puzzle:["Text strips as movable text boxes in Keynote or Freeform: pairs drag them into order and take a screenshot. Variation: photograph the paper strips in the right order.",["k","f"]],
+gruppenpuzzle:["Each expert group makes one Keynote slide or a short video (Camera, titles in iMovie) about their text; home groups watch all of them (AirDrop) and fill in a fact sheet.",["v","k"]],
+quellen:["Students screenshot two websites, mark author, date and ads in Vorschau, and record their verdict: 'I trust this site because...'.",["m","a"]],
+kisum:["Students record their own spoken summary first in Voice Memos, then compare it with an approved AI summary and mark the differences in Vorschau.",["a","m"]],
+kifragen:["Turn the comprehension questions into a Keynote quiz (question on one slide, answer on the next) and let classmates play it.",["k"]],
+ssr:["Reading log in Notizen with a photo of the book cover and a 30-second voice review each week, or a book trailer with an iMovie trailer template.",["f","a","v"]],
+reflex:["Exit slip as a 20-second voice memo or a Freeform sticky note: 'Today the ... strategy helped me because...'.",["a","k"]]};
+const PR=[
+["Fachtext, alles verstehen",{text:["sach"],goal:["detail"]}],
+["Erzählung / Roman",{text:["lit"]}],
+["Grafik oder Diagramm",{text:["grafik"]}],
+["Online-Recherche",{text:["digital"],goal:["info","kritisch"]}],
+["Schwache Leser*innen",{goal:["fluss"]}],
+["Gruppenarbeit",{social:["gruppe"]}],
+["Mit KI arbeiten",{text:["ki"]}],
+["iPad: Audio-Challenge",{ipad:["a"]}]];
+const R=[
+{l:"A",n:"Vorlesen und Fragen stellen",t:"Lies einen Abschnitt vor. Stelle deiner Gruppe danach Fragen zum Inhalt.",ss:["Wer / Was / Warum ...?","Was passiert, nachdem ...?","Welche Information ist am wichtigsten?"],ic:"rA",step:"liest den Abschnitt vor und stellt Fragen zum Inhalt. Die anderen antworten."},
+{l:"B",n:"Zusammenfassen",t:"Fasse den Inhalt des Abschnitts kurz in eigenen Worten zusammen.",ss:["In diesem Abschnitt geht es um ...","Das Wichtigste ist ...","Kurz gesagt: ..."],ic:"rB",step:"fasst den Abschnitt in zwei bis drei Sätzen zusammen."},
+{l:"C",n:"Klären",t:"Stelle Fragen zu schwierigen Wörtern und Textstellen, die du nicht verstanden hast. Klärt sie gemeinsam.",ss:["Was bedeutet das Wort ...?","Ich habe nicht verstanden, warum ...","Hier hilft der Zusammenhang: ..."],ic:"rC",step:"nennt schwierige Wörter oder Stellen. Die Gruppe klärt sie gemeinsam."},
+{l:"D",n:"Vorhersagen",t:"Stelle Vermutungen an, wie der Text weitergehen könnte.",ss:["Ich vermute, dass ...","Im nächsten Abschnitt geht es vielleicht um ...","Hinweise dafür sind ..."],ic:"rD",step:"vermutet, wie der Text weitergeht. Danach: nächster Absatz, Rollen wechseln."}];
+const REN=[
+{l:"A",n:"Read and ask",t:"Read a paragraph aloud. Then ask your group questions about it.",ss:["Who / What / Where ...?","What happens after ...?","Why does ...?"],ic:"rA",step:"reads the paragraph aloud and asks questions about it. The others answer."},
+{l:"B",n:"Summarise",t:"Summarise the paragraph in your own words.",ss:["This paragraph is about ...","The most important thing is ...","In short: ..."],ic:"rB",step:"summarises the paragraph in two or three sentences."},
+{l:"C",n:"Clarify",t:"Ask about difficult words and parts you didn't understand. Clarify them together.",ss:["What does ... mean?","I don't understand why ...","I think it means ... because ..."],ic:"rC",step:"names difficult words or parts. The group clarifies them together."},
+{l:"D",n:"Predict",t:"Predict what happens next in the text.",ss:["I think ...","Maybe the next part is about ...","I think so because ..."],ic:"rD",step:"predicts what comes next. Then: next paragraph, swap roles."}];
+let lang="en";const RL=()=>lang==="en"?REN:R;
+let F={text:[],goal:[],phase:[],social:[],ipad:[]},q="",kern=false,T=[];
+try{T=JSON.parse(localStorage.getItem("lsk-tray")||"[]")}catch(e){T=[]}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const save=()=>{try{localStorage.setItem("lsk-tray",JSON.stringify(T))}catch(e){}};
+const field={text:"t",goal:"g",phase:"ph",social:"s"};
+const icon=x=>x.g.includes("fluss")||x.s.includes("gruppe")?"reader":"buddy";
+const svgUse=(id,vb)=>`<svg viewBox="${vb||(id==="reader"?"0 0 64 64":"0 0 64 56")}" aria-hidden="true"><use href="#${id}"/></svg>`;
+function chips(){document.querySelectorAll(".chips[data-g]").forEach(el=>{const g=el.dataset.g;el.innerHTML=G[g].map(([v,l])=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${F[g].includes(v)}">${l}</button>`).join("")})}
+function presets(){$("#presets").insertAdjacentHTML("beforeend",PR.map((p,i)=>`<button type="button" class="preset" data-p="${i}" aria-pressed="false">${p[0]}</button>`).join(""))}
+function match(x){
+for(const g in F){const have=g==="ipad"?(IPAD[x.id]?IPAD[x.id][1]:[]):x[field[g]];if(F[g].length&&!F[g].some(v=>have.includes(v)))return false}
+if(kern&&!x.k)return false;
+if(q){const h=(x.n+" "+x.c+" "+x.d+" "+x.st.join(" ")+" "+(ESL[x.id]||"")+" "+(IPAD[x.id]?IPAD[x.id][0]:"")).toLowerCase();if(!h.includes(q))return false}
+return true}
+const order=x=>["vor","waehrend","nach"].indexOf(x.ph[0]);
+const phs=x=>`<div class="phases">${x.ph.map(p=>`<span class="ph ${p}">${PH[p]}</span>`).join("")}</div>`;
+const GO={reziprok:"rz",tandem:"fl",wiederholt:"fl",check:"st",modell:"td",visual:"ts"};
+const ipadHtml=x=>IPAD[x.id]?`<div class="ipad"><b>iPad</b>${esc(IPAD[x.id][0])}<div class="tools">${IPAD[x.id][1].map(v=>`<span>${G.ipad.find(z=>z[0]===v)[1]}</span>`).join("")}</div>${GO[x.id]?`<a class="goipad" href="/lesestrategien-am-ipad#${GO[x.id]}">Am iPad umsetzen: Feinplanung öffnen</a>`:""}</div>`:"";
+const eslHtml=x=>ESL[x.id]?`<div class="esl"><b>ESL</b>${esc(ESL[x.id])}</div>`:"";
+const stepsHtml=x=>`<ol class="steps">${x.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="why">${esc(x.w)}</div><div class="src">Quelle: ${esc(x.src)}</div>`;
+function render(reset){
+const gr=$("#grid"),keep=gr.scrollLeft;
+const L=S.filter(match).sort((a,b)=>(b.k-a.k)||(order(a)-order(b)));
+$("#count").textContent=L.length===1?"1 passende Strategie":L.length+" passende Strategien";
+$("#grid").innerHTML=L.length?L.map(x=>{const inT=T.includes(x.id);return `<article class="card${inT?" in":""}">
+<div class="ctop">${phs(x)}${svgUse("buddy")}</div>
+<h3>${esc(x.n)}</h3>
+<div class="cat">${esc(x.c)}${x.k?' · <span class="star">Kernstrategie</span>':""}</div>
+<p>${esc(x.d)}</p>
+${eslHtml(x)}
+${ipadHtml(x)}
+<div class="meta"><span>${esc(x.m)}</span><span>${x.s.map(v=>G.social.find(z=>z[0]===v)[1]).join(", ")}</span></div>
+<details><summary>So geht's</summary>${stepsHtml(x)}</details>
+<button type="button" class="add" data-id="${x.id}">${inT?"In der Planung ✓":"+ Zur Planung"}</button></article>`}).join(""):`<div class="empty"><h3>Keine passende Strategie</h3><p>Lockere einen Filter oder <button class="reset" type="button" data-reset>setze alle zurück</button>.</p></div>`;
+gr.scrollTo({left:reset?0:keep,behavior:"instant"});
+$("#dots").innerHTML=L.map((x,i)=>`<button type="button" class="dot${T.includes(x.id)?" picked":""}" data-dot="${i}" aria-label="Karte ${i+1}: ${esc(x.n)}"></button>`).join("");
+upd();tray();if($("#fcFilter").checked)buildDeck(false)}
+const cw=()=>{const c=$("#grid .card");return c?c.getBoundingClientRect().width+16:300};
+function upd(){const gr=$("#grid"),n=gr.querySelectorAll(".card").length;const i=n?Math.min(n-1,Math.round(gr.scrollLeft/cw())):0;$("#pos").textContent=n?(i+1)+" / "+n:"0 / 0";document.querySelectorAll(".dot").forEach((d,k)=>d.classList.toggle("on",k===i));$("#cPrev").disabled=gr.scrollLeft<4;$("#cNext").disabled=gr.scrollLeft+gr.clientWidth>=gr.scrollWidth-4}
+function tray(){
+$("#cols").innerHTML=["vor","waehrend","nach"].map(p=>{const items=T.map(id=>S.find(x=>x.id===id)).filter(x=>x&&x.ph[0]===p);return `<div class="col"><h3>${p==="vor"?"Vor dem Lesen":p==="waehrend"?"Während des Lesens":"Nach dem Lesen"}</h3>${items.length?items.map(x=>`<div class="item"><span>${esc(x.n)}</span><button type="button" data-rm="${x.id}" aria-label="${esc(x.n)} entfernen">×</button></div>`).join(""):'<div class="none">Noch nichts gewählt</div>'}</div>`}).join("");
+$("#stBadge").textContent=T.length;
+save();if(deck.length)fcRender();if($("#ilist"))ipadView()}
+function text(){
+const v=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
+const head=[v("pKl")&&"Klasse: "+v("pKl"),v("pDa")&&"Datum: "+v("pDa"),v("pTh")&&"Text / Thema: "+v("pTh")].filter(Boolean).join("\n");
+const notes=v("pNo")?"\nNOTIZEN\n"+v("pNo")+"\n":"";
+return "Meine Lesestunde\n"+(head?head+"\n":"")+"\n"+["vor","waehrend","nach"].map(p=>{const items=T.map(id=>S.find(x=>x.id===id)).filter(x=>x&&x.ph[0]===p);if(!items.length)return "";return (p==="vor"?"VOR DEM LESEN":p==="waehrend"?"WÄHREND DES LESENS":"NACH DEM LESEN")+"\n"+items.map(x=>"- "+x.n+" ("+x.m+")\n"+x.st.map((s,i)=>"   "+(i+1)+". "+s).join("\n")+(ESL[x.id]?"\n   ESL: "+ESL[x.id]:"")+(IPAD[x.id]?"\n   iPad: "+IPAD[x.id][0]:"")).join("\n")+"\n"}).filter(Boolean).join("\n")+notes+"\nGeplant mit dem Lesestrategien-Kompass: https://bankhoferedu.com/lesestrategien-kompass\n"}
+
+/* reziprokes Lesen */
+let names=["Lena","Can","Mia","Jonas"],para=1,step=0;
+const role=i=>(i+para-1)%4;
+function marks(){$("#marks").innerHTML=RL().map(r=>`<div class="mark"><span class="hole"></span><svg viewBox="0 0 92 80" aria-hidden="true"><use href="#${r.ic}"/></svg><span class="letter">${r.l}</span><h3>${r.n}</h3><p>${r.t}</p><ul>${r.ss.map(s=>`<li>${s}</li>`).join("")}</ul></div>`).join("")}
+function seats(){$("#table").insertAdjacentHTML("afterbegin",names.map((n,i)=>`<div class="seat s${i}" id="seat${i}"><input id="nm${i}" value="${n}" aria-label="Name Platz ${i+1}" maxlength="14"><span class="badge" id="bd${i}"></span></div>`).join(""))}
+function rz(){
+for(let i=0;i<4;i++){const r=role(i),b=$("#bd"+i);b.className="badge r"+r;b.textContent=RL()[r].l+" · "+RL()[r].n.split(" ")[0];$("#seat"+i).classList.toggle("active",r===step)}
+$("#deskTxt").textContent=(lang==="en"?"Paragraph ":"Absatz ")+para;
+const who=[0,1,2,3].find(i=>role(i)===step);
+$("#status").textContent=(lang==="en"?"Paragraph "+para+", step "+(step+1)+": ":"Absatz "+para+", Schritt "+(step+1)+": ")+(names[who]||(lang==="en"?"Seat ":"Platz ")+(who+1))+" ("+RL()[step].l+") "+RL()[step].step;
+$("#flow").innerHTML=RL().map((r,i)=>`<li class="${i===step?"now":""}"><b>${r.l}</b><span>${names[[0,1,2,3].find(k=>role(k)===i)]||""}: ${r.n}</span></li>`).join("")}
+
+/* iPad-Strategien */
+let ipf="";
+function ipadView(){
+$("#ipf").innerHTML=[["","Alle"],...G.ipad].map(([v,l])=>`<button type="button" class="chip" data-ipf="${v}" aria-pressed="${ipf===v}">${l}</button>`).join("");
+const L=S.filter(x=>IPAD[x.id]&&(!ipf||IPAD[x.id][1].includes(ipf)));
+$("#ilist").innerHTML=L.map(x=>{const inT=T.includes(x.id);return `<article class="icard${inT?" in":""}"><div class="ctop">${phs(x)}<svg viewBox="0 0 64 64" aria-hidden="true" style="width:34px;height:34px"><use href="#tab"/></svg></div><h3>${esc(x.n)}</h3><p>${esc(IPAD[x.id][0])}</p><div class="tools">${IPAD[x.id][1].map(v=>`<span>${G.ipad.find(z=>z[0]===v)[1]}</span>`).join("")}</div><div class="irow"><button type="button" class="add" data-id="${x.id}">${inT?"In der Planung ✓":"+ Zur Planung"}</button><button type="button" class="lnk" data-show="${x.id}">Karte ansehen</button></div></article>`}).join("")}
+/* Karteikarten */
+let deck=[],fi=0;
+function buildDeck(shuffle){deck=$("#fcFilter").checked?S.filter(match):[...S];if(!deck.length)deck=[...S];if(shuffle){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}fi=0;$("#fc").classList.remove("flip");fcRender()}
+function fcRender(){const x=deck[fi];if(!x)return;const inT=T.includes(x.id);
+$("#fcFront").innerHTML=`${svgUse("reader")}${phs(x)}<h3>${esc(x.n)}</h3><div>${esc(x.c)}${x.k?" · Kernstrategie":""}</div><div class="hint">Antippen zum Umdrehen</div>`;
+$("#fcBack").innerHTML=`<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="meta"><span>${esc(x.m)}</span></div>${eslHtml(x)}${ipadHtml(x)}${stepsHtml(x)}<button type="button" class="add${inT?" on":""}" data-id="${x.id}" style="margin-top:10px">${inT?"In der Planung ✓":"+ Zur Planung"}</button>`;
+$("#fcCount").textContent=(fi+1)+" / "+deck.length}
+const flip=()=>$("#fc").classList.toggle("flip");
+const go=d=>{fi=(fi+d+deck.length)%deck.length;$("#fc").classList.remove("flip");fcRender()};
+
+document.addEventListener("click",e=>{
+if(e.target.closest("#fc")&&!e.target.closest("button")){if(swiped){swiped=false;return}flip();return}
+const b=e.target.closest("button");if(!b)return;
+if(b.classList.contains("chip")&&b.dataset.g){const g=b.dataset.g,v=b.dataset.v;F[g]=F[g].includes(v)?F[g].filter(z=>z!==v):[...F[g],v];document.querySelectorAll(".preset").forEach(p=>p.setAttribute("aria-pressed","false"));chips();render(true)}
+else if(b.dataset.p!==undefined){const on=b.getAttribute("aria-pressed")==="true";F={text:[],goal:[],phase:[],social:[],ipad:[]};document.querySelectorAll(".preset").forEach(p=>p.setAttribute("aria-pressed","false"));if(!on){const c=PR[+b.dataset.p][1];for(const g in c)F[g]=[...c[g]];b.setAttribute("aria-pressed","true")}chips();render(true)}
+else if(b.dataset.id){const id=b.dataset.id;T=T.includes(id)?T.filter(z=>z!==id):[...T,id];render()}
+else if(b.dataset.rm){T=T.filter(z=>z!==b.dataset.rm);render()}
+else if(b.id==="reset"||b.hasAttribute("data-reset")){F={text:[],goal:[],phase:[],social:[],ipad:[]};q="";kern=false;$("#q").value="";$("#kern").checked=false;document.querySelectorAll(".preset").forEach(p=>p.setAttribute("aria-pressed","false"));chips();render(true)}
+else if(b.id==="clear"){T=[];render();$("#msg").textContent="Planung geleert."}
+else if(b.dataset.lang){lang=b.dataset.lang;document.querySelectorAll("[data-lang]").forEach(z=>z.setAttribute("aria-pressed",z.dataset.lang===lang));marks();rz()}
+else if(b.dataset.ipf!==undefined){ipf=b.dataset.ipf;ipadView()}
+else if(b.dataset.show){$("#fcFilter").checked=false;deck=[...S];fi=deck.findIndex(z=>z.id===b.dataset.show);$("#fc").classList.remove("flip");fcRender();location.hash="#karten"}
+else if(b.id==="rzNext"){step++;if(step>3){step=0;para++}rz()}
+else if(b.id==="rzBack"){if(step>0)step--;else if(para>1){para--;step=3}rz()}
+else if(b.id==="rzReset"){para=1;step=0;rz()}
+else if(b.id==="cNext")$("#grid").scrollBy({left:cw()});
+else if(b.id==="cPrev")$("#grid").scrollBy({left:-cw()});
+else if(b.dataset.dot!==undefined)$("#grid").scrollTo({left:+b.dataset.dot*cw()});
+else if(b.id==="fcNext")go(1);
+else if(b.id==="fcPrev")go(-1);
+else if(b.id==="fcFlip")flip();
+else if(b.id==="fcShuffle")buildDeck(true);
+else if(b.id==="show"){if(!T.length){$("#msg").textContent="Erst Strategien auswählen.";return}const o=$("#out");o.value=text();o.style.display="block";o.select();$("#msg").textContent="Text markiert."}
+else if(b.id==="copy"){const t=text();if(!T.length){$("#msg").textContent="Erst Strategien auswählen.";return}
+const o=$("#out");o.value=t;
+const fb=()=>{o.style.display="block";o.select();$("#msg").textContent="Text unten markiert, bitte kopieren."};
+try{navigator.clipboard.writeText(t).then(()=>{$("#msg").textContent="Kopiert!";o.style.display="none"},fb)}catch(err){fb()}}});
+$("#mail").addEventListener("click",e=>{const b=e.currentTarget;if(!T.length){e.preventDefault();$("#msg").textContent="Erst Strategien auswählen.";return}const t=text();const sub="Meine Lesestunde"+(document.getElementById("pKl").value.trim()?" "+document.getElementById("pKl").value.trim():"");b.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(t.length>1800?t.slice(0,1800)+"\n…(gekürzt, ganzen Text kopieren)":t);const o=$("#out");o.value=t;$("#msg").textContent="E-Mail wird geöffnet …"});
+let sx=0,sy=0,swiped=false;$("#fc").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});$("#fc").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){swiped=true;go(dx<0?1:-1);setTimeout(()=>{swiped=false},400)}});
+$("#fc").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render(true)});
+$("#kern").addEventListener("change",e=>{kern=e.target.checked;render(true)});
+let raf=0;$("#grid").addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)});
+$("#grid").addEventListener("keydown",e=>{if(e.target.id!=="grid")return;if(e.key==="ArrowRight"){e.preventDefault();$("#grid").scrollBy({left:cw()})}else if(e.key==="ArrowLeft"){e.preventDefault();$("#grid").scrollBy({left:-cw()})}});
+const roC=new ResizeObserver(upd);roC.observe($("#grid"));
+$("#fcFilter").addEventListener("change",()=>buildDeck(false));
+if(!T.length)T=["ziel","vorwissen","reziprok","zusammen"];
+presets();chips();marks();seats();
+$("#table").addEventListener("input",e=>{const m=e.target.id.match(/^nm(\d)$/);if(m){names[+m[1]]=e.target.value.trim();rz()}});
+const VIEWS=["karten","kompass","reziprok","stunde","ipad"];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"karten";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));document.querySelectorAll("[data-v]").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0);if(v==="kompass")requestAnimationFrame(upd)}
+window.addEventListener("hashchange",show);show();
+buildDeck(false);render(true);rz();
+}
+</script>
+<script>
+{
+const tpl=document.getElementById("fpTpl");
+document.querySelectorAll("#ipad").forEach(v=>{
+ const card=tpl.content.cloneNode(true);
+ const hd=v.querySelector(".sec-h, .vt");
+ const row=document.createElement("div");row.className="hrow";
+ if(hd){const left=document.createElement("div");hd.parentNode.insertBefore(row,hd);const nx=row.nextElementSibling===hd?hd.nextElementSibling:null;left.append(hd);if(nx&&nx.tagName==="P")left.append(nx);row.append(left,card);}
+ else{row.classList.add("solo");row.append(card);const w=v.querySelector(".wrap");if(w)w.prepend(row);}
+});
+}
+</script>
+</body>
+</html>
