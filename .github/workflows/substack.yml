@@ -1,0 +1,31 @@
+name: Substack auf der Startseite
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, .github/scripts/substack.py, .github/workflows/substack.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: substack
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neueste Beitraege holen
+        run: python3 .github/scripts/substack.py index.html
+      - name: Speichern und Seite neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then echo "Nichts zu speichern."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Neueste Substack-Beitraege" -- index.html
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
