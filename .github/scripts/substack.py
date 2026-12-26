@@ -12,17 +12,19 @@ LINK = re.compile(r"https://aliciabankhofer\.substack\.com/p/[A-Za-z0-9_-]+")
 def read_feed():
     if os.environ.get("FEED_FILE"):
         return open(os.environ["FEED_FILE"], "rb").read()
-    for attempt in range(4):
+    for attempt in range(3):
         try:
             req = urllib.request.Request(FEED, headers={
                 "User-Agent": "bankhoferedu.com feed reader (+https://bankhoferedu.com)",
                 "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"})
             return urllib.request.urlopen(req, timeout=30).read()
         except Exception as e:
-            print(f"Attempt {attempt + 1}: {e}")
-            if attempt < 3:
-                time.sleep(20 * (attempt + 1))
-    sys.exit("Substack could not be read. The old posts stay on the home page.")
+            reason = f"{type(e).__name__}: {e}"
+            print(f"Attempt {attempt + 1}: {reason}")
+            if attempt < 2:
+                time.sleep(15)
+    print(f"::error::Substack could not be read ({reason}). The old posts stay on the home page.")
+    sys.exit(1)
 
 
 def posts(xml):
